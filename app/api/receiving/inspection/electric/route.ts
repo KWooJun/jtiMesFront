@@ -6,6 +6,6 @@ export async function GET(request: NextRequest) {
   const id = searchParams.get("id");
 
   return proxy(request, {
-    endpoint: `/storeInspection/visualInspection?storeId=${id}`,
+    endpoint: `/storeInspection/electroInspection?storeId=${id}`,
   });
 }

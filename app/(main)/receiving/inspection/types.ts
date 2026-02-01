@@ -53,9 +53,10 @@ export const WindingSchema = z.object({
     }),
   ),
 });
-export const Electric2Schema = z.object({
+export const SensorSchema = z.object({
   id: z.number().optional(),
   testMethod: z.string(),
+  order: z.number(),
   allowableLimit: z.string(),
   testResult: z.string(),
   resultList: z.array(
@@ -72,3 +73,4 @@ export type SpecType = z.infer<typeof SpecSchema>;
 export type VisualType = z.infer<typeof VisualSchema>;
 export type ElectricType = z.infer<typeof ElectricSchema>;
 export type WindingType = z.infer<typeof WindingSchema>;
+export type SensorType = z.infer<typeof SensorSchema>;

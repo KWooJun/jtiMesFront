@@ -8,8 +8,10 @@ export const useValidation = () => {
     const result = schema.safeParse(data);
 
     if (!result.success) {
-      const errors = result.error.issues?.map((err) => `• ${err.message}`) || ["검증 오류가 발생했습니다."];
-      showWarning(errors.join("<br/>"));
+      const errors = result.error.issues?.map(
+        (err) => `<span className='font-bold'>${err.message}</span>`,
+      ) || ["검증 오류가 발생했습니다."];
+      showWarning(`${errors.join(", ")}를 확인해주세요`);
       return false;
     }
 

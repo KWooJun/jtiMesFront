@@ -32,9 +32,9 @@ export default function Page() {
       <div className="w-full bg-linear-to-br from-brand-primary-light to-blue-600 relative overflow-hidden">
         <div className="absolute inset-0 h-fit my-auto ml-12 w-125">
           <div className="text-5xl text-gray-200 font-bold">제이티아이</div>
-          <div className="text-5xl text-gray-200 font-bold">
+          {/* <div className="text-5xl text-gray-200 font-bold">
             제이티아이에관한내용
-          </div>
+          </div> */}
           <div className="text-md text-cyan-100 mt-4">
             제이티아이는 산업용 회전기기 전문 제작 및 수리 기업으로서, 체계적인
             생산 관리와 효율적인 운영을 통해 고객사의 경쟁력 향상에 기여하고

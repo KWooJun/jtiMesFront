@@ -1,9 +1,9 @@
 "use client";
 
 import SimpleTable from "@/components/ui/simpleTable";
-import { usePage } from "../../context";
+import { usePage } from "../../../context";
 import useSWR from "swr";
-import { WindingType } from "../../types";
+import { WindingType } from "../../../types";
 import { fetcher } from "@/libs/fetcher";
 import { useMemo } from "react";
 

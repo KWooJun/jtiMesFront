@@ -12,7 +12,7 @@ const MAIN = {
   process: "/process",
   quality: "/quality",
   energy: "/energy",
-  material: "/material",
+  inventory: "/inventory",
   monitoring: "/monitoring",
 };
 
@@ -110,19 +110,23 @@ export const PATH = [
   },
   {
     text: "자재관리",
-    path: MAIN.iventory,
+    path: MAIN.inventory,
     children: [
       {
         no: 22,
         text: "자재품목등록",
-        path: `${MAIN.iventory}/item-registration`,
+        path: `${MAIN.inventory}/materials`,
       },
-      { no: 23, text: "자재입고/불출", path: `${MAIN.iventory}/receipt-issue` },
-      { no: 24, text: "수불관리", path: `${MAIN.iventory}/stock-management` },
+      {
+        no: 23,
+        text: "자재입고/불출",
+        path: `${MAIN.inventory}/inout`,
+      },
+      { no: 24, text: "수불관리", path: `${MAIN.inventory}/stock` },
       {
         no: 25,
         text: "실사재고조정",
-        path: `${MAIN.iventory}/inventory-adjustment`,
+        path: `${MAIN.inventory}/adjustment`,
       },
     ],
   },

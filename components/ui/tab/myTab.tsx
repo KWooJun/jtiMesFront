@@ -301,7 +301,7 @@ const TabPanel = ({
   children?: React.ReactNode;
   label?: string;
 }) => {
-  return <div className="flex gap-6">{children}</div>;
+  return <div className="flex flex-col gap-6">{children}</div>;
 };
 
 MyTab.List = TabList;

@@ -1,7 +1,10 @@
 import MyTab, { TabList, TabPanel, TabPanels } from "@/components/ui/tab/myTab";
 import Spec from "./tabs/spec";
 import Visual from "./tabs/visual";
-import Winding from "./tabs/winding";
+import Winding from "./tabs/electric/winding";
+import Electric from "./tabs/electric/electric";
+import Heater from "./tabs/electric/heater";
+import Sensor from "./tabs/electric/sensor";
 // import VisualTable from "./tabs/visualTable";
 
 export default function Tab() {
@@ -24,6 +27,10 @@ export default function Tab() {
         </TabPanel>
         <TabPanel>
           <Winding />
+          <Electric />
+          <Sensor order={0} />
+          <Sensor order={1} />
+          <Heater />
         </TabPanel>
       </TabPanels>
     </MyTab>
