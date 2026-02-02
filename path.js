@@ -122,7 +122,7 @@ export const PATH = [
         text: "자재입고/불출",
         path: `${MAIN.inventory}/inout`,
       },
-      { no: 24, text: "수불관리", path: `${MAIN.inventory}/stock` },
+      { no: 24, text: "수불관리", path: `${MAIN.inventory}/inventoryManage` },
       {
         no: 25,
         text: "실사재고조정",

@@ -16,7 +16,11 @@ export default function Buttons() {
           수정
         </MyButton>
       </Link>
-      <MyButton variant="danger">삭제</MyButton>
+      <Link href={`/inventory/materials/delete/${selectedRow?.id}`}>
+        <MyButton variant="danger" disabled={!selectedRow}>
+          삭제
+        </MyButton>
+      </Link>
     </span>
   );
 }
