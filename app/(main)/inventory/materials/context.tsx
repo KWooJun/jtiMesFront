@@ -15,6 +15,10 @@ interface ContextType {
   onSearch: (filterData: any) => void;
   selectedRow: any;
   setSelectedRow: Dispatch<SetStateAction<any>>;
+  refreshData: () => void;
+  triggerRefresh: number;
+  closeModal: (() => void) | null;           // ← 추가
+  setCloseModal: Dispatch<SetStateAction<(() => void) | null>>;  // ← 추가
 }
 
 const Context = createContext<ContextType | null>(null);
@@ -23,10 +27,16 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
   const [selectedRow, setSelectedRow] = useState(null);
   const [clientFilters, setClientFilters] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
+  const [triggerRefresh, setTriggerRefresh] = useState(0);
+  const [closeModal, setCloseModal] = useState<(() => void) | null>(null);  // ← 추가
 
   const onSearch = (filterData: any) => {
     console.log("필터 변경:", filterData);
     setClientFilters(filterData.client);
+  };
+
+  const refreshData = () => {
+    setTriggerRefresh(prev => prev + 1);
   };
 
   const value = {
@@ -36,6 +46,10 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
     onSearch,
     selectedRow,
     setSelectedRow,
+    refreshData,
+    triggerRefresh,
+    closeModal,        // ← 추가
+    setCloseModal,     // ← 추가
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
