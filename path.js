@@ -57,12 +57,12 @@ export const PATH = [
     path: MAIN.process,
     children: [
       { no: 8, text: "작업계획", path: `${MAIN.process}/work-plan` },
-      { no: 9, text: "작업일조", path: `${MAIN.process}/work-schedule` },
+      { no: 9, text: "작업일보", path: `${MAIN.process}/work-report` },
       { no: 10, text: "공정별작업현황", path: `${MAIN.process}/work-status` },
       {
         no: 11,
         text: "생산현황 모니터링",
-        path: `${MAIN.process}/production-monitoring`,
+        path: `${MAIN.process}/monitoring`,
       },
       { no: 12, text: "표준운영절차", path: `${MAIN.process}/sop` },
     ],
