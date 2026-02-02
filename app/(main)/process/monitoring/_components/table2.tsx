@@ -16,6 +16,16 @@ export default function Table() {
         useMonitoringPage();
     const columns = [
         {
+            accessorKey: "completeDate",
+            header: "연도",
+            cell: ({ row }: any) => (
+                <span className="flex justify-center">{row.original.completeDate}</span>
+            ),
+            meta: {
+                hidden: true,
+            }
+        },
+        {
             accessorKey: "beforeWork",
             header: "작업전",
             cell: ({ row }: any) => (
