@@ -5,11 +5,10 @@ import { fetcher } from "@/libs/fetcher";
 import useSWR from "swr";
 import { useAdjustmentPage } from "../context";
 import { InventoryType } from "../types";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 export default function MaterialTable() {
     const { selectedMaterial, setSelectedMaterial, triggerRefresh } = useAdjustmentPage();
-    const isMounted = useRef(true);
 
     const { data, isLoading, mutate } = useSWR<InventoryType[]>(
         "/api/inventory/inventoryManage",
@@ -17,17 +16,18 @@ export default function MaterialTable() {
     );
 
     useEffect(() => {
-        isMounted.current = true; // 마운트 시 true로 설정
-        return () => {
-            isMounted.current = false; // 언마운트 시 false로 설정
-        };
-    }, []);
-
-    useEffect(() => {
-        if (isMounted.current) {
-            mutate(); // 마운트된 상태일 때만 mutate 호출
-        }
+        mutate();
     }, [triggerRefresh, mutate]);
+
+    // 선택된 자재가 목록에 없으면 초기화
+    useEffect(() => {
+        if (selectedMaterial && data) {
+            const exists = data.some(item => item.id === selectedMaterial.id);
+            if (!exists) {
+                setSelectedMaterial(null);
+            }
+        }
+    }, [data, selectedMaterial, setSelectedMaterial]);
 
     const columns = [
         { accessorKey: "materialName", header: "자재명" },
