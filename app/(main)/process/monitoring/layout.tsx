@@ -4,7 +4,7 @@ import Template from "@/components/layout/template";
 import MainLayout from "@/components/layout/mainLayout";
 import { MonitoringPageProvider } from "./monitoringPageContext";
 import Filter from "./_components/filter";
-// import ActionButtons from "./_components/actionButtons";
+
 
 export default function Layout({
                                    children,
@@ -16,7 +16,7 @@ export default function Layout({
             <Template
                 title="공정관리"
                 subTitle="생산현황 모니터링"
-                // filter={<Filter />}
+                filter={<Filter />}
             >
                 <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
             </Template>
@@ -26,8 +26,12 @@ export default function Layout({
 
 function PageSkeleton() {
     return (
-        <MainLayout direction="row" gap={4} wrap={false}>
+        <MainLayout direction="column" gap={4} wrap={false}>
             <Skeleton />
+            <MainLayout direction="row" gap={4} wrap={false}>
+                <Skeleton />
+                <Skeleton />
+            </MainLayout>
         </MainLayout>
     );
 }
