@@ -23,6 +23,21 @@ export default function AdjustmentTable() {
         }
     }, [triggerRefresh, selectedMaterial, mutate]);
 
+    // 자재가 변경되면 선택된 행 초기화
+    useEffect(() => {
+        setSelectedRow(null);
+    }, [selectedMaterial, setSelectedRow]);
+
+    // 선택된 행이 목록에 없으면 초기화
+    useEffect(() => {
+        if (selectedRow && data) {
+            const exists = data.some(item => item.id === selectedRow.id);
+            if (!exists) {
+                setSelectedRow(null);
+            }
+        }
+    }, [data, selectedRow, setSelectedRow]);
+
     const columns = [
         { accessorKey: "receiptDate", header: "조정일시" },
         { accessorKey: "existingQuantity", header: "기존수량" },

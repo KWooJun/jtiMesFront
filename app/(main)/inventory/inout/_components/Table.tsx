@@ -1,0 +1,72 @@
+"use client";
+
+import MainTable from "@/components/ui/mainTable";
+import { fetcher } from "@/libs/fetcher";
+import useSWR from "swr";
+import { useInoutPage } from "../context";
+import { MaterialReceiptType } from "../types";
+import { useEffect } from "react";
+
+export default function Table() {
+    const { selectedRow, setSelectedRow, triggerRefresh } = useInoutPage();
+
+    const { data, error, isLoading, mutate } = useSWR<MaterialReceiptType[]>(
+        "/api/inventory/inout",
+        fetcher.get,
+    );
+
+    useEffect(() => {
+        mutate();
+    }, [triggerRefresh, mutate]);
+
+    useEffect(() => {
+        if (selectedRow && data) {
+            const exists = data.some(item => item.id === selectedRow.id);
+            if (!exists) {
+                setSelectedRow(null);
+            }
+        }
+    }, [data, selectedRow, setSelectedRow]);
+
+    const columns = [
+        { accessorKey: "materialName", header: "자재명" },
+        { accessorKey: "materialDivision", header: "자재구분" },
+        { accessorKey: "standard", header: "규격" },
+        { accessorKey: "realQuantity", header: "실재고" },
+        { accessorKey: "unit", header: "단위" },
+        {
+            accessorKey: "division",
+            header: "구분",
+            cell: ({ row }: any) => (
+                <span className={row.original.division === 1 ? "text-blue-600" : "text-red-600"}>
+                    {row.original.division === 1 ? "입고" : "출고"}
+                </span>
+            )
+        },
+        { accessorKey: "quantity", header: "수량" },
+        { accessorKey: "reason", header: "사유" },
+        { accessorKey: "manager", header: "담당자" },
+        { accessorKey: "receiptDate", header: "일시" },
+        { accessorKey: "remark", header: "비고" },
+    ];
+
+    if (error) {
+        return <div className="text-red-500">데이터 로드 실패: {error.message}</div>;
+    }
+
+    if (isLoading) {
+        return <div>로딩 중...</div>;
+    }
+
+    return (
+        <div>
+            <h3 className="text-lg font-semibold mb-2">자재 입고/불출 내역</h3>
+            <MainTable
+                data={data || []}
+                columns={columns}
+                onRowClick={(row: any) => setSelectedRow(row)}
+                selectedRowId={selectedRow?.id}
+            />
+        </div>
+    );
+}
