@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { FormTable, FormRowController, FormInput } from "@/components/ui/form";
 import MySelect from "@/components/ui/input/mySelect";
 import { MaterialTransactionCreateSchema, MaterialTransactionCreateType } from "../types";
@@ -19,7 +19,7 @@ export default function Form1() {
             materialId: 0,
             quantity: 0,
             reason: "",
-            division: 0,
+            division: 1,
         },
     });
 
@@ -30,15 +30,14 @@ export default function Form1() {
                 return;
             }
 
-            // 수량을 숫자로 변환
             const payload = {
                 materialId: selectedMaterial.id,
-                quantity: Number(data.quantity),  // ← 명시적으로 숫자 변환
+                quantity: Number(data.quantity),
                 reason: data.reason,
-                division: Number(data.division),  // ← 명시적으로 숫자 변환
+                division: Number(data.division),
             };
 
-            console.log("전송 데이터:", payload);  // 디버깅용
+            console.log("전송 데이터:", payload);
 
             if (!validate(MaterialTransactionCreateSchema, payload)) return;
 
@@ -80,11 +79,19 @@ export default function Form1() {
                         name: "division",
                         label: "구분",
                         children: (
-                            <MySelect
-                                options={[
-                                    { label: "입고", value: 1 },
-                                    { label: "출고", value: 2 },
-                                ]}
+                            <Controller
+                                name="division"
+                                control={control}
+                                render={({ field }) => (
+                                    <MySelect
+                                        value={field.value}
+                                        onChange={field.onChange}
+                                        options={[
+                                            { label: "입고", value: 1 },
+                                            { label: "출고", value: 2 },
+                                        ]}
+                                    />
+                                )}
                             />
                         )
                     },

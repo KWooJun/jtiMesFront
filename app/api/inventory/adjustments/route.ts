@@ -18,3 +18,13 @@ export async function POST(request: NextRequest) {
         body,
     });
 }
+
+export async function PUT(request: NextRequest) {  // ← 추가!
+    const body = await request.json();
+
+    return proxy(request, {
+        method: "PUT",
+        endpoint: "/adjustment",
+        body,
+    });
+}

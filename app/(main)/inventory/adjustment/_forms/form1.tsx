@@ -18,7 +18,7 @@ export default function Form1() {
             materialId: 0,
             quantity: 0,
             reason: "",
-            remark: "",
+            // remark 제거
         },
     });
 
@@ -31,9 +31,9 @@ export default function Form1() {
 
             const payload = {
                 materialId: selectedMaterial.id,
-                quantity: Number(data.quantity),
+                quantity: data.quantity,
                 reason: data.reason,
-                remark: data.remark || "",
+                // remark 제거
             };
 
             if (!validate(MaterialAdjustmentCreateSchema, payload)) return;
@@ -82,16 +82,6 @@ export default function Form1() {
                         name: "reason",
                         label: "사유",
                         children: <FormInput placeholder="사유를 입력하세요" />
-                    },
-                ]}
-            />
-            <FormRowController
-                control={control}
-                fields={[
-                    {
-                        name: "remark",
-                        label: "비고",
-                        children: <FormInput placeholder="비고 (선택사항)" />
                     },
                 ]}
             />

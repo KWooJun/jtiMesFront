@@ -20,15 +20,7 @@ export default function Buttons() {
             const confirm = await showConfirm("조정 사유를 삭제하시겠습니까?");
             if (!confirm.isConfirmed) return;
 
-            // PUT 요청으로 reason만 null 처리
-            const payload = {
-                existingQuantity: selectedRow.existingQuantity,
-                quantity: selectedRow.quantity,
-                manager: selectedRow.manager,
-                reason: null,
-            };
-
-            await fetcher.put(`/api/material-adjustments/${selectedRow.id}`, payload);
+            await fetcher.put(`/api/inventory/adjustments/${selectedRow.id}`, {}); // ← payload 제거
             showSuccess("조정 사유가 삭제되었습니다.");
             setSelectedRow(null);
             refreshData();
