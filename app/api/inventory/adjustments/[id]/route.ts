@@ -6,11 +6,8 @@ export async function PUT(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const { id } = await params;
-    const body = await request.json();
-
     return proxy(request, {
         method: "PUT",
-        endpoint: `/adjustment/${id}`,
-        body,
+        endpoint: `/adjustment/${id}`,  // ← /inventoryManagement/adjustment에서 /adjustment로 변경
     });
 }
