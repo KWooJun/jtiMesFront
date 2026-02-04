@@ -93,9 +93,36 @@ export default function Table() {
         {
             accessorKey: "fileNameList",
             header: "첨부파일",
-            cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.fileNameList}</span>
-            ),
+            cell: ({ row }: any) => {
+                const fileNames = row.original.fileNameList;
+                if (!fileNames || fileNames.length === 0) {
+                    return <span className="flex justify-center text-gray-400">-</span>;
+                }
+
+                // 배열을 쉼표로 구분하여 표시
+                return (
+                    <span className="flex justify-center text-sm">
+                        {fileNames.join(', ')}
+                    </span>
+                );
+            },
+        },
+        {
+            accessorKey: "fileIdList",
+            header: "파일 ID",
+            cell: ({ row }: any) => {
+                const fileIds = row.original.fileIdList;
+                if (!fileIds || fileIds.length === 0) {
+                    return <span className="flex justify-center text-gray-400">-</span>;
+                }
+
+                return (
+                    <span className="flex justify-center text-sm">
+                        {fileIds.join(', ')}
+                    </span>
+                );
+            },
+            meta: { hidden: true }
         },
         {
             accessorKey: "storeDate",
