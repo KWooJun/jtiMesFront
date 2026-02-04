@@ -1,0 +1,68 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useForm, useFieldArray } from "react-hook-form";
+import MyModal from "@/components/ui/myModal";
+import Form from "../../_forms/form1";
+import MyButton from "@/components/ui/myButton";
+import { fetcher } from "@/libs/fetcher";
+import { mutate } from "swr";
+import { useQualityAnalysisPage } from "../../qualityAnalysisPageContext";
+import { useAlert } from "@/hooks/useAlert";
+import { useValidation } from "@/hooks/useValidation";
+import { qualityAnalysisSchema, QualityAnalysisType } from "../../types";
+
+export default function NewQualityAnalysisModal() {
+  const router = useRouter();
+  const { setSelectedRow } = useQualityAnalysisPage();
+  const { showSuccess, showError } = useAlert();
+  const { validate } = useValidation();
+
+  const { control, handleSubmit } = useForm<QualityAnalysisType>({
+    defaultValues: {
+      productId: 0,
+      projectId: "",
+      productName: "",
+      marking: "",
+      packaging: "",
+      result: "",
+      detailContent: "",
+    },
+  });
+
+  const handleClose = () => {
+    router.back();
+  };
+
+  const onSubmit = async (data: QualityAnalysisType) => {
+    try {
+      if (!validate(qualityAnalysisSchema, data)) {
+        return;
+      }
+
+      const result = await fetcher.post("/api/delivery/qualityAnalysis", data);
+      console.log("품질분석 등록 성공:", result);
+      setSelectedRow(result);
+
+      await mutate("/api/delivery/quality-analysis");
+      showSuccess("품질분석이 성공적으로 등록되었습니다");
+      router.back();
+    } catch (error) {
+      console.error("품질분석 등록 오류:", error);
+      showError(
+        error instanceof Error ? error.message : "품질분석 등록에 실패했습니다."
+      );
+    }
+  };
+
+  return (
+    <MyModal isOpen={true} onClose={handleClose} title="품질분석 등록">
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <Form control={control} />
+        <span className="flex justify-end mt-4">
+          <MyButton type="submit">저장</MyButton>
+        </span>
+      </form>
+    </MyModal>
+  );
+}

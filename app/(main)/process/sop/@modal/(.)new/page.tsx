@@ -13,7 +13,7 @@ import { useAlert } from "@/hooks/useAlert";
 import { useValidation } from "@/hooks/useValidation";
 import { sopSchema, SopType } from "../../types";
 
-export default function NewWorkPlanModal() {
+export default function NewSopModal() {
   const router = useRouter();
   const { setSelectedRow } = useSopPage();
   const { showSuccess, showError } = useAlert();

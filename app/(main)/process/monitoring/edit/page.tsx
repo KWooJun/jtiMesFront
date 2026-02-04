@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function EditCustomerPage() {
+export default function EditMonitoringPage() {
   redirect("/process/monitoring");
 }

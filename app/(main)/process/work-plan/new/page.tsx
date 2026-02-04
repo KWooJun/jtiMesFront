@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function NewCustomerPage() {
+export default function NewWorkPlanPage() {
   redirect("/process/work-plan");
 }

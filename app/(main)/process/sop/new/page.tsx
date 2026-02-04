@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function NewWorkReportPage() {
+export default function NewSopPage() {
   redirect("/process/sop");
 }
