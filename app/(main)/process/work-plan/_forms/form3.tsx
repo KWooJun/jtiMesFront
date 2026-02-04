@@ -117,31 +117,7 @@ export default function Form3({ control, index }: Form3Props) {
                                             </svg>
                                             <span className="text-sm text-green-700 font-medium">
                                                 {uploadedFile.originalName}
-                                                {uploadedFile.id && (
-                                                    <span className="ml-1 text-xs text-gray-500">
-                                                        (기존 파일)
-                                                    </span>
-                                                )}
                                             </span>
-                                        </div>
-                                        <div className="flex gap-2">
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
-                                                    input?.click();
-                                                }}
-                                                className="text-blue-500 hover:text-blue-700 text-sm font-medium"
-                                            >
-                                                변경
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={handleFileRemove}
-                                                className="text-red-500 hover:text-red-700 text-sm font-medium"
-                                            >
-                                                제거
-                                            </button>
                                         </div>
                                         <input
                                             type="file"

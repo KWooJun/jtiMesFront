@@ -23,3 +23,13 @@ export async function DOWNLOAD(
     });
 }
 
+export async function DELETE(
+    request: NextRequest,
+    { params }: { params: Promise<{ id: string }> },
+) {
+    const { id } = await params;
+    return proxy(request, {
+        method: "DELETE",
+        endpoint: `/workPlanFile/delete/${id}`,
+    });
+}

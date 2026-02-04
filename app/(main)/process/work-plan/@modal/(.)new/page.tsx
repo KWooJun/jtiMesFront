@@ -24,7 +24,6 @@ export default function NewWorkPlanModal() {
       projectId: "",
       productName: "",
       workContent: "",
-      managerName: 0,
       remark: "",
       files: [],
     },

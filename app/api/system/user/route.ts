@@ -3,6 +3,6 @@ import { proxy } from "@/libs/apiProxy";
 
 export async function GET(request: NextRequest) {
     return proxy(request, {
-        endpoint: `/system/user/getUserList`,
+        endpoint: `/api/system/user/getUserList`,
     });
 }
