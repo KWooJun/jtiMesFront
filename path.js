@@ -10,7 +10,7 @@ const MAIN = {
   "master-data": "/master-data",
   receiving: "/receiving",
   process: "/process",
-  quality: "/quality",
+  quality: "/delivery",
   energy: "/energy",
   inventory: "/inventory",
   monitoring: "/monitoring",
