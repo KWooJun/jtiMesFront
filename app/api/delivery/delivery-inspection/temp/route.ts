@@ -1,0 +1,11 @@
+import { NextRequest } from "next/server";
+import { proxy } from "@/libs/apiProxy";
+
+export async function POST(request: NextRequest) {
+    const body = await request.json();
+    return proxy(request, {
+        method: "POST",
+        endpoint: "/deliveryInspection/tempUpsert",
+        body,
+    });
+}
