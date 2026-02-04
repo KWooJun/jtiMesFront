@@ -17,6 +17,7 @@ export default function Form({ control }: FormProps) {
                         name: "projectId",
                         label: "프로젝트 ID",
                         children: <FormInput />,
+                        disabled: true,
                     },
                     {
                         name: "productName",

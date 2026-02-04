@@ -5,11 +5,10 @@ import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useWorkReportPage } from "../workReportPageContext";
-import { MonitoringType } from "@/app/(main)/process/monitoring/types";
-import {CustomerType} from "@/app/(main)/master-data/customer/types";
+import { WorkReportType } from "../types";
 
 export default function Table() {
-    const { data, error, isLoading } = useSWR<MonitoringType[]>(
+    const { data, error, isLoading } = useSWR<WorkReportType[]>(
         `/api/process/work-report`,
         fetcher.get,
     );
@@ -96,7 +95,7 @@ export default function Table() {
         }
     ];
 
-    const handleRowClick = (row: CustomerType) => {
+    const handleRowClick = (row: WorkReportType) => {
         setSelectedRow(row);
     };
 

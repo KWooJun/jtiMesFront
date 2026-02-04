@@ -5,7 +5,7 @@
 **Next JS**
 **TypeScript**
 **Tailwind CSS**
-**Tanstack Table**
+**Tanstack Table1**
 **SWR**
 **prisma**
 
