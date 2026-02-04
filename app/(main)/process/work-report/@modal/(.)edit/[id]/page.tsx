@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Form2 from "../../../_forms/form2";
 import MyButton from "@/components/ui/myButton";
 
-export default function EditCustomerModal() {
+export default function EditWorkReportModal() {
   const router = useRouter();
 
   const handleClose = () => {

@@ -12,7 +12,7 @@ import { useAlert } from "@/hooks/useAlert";
 import { useValidation } from "@/hooks/useValidation";
 import { workReportSchema, WorkReportType } from "../../types";
 
-export default function NewCustomerModal() {
+export default function NewWorkReportModal() {
   const router = useRouter();
   const { setSelectedRow } = useWorkReportPage();
   const { showSuccess, showError } = useAlert();
