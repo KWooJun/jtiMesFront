@@ -73,7 +73,7 @@ export const PATH = [
     children: [
       { no: 13, text: "출고검사", path: `${MAIN.quality}/shipping-inspection` },
       { no: 14, text: "품질분석", path: `${MAIN.quality}/quality-analysis` },
-      { no: 15, text: "재공재고", path: `${MAIN.quality}/wip-inventory` },
+      { no: 15, text: "재공재고", path: `${MAIN.quality}/work-inventory` },
       {
         no: 16,
         text: "제품출고관리",
