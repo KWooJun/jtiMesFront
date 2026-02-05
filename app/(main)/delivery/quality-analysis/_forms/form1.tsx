@@ -43,7 +43,13 @@ export default function Form({ control }: FormProps) {
                     {
                         name: "result",
                         label: "분석결과",
-                        children: <FormInput />,
+                        children: (
+                            <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value=""></option>
+                                <option value="합격">합격</option>
+                                <option value="불합격">불합격</option>
+                            </select>
+                        ),
                     },
                     {
                         name: "detailContent",

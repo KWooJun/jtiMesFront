@@ -21,6 +21,7 @@ export default function EditWorkInventoryModal() {
     const { control, handleSubmit } = useForm<WorkInventoryType>({
         defaultValues: {
             id: selectedRow.id || 0,
+            projectId: selectedRow.projectId || "",
             productName: selectedRow.productName || "",
             status: selectedRow.status || ""
         },
