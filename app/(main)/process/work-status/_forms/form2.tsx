@@ -96,7 +96,15 @@ export default function Form2() {
                     {
                         name: "status",
                         label: "진행현황",
-                        children: <FormInput />,
+                        children: (
+                            <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value=""></option>
+                                <option value="작업전">작업전</option>
+                                <option value="작업중">작업중</option>
+                                <option value="작업중지">작업중지</option>
+                                <option value="작업완료">작업완료</option>
+                            </select>
+                        ),
                     },
                     {
                         name: "workDate",
