@@ -65,7 +65,7 @@ export default function Table() {
           {row.original.createdAt || "-"}
         </span>
       ),
-      meta: { width: "120px" },
+      meta: { width: "150px" },
     },
     {
       accessorKey: "processName",
@@ -82,7 +82,7 @@ export default function Table() {
       header: "AI 예측 전력사용량",
       cell: ({ row }: any) => (
         <span className="flex justify-end">
-          {row.original.powerPredict?.toLocaleString() || "0"}
+          {row.original.powerPredict?.toLocaleString() || "-"}
         </span>
       ),
       meta: { width: "120px" },
@@ -92,7 +92,7 @@ export default function Table() {
       header: "실제 전력사용량",
       cell: ({ row }: any) => (
         <span className="flex justify-end">
-          {row.original.powerUsage?.toLocaleString() || "0"}
+          {row.original.powerUsage?.toLocaleString() || "-"}
         </span>
       ),
       meta: { width: "120px" },
@@ -102,7 +102,9 @@ export default function Table() {
       header: "전일대비(±)",
       cell: ({ row }: any) => {
         const diff = row.original.diff;
-        if (diff === null || diff === undefined) return <span>-</span>;
+        if (diff === null || diff === undefined || isNaN(diff)) {
+          return <span className="flex justify-end">-</span>;
+        }
         const isPositive = diff > 0;
         return (
           <span
