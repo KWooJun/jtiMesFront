@@ -28,9 +28,17 @@ export default function ActionButtons() {
 
   return (
     <span className="flex justify-end gap-2">
+      <Link href={"/energy/ai-prediction/new"}>
+        <MyButton disabled={!selectedRow?.id || selectedRow?.remark}>
+          등록
+        </MyButton>
+      </Link>
       <Link href={`/energy/ai-prediction/edit/${selectedRow?.id || ""}`}>
-        <MyButton disabled={!selectedRow?.id}>
-          {selectedRow?.remark ? "수정" : "등록"}
+        <MyButton
+          variant="success"
+          disabled={!selectedRow?.id || !selectedRow?.remark}
+        >
+          수정
         </MyButton>
       </Link>
       <MyButton

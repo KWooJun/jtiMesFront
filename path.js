@@ -93,7 +93,7 @@ export const PATH = [
       },
       {
         no: 19,
-        text: "기간별전력 사용량정보조회",
+        text: "기간별 전력 사용량정보조회",
         path: `${MAIN.energy}/period-usage`,
       },
       {
