@@ -10,9 +10,15 @@ export default function Filter() {
   const filterOptions = useMemo(() => {
     return [
       {
-        id: "period",
-        label: "날짜",
-        type: "period",
+        id: "startDate",
+        label: "시작일",
+        type: "date",
+        filterType: "server",
+      },
+      {
+        id: "endDate",
+        label: "종료일",
+        type: "date",
         filterType: "server",
       },
       {
@@ -24,5 +30,11 @@ export default function Filter() {
     ];
   }, [facetedValues]);
 
-  return <MyFilter filterOptions={filterOptions} onSearch={onSearch} />;
+  return (
+    <MyFilter
+      filterOptions={filterOptions}
+      onSearch={onSearch}
+      initialValues={{}}
+    />
+  );
 }

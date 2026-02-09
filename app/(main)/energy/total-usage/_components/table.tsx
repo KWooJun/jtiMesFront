@@ -19,21 +19,25 @@ export default function Table() {
 
   // serverFilters를 쿼리스트링으로 변환
   const queryString = useMemo(() => {
+    // console.log("serverFilters:", serverFilters); // 디버깅용
     const params = new URLSearchParams();
 
-    if (serverFilters.period) {
-      if (serverFilters.period.startDate) {
-        params.append("startDate", serverFilters.period.startDate);
-      }
-      if (serverFilters.period.endDate) {
-        params.append("endDate", serverFilters.period.endDate);
-      }
+    if (serverFilters.startDate && serverFilters.startDate.trim() !== "") {
+      params.append("startDate", serverFilters.startDate);
     }
 
-    if (serverFilters.facilityName) {
+    if (serverFilters.endDate && serverFilters.endDate.trim() !== "") {
+      params.append("endDate", serverFilters.endDate);
+    }
+
+    if (
+      serverFilters.facilityName &&
+      serverFilters.facilityName.trim() !== ""
+    ) {
       params.append("facilityName", serverFilters.facilityName);
     }
 
+    // console.log("Generated query string:", params.toString()); // 디버깅용
     return params.toString();
   }, [serverFilters]);
 
