@@ -1,0 +1,158 @@
+"use client";
+
+import MainTable from "@/components/ui/mainTable";
+import useSWR from "swr";
+import { fetcher } from "@/libs/fetcher";
+import Spinner from "@/components/ui/spinners";
+import { useAiPredictionPage } from "../aiPredictionPageContext";
+import { ElectroResType } from "../../types";
+import { useMemo } from "react";
+
+export default function Table() {
+  const {
+    selectedRow,
+    setSelectedRow,
+    clientFilters,
+    serverFilters,
+    setFacetedValues,
+  } = useAiPredictionPage();
+
+  // serverFilters를 쿼리스트링으로 변환
+  const queryString = useMemo(() => {
+    // console.log("serverFilters:", serverFilters); // 디버깅용
+    const params = new URLSearchParams();
+
+    if (serverFilters.startDate && serverFilters.startDate.trim() !== "") {
+      params.append("startDate", serverFilters.startDate);
+    }
+
+    if (serverFilters.endDate && serverFilters.endDate.trim() !== "") {
+      params.append("endDate", serverFilters.endDate);
+    }
+
+    if (
+      serverFilters.facilityName &&
+      serverFilters.facilityName.trim() !== ""
+    ) {
+      params.append("facilityName", serverFilters.facilityName);
+    }
+
+    // console.log("Generated query string:", params.toString()); // 디버깅용
+    return params.toString();
+  }, [serverFilters]);
+
+  const apiUrl = queryString ? `/api/energy?${queryString}` : `/api/energy`;
+
+  const { data, error, isLoading } = useSWR<ElectroResType[]>(
+    apiUrl,
+    fetcher.get,
+  );
+
+  const columns = [
+    {
+      accessorKey: "id",
+      header: "PK",
+      cell: ({ row }: any) => (
+        <span className="flex justify-center">{row.original.id}</span>
+      ),
+      meta: { hidden: true },
+    },
+    {
+      accessorKey: "createdAt",
+      header: "날짜",
+      cell: ({ row }: any) => (
+        <span className="flex justify-center">
+          {row.original.createdAt || "-"}
+        </span>
+      ),
+      meta: { width: "120px" },
+    },
+    {
+      accessorKey: "processName",
+      header: "공정명",
+      cell: ({ row }: any) => (
+        <span className="flex justify-center">
+          {row.original.processName || "-"}
+        </span>
+      ),
+      meta: { width: "120px" },
+    },
+    {
+      accessorKey: "powerPredict",
+      header: "AI 예측 전력사용량",
+      cell: ({ row }: any) => (
+        <span className="flex justify-end">
+          {row.original.powerPredict?.toLocaleString() || "0"}
+        </span>
+      ),
+      meta: { width: "120px" },
+    },
+    {
+      accessorKey: "powerUsage",
+      header: "실제 전력사용량",
+      cell: ({ row }: any) => (
+        <span className="flex justify-end">
+          {row.original.powerUsage?.toLocaleString() || "0"}
+        </span>
+      ),
+      meta: { width: "120px" },
+    },
+    {
+      accessorKey: "diff",
+      header: "전일대비(±)",
+      cell: ({ row }: any) => {
+        const diff = row.original.diff;
+        if (diff === null || diff === undefined) return <span>-</span>;
+        const isPositive = diff > 0;
+        return (
+          <span
+            className={`flex justify-end font-semibold ${
+              isPositive ? "text-red-600" : "text-gray-600"
+            }`}
+          >
+            {isPositive ? "+" : ""}
+            {diff.toLocaleString()}
+          </span>
+        );
+      },
+      meta: { width: "120px" },
+    },
+    {
+      accessorKey: "r2value",
+      header: "R²",
+      cell: ({ row }: any) => (
+        <span className="flex justify-end">
+          {row.original.r2value?.toLocaleString() || "0"}
+        </span>
+      ),
+      meta: { width: "120px" },
+    },
+    {
+      accessorKey: "remark",
+      header: "비고",
+      cell: ({ row }: any) => (
+        <span className="flex justify-start">{row.original.remark || "-"}</span>
+      ),
+    },
+  ];
+
+  const handleRowClick = (row: ElectroResType) => {
+    setSelectedRow(row);
+  };
+
+  return (
+    <div className="relative flex-1">
+      {isLoading && <Spinner />}
+      <MainTable
+        columns={columns}
+        data={data || []}
+        onRowClick={handleRowClick}
+        selectedRowId={selectedRow?.id}
+        filters={clientFilters}
+        onFacetedValues={setFacetedValues}
+        pageSize={20}
+      />
+      <div className="absolute right-2 text-xs mt-1">단위 : kWh</div>
+    </div>
+  );
+}
