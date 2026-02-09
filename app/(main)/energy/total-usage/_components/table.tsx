@@ -140,8 +140,9 @@ export default function Table() {
         selectedRowId={selectedRow?.id}
         filters={clientFilters}
         onFacetedValues={setFacetedValues}
+        pageSize={20}
       />
-      <div className="text-right text-xs text-gray-500 mt-1">단위 : kWh</div>
+      <div className="absolute right-2 text-xs mt-1">단위 : kWh</div>
     </div>
   );
 }
