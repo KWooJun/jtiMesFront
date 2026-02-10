@@ -39,6 +39,7 @@ export default function Table2() {
             cell: ({ row }: any) => (
                 <span className="flex justify-center">{row.original.storeDate}</span>
             ),
+            meta: { width: 100 }
         },
         {
             accessorKey: "deliveryDate",
@@ -46,6 +47,7 @@ export default function Table2() {
             cell: ({ row }: any) => (
                 <span className="flex justify-center">{row.original.deliveryDate}</span>
             ),
+            meta: { width: 100 }
         },
         {
             accessorKey: "createdAt",
@@ -53,6 +55,7 @@ export default function Table2() {
             cell: ({ row }: any) => (
                 <span className="flex justify-center">{row.original.createdAt}</span>
             ),
+            meta: { width: 100 }
         },
         {
             accessorKey: "repairContent",
@@ -77,6 +80,7 @@ export default function Table2() {
                     </span>
                 );
             },
+            meta: { width: 250 }
         },
     ];
 

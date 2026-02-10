@@ -1,44 +1,49 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+    createContext,
+    useContext,
+    useState,
+    Dispatch,
+    SetStateAction,
+} from "react";
 
-interface RepairHistoryContextType {
-    selectedRow: any;
-    setSelectedRow: (row: any) => void;
-    selectedStoreId: number | null; // 추가
-    setSelectedStoreId: (id: number | null) => void; // 추가
-    selectedDetailRow: any; // Table2에서 선택한 행
-    setSelectedDetailRow: (row: any) => void;
+interface RepairHistoryPageContextType {
     clientFilters: any;
-    setClientFilters: (filters: any) => void;
     facetedValues: any;
-    setFacetedValues: (values: any) => void;
+    setFacetedValues: Dispatch<SetStateAction<any>>;
+    onSearch: (filterData: any) => void;
+    selectedRow: any;
+    setSelectedRow: Dispatch<SetStateAction<any>>;
 }
 
-const RepairHistoryPageContext = createContext<RepairHistoryContextType | undefined>(undefined);
+const RepairHistoryPageContext = createContext<RepairHistoryPageContextType | null>(null);
 
-export function RepairHistoryPageProvider({ children }: { children: ReactNode }) {
-    const [selectedRow, setSelectedRow] = useState<any>({});
-    const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null);
-    const [selectedDetailRow, setSelectedDetailRow] = useState<any>({});
-    const [clientFilters, setClientFilters] = useState<any>({});
-    const [facetedValues, setFacetedValues] = useState<any>({});
+export function RepairHistoryPageProvider({
+                                         children,
+                                     }: {
+    children: React.ReactNode;
+}) {
+    const [selectedRow, setSelectedRow] = useState({});
+    const [clientFilters, setClientFilters] = useState({});
+    const [facetedValues, setFacetedValues] = useState({});
+
+    const onSearch = (filterData: any) => {
+        console.log("필터 변경:", filterData);
+        setClientFilters(filterData.client);
+    };
+
+    const value = {
+        clientFilters,
+        facetedValues,
+        setFacetedValues,
+        onSearch,
+        selectedRow,
+        setSelectedRow,
+    };
 
     return (
-        <RepairHistoryPageContext.Provider
-            value={{
-                selectedRow,
-                setSelectedRow,
-                selectedStoreId,
-                setSelectedStoreId,
-                selectedDetailRow,
-                setSelectedDetailRow,
-                clientFilters,
-                setClientFilters,
-                facetedValues,
-                setFacetedValues
-            }}
-        >
+        <RepairHistoryPageContext.Provider value={value}>
             {children}
         </RepairHistoryPageContext.Provider>
     );
@@ -47,7 +52,9 @@ export function RepairHistoryPageProvider({ children }: { children: ReactNode })
 export function useRepairHistoryPage() {
     const context = useContext(RepairHistoryPageContext);
     if (!context) {
-        throw new Error("useRepairHistoryPage must be used within RepairHistoryPageProvider");
+        throw new Error(
+            "useRepairHistoryPage must be used within a RepairHistoryPageProvider"
+        );
     }
     return context;
 }

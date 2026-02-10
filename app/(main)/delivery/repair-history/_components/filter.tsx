@@ -1,7 +1,7 @@
 "use client";
 
+import { useMemo } from "react";
 import { useRepairHistoryPage } from "../repairHistoryPageContext";
-import {useMemo} from "react";
 import MyFilter from "@/components/ui/myFilter";
 
 export default function Filter() {
@@ -25,7 +25,7 @@ export default function Filter() {
                 label: "프로젝트 ID",
                 type: "input",
                 filterType: "client",
-            }
+            },
         ];
     }, [facetedValues]);
 
