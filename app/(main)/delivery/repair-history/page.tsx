@@ -6,10 +6,10 @@ import FlexItem from "@/components/layout/flexItem";
 export default async function Page() {
     return (
         <MainLayout direction="row" gap={4} wrap={false}>
-            <FlexItem flex={0.8}>
+            <FlexItem flex={1}>
                 <Table1 />
             </FlexItem>
-            <FlexItem flex={1.7}>
+            <FlexItem flex={1.5}>
                 <Table2 />
             </FlexItem>
         </MainLayout>

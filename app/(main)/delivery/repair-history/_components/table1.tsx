@@ -32,9 +32,16 @@ export default function Table1() {
             ),
         },
         {
+            accessorKey: "projectId",
+            header: "프로젝트 ID",
+            cell: ({ row }: any) => (
+                <span className="flex justify-center">{row.original.projectId}</span>
+            ),
+        },
+        {
             accessorKey: "customerName",
             header: "업체명",
-            cell: ({ row }: any) => (
+            cell: ({row}: any) => (
                 <span className="flex justify-center">{row.original.customerName}</span>
             ),
         },
