@@ -64,10 +64,20 @@ export default function Table2() {
         {
             accessorKey: "fileName",
             header: "첨부파일",
-            cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.fileName}</span>
-            ),
-        }
+            cell: ({ row }: any) => {
+                const fileNames = row.original.fileName;
+                if (!fileNames || fileNames.length === 0) {
+                    return <span className="flex justify-center text-gray-400">-</span>;
+                }
+
+                // 배열을 쉼표로 구분하여 표시
+                return (
+                    <span className="flex justify-center text-sm">
+                        {fileNames.join(', ')}
+                    </span>
+                );
+            },
+        },
     ];
 
     const handleRowClick = (row: RepairHistoryType) => {

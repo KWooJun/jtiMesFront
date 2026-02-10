@@ -7,6 +7,7 @@ const fileSchema = z.object({
 
 export const repairHistorySchema = z.object({
     id: z.number().positive().optional(),
+    repairHistoryId: z.number().positive().optional(),
     productName: z.string().optional(),
     customerName: z.string().optional(),
     createdAts: z.string().optional(),
