@@ -6,6 +6,11 @@ import Electric from "./tabs/electric/electric";
 import Heater from "./tabs/electric/heater";
 import Sensor from "./tabs/electric/sensor";
 import ElectricWrapper from "./tabs/electric/electricWrapper";
+import MechanicalWrapper from "./tabs/mechanical/mechanicalWrapper";
+import Commutator from "./tabs/mechanical/commutator";
+import Spring from "./tabs/mechanical/spring";
+import Spacing from "./tabs/mechanical/spacing";
+import Clearance from "./tabs/mechanical/clearance";
 
 export default function Tab() {
   return (
@@ -33,6 +38,14 @@ export default function Tab() {
               <Sensor order={1} />
               <Heater />
             </ElectricWrapper>
+          </TabPanel>
+          <TabPanel>
+            <MechanicalWrapper>
+              <Commutator />
+              <Spring />
+              <Spacing />
+              <Clearance />
+            </MechanicalWrapper>
           </TabPanel>
         </TabPanels>
       </MyTab>
