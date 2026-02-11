@@ -38,14 +38,14 @@ interface DropdownPosition {
 }
 
 export default function MySelect({
-  option = null,
-  options = null,
-  value = null,
-  onChange = () => {},
-  placeholder = "선택",
-  size = "default",
-  disabled = false,
-}: MySelectProps) {
+                                   option = null,
+                                   options = null,
+                                   value = null,
+                                   onChange = () => {},
+                                   placeholder = "선택",
+                                   size = "default",
+                                   disabled = false,
+                                 }: MySelectProps) {
   const optionList: SelectOption[] = options || option?.options || [];
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownPosition, setDropdownPosition] = useState<DropdownPosition>({
@@ -62,25 +62,43 @@ export default function MySelect({
     setIsOpen(false);
   };
 
-  // 드롭다운 위치 계산
+  // 드롭다운 위치 계산 - 수정된 부분
   useEffect(() => {
     if (isOpen && buttonRef.current) {
-      const rect = buttonRef.current.getBoundingClientRect();
-      setDropdownPosition({
-        top: rect.bottom + window.scrollY,
-        left: rect.left + window.scrollX,
-        width: rect.width,
-      });
+      const updatePosition = () => {
+        if (buttonRef.current) {
+          const rect = buttonRef.current.getBoundingClientRect();
+          const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+          const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+
+          setDropdownPosition({
+            top: rect.bottom + scrollTop,
+            left: rect.left + scrollLeft,
+            width: rect.width,
+          });
+        }
+      };
+
+      updatePosition();
+
+      // 스크롤이나 리사이즈 시 위치 재계산
+      window.addEventListener('scroll', updatePosition, true);
+      window.addEventListener('resize', updatePosition);
+
+      return () => {
+        window.removeEventListener('scroll', updatePosition, true);
+        window.removeEventListener('resize', updatePosition);
+      };
     }
   }, [isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node) &&
-        buttonRef.current &&
-        !buttonRef.current.contains(event.target as Node)
+          dropdownRef.current &&
+          !dropdownRef.current.contains(event.target as Node) &&
+          buttonRef.current &&
+          !buttonRef.current.contains(event.target as Node)
       ) {
         setIsOpen(false);
       }
@@ -98,7 +116,7 @@ export default function MySelect({
         case "ArrowDown":
           event.preventDefault();
           setFocusedIndex((prev) =>
-            prev < optionList.length - 1 ? prev + 1 : prev,
+              prev < optionList.length - 1 ? prev + 1 : prev,
           );
           break;
         case "ArrowUp":
@@ -161,102 +179,102 @@ export default function MySelect({
   const currentStyles = sizeStyles[size] || sizeStyles.default;
 
   return (
-    <>
-      <div className="relative">
-        <button
-          ref={buttonRef}
-          type="button"
-          disabled={disabled}
-          onClick={() => !disabled && setIsOpen(!isOpen)}
-          className={`
+      <>
+        <div className="relative">
+          <button
+              ref={buttonRef}
+              type="button"
+              disabled={disabled}
+              onClick={() => !disabled && setIsOpen(!isOpen)}
+              className={`
             ${currentStyles.button} w-full rounded text-left
             border-1 transition-all duration-200
             ${
-              disabled
-                ? `cursor-not-allowed bg-gray-200 border-gray-300`
-                : `focus:outline-orange-400 focus:bg-orange-100 truncate
+                  disabled
+                      ? `cursor-not-allowed bg-gray-200 border-gray-300`
+                      : `focus:outline-orange-400 focus:bg-orange-100 truncate
                    ${
-                     selectedOption
-                       ? `text-gray-900 ${currentStyles.bg} ${size === "small" ? "border-gray-300" : "border-gray-200"}`
-                       : `text-gray-400 ${currentStyles.bg} ${size === "small" ? "border-gray-300" : "border-gray-200"}`
-                   }
+                          selectedOption
+                              ? `text-gray-900 ${currentStyles.bg} ${size === "small" ? "border-gray-300" : "border-gray-200"}`
+                              : `text-gray-400 ${currentStyles.bg} ${size === "small" ? "border-gray-300" : "border-gray-200"}`
+                      }
                    ${isOpen ? " border-gray-400" : "hover:border-gray-400"}`
-            }
+              }
           `}
-        >
-          <span>{selectedOption?.label || placeholder}</span>
-          <svg
-            className={`absolute ${currentStyles.icon} top-1/2 transform -translate-y-1/2 transition-transform duration-200 ${isOpen ? "rotate-180" : ""} text-gray-400`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </button>
-      </div>
+            <span>{selectedOption?.label || placeholder}</span>
+            <svg
+                className={`absolute ${currentStyles.icon} top-1/2 transform -translate-y-1/2 transition-transform duration-200 ${isOpen ? "rotate-180" : ""} text-gray-400`}
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+            >
+              <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
+        </div>
 
-      {/* 드롭다운 옵션들 - Portal로 body에 렌더링 */}
-      {isOpen &&
-        !disabled &&
-        createPortal(
-          <div
-            ref={dropdownRef}
-            style={{
-              position: "fixed",
-              top: `${dropdownPosition.top}px`,
-              left: `${dropdownPosition.left}px`,
-              width: `${dropdownPosition.width}px`,
-              zIndex: 9999,
-            }}
-            className={`${currentStyles.dropdown} bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-y-auto`}
-          >
-            {optionList.map((opt, index) => (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => handleOptionClick(opt.value)}
-                className={`
+        {/* 드롭다운 옵션들 - Portal로 body에 렌더링 */}
+        {isOpen &&
+            !disabled &&
+            createPortal(
+                <div
+                    ref={dropdownRef}
+                    style={{
+                      position: "absolute",
+                      top: `${dropdownPosition.top}px`,
+                      left: `${dropdownPosition.left}px`,
+                      width: `${dropdownPosition.width}px`,
+                      zIndex: 9999,
+                    }}
+                    className={`${currentStyles.dropdown} bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-y-auto`}
+                >
+                  {optionList.map((opt, index) => (
+                      <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => handleOptionClick(opt.value)}
+                          className={`
                   w-full ${currentStyles.option} text-left transition-colors duration-150
                   hover:bg-green-50 hover:text-green-700
                   ${
-                    value === opt.value
-                      ? "bg-green-100 text-green-800 font-medium"
-                      : focusedIndex === index
-                        ? "bg-green-50 text-green-700"
-                        : "text-gray-700"
-                  }
+                              value === opt.value
+                                  ? "bg-green-100 text-green-800 font-medium"
+                                  : focusedIndex === index
+                                      ? "bg-green-50 text-green-700"
+                                      : "text-gray-700"
+                          }
                   ${index === 0 ? "rounded-t-md" : ""}
                   ${index === optionList.length - 1 ? "rounded-b-md" : ""}
                 `}
-              >
-                <div className="flex items-center justify-between">
-                  <span>{opt.label}</span>
-                  {/* 선택된 항목에 체크 표시 */}
-                  {value === opt.value && (
-                    <svg
-                      className={`${currentStyles.checkIcon} text-green-600`}
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  )}
-                </div>
-              </button>
-            ))}
-          </div>,
-          document.body,
-        )}
-    </>
+                      >
+                        <div className="flex items-center justify-between">
+                          <span>{opt.label}</span>
+                          {/* 선택된 항목에 체크 표시 */}
+                          {value === opt.value && (
+                              <svg
+                                  className={`${currentStyles.checkIcon} text-green-600`}
+                                  fill="currentColor"
+                                  viewBox="0 0 20 20"
+                              >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clipRule="evenodd"
+                                />
+                              </svg>
+                          )}
+                        </div>
+                      </button>
+                  ))}
+                </div>,
+                document.body,
+            )}
+      </>
   );
 }

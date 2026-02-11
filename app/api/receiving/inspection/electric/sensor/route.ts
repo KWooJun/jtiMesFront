@@ -9,3 +9,12 @@ export async function GET(request: NextRequest) {
     endpoint: `/storeInspection/electroInspection/multiple?storeId=${id}`,
   });
 }
+
+export async function POST(request: NextRequest) {
+  const body = await request.json();
+  return proxy(request, {
+    method: "POST",
+    endpoint: "/storeInspection/electroInspection/multiple",
+    body,
+  });
+}
