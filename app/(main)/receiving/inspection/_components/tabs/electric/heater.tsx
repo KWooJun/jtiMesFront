@@ -5,32 +5,133 @@ import { usePage } from "../../../context";
 import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
 import { ElectricType } from "../../../types";
+import { useEffect, useState, useCallback, useMemo } from "react";
+import MySelect from "@/components/ui/input/mySelect";
+import { useAlert } from "@/hooks/useAlert";
+import { useElectricSave } from "./electricWrapper";
+
+interface CodeOption {
+  id: number;
+  code: string;
+  codeName: string;
+}
+
+const TEST_RESULT_OPTIONS = [
+  { label: "GOOD 양호", value: "GOOD 양호" },
+  { label: "FAIL 불량", value: "FAIL 불량" },
+];
+
+const DEFAULT_FORM_DATA: ElectricType[] = [
+  { order: 3, result: 0, testMethod: "", allowableLimit: "", testResult: "", storeId: 0 },
+  { order: 4, result: 0, testMethod: "", allowableLimit: "", testResult: "", storeId: 0 },
+];
 
 export default function Heater() {
   const { selectedRow } = usePage();
-  const { data, isLoading } = useSWR<ElectricType[]>(
-    selectedRow
-      ? `/api/receiving/inspection/electric?id=${selectedRow.id}`
-      : null,
-    fetcher.get,
+  const { showError } = useAlert();
+  const { registerSave } = useElectricSave();
+
+  const { data, isLoading, mutate } = useSWR<ElectricType[]>(
+      selectedRow
+          ? `/api/receiving/inspection/electric?id=${selectedRow.id}`
+          : null,
+      fetcher.get,
   );
 
-  console.log("data", data);
+  const { data: testMethodData } = useSWR<CodeOption[]>(
+      "/api/receiving/inspection/test-method",
+      fetcher.get,
+  );
+
+  const { data: allowableLimitData } = useSWR<CodeOption[]>(
+      "/api/receiving/inspection/allowable-limit",
+      fetcher.get,
+  );
+
+  useEffect(() => {
+    if (selectedRow?.id) {
+      mutate();
+    }
+  }, [selectedRow?.id, mutate]);
+
+  const filteredData = useMemo(() => {
+    if (data && data.length > 0) {
+      const filtered = data.filter(item => item.order === 3 || item.order === 4);
+      if (filtered.length > 0) {
+        return filtered;
+      }
+    }
+    return DEFAULT_FORM_DATA;
+  }, [data]);
+
+  const [formData, setFormData] = useState<ElectricType[]>(DEFAULT_FORM_DATA);
+
+  useEffect(() => {
+    setFormData(filteredData);
+  }, [filteredData]);
 
   const getHeader = (order: number) => {
     switch (order) {
-      case 1:
-        return "절연저항";
-      case 2:
-        return "성극지수";
       case 3:
-        return "권선저항";
-      case 4:
         return "절연저항";
+      case 4:
+        return "성극지수";
       default:
         return "항목";
     }
   };
+
+  const handleChange = useCallback((order: number, field: keyof ElectricType, value: any) => {
+    const actualValue = typeof value === 'object' && value?.target?.value
+        ? value.target.value
+        : value;
+
+    setFormData(prev => prev.map(item =>
+        item.order === order ? {
+          ...item,
+          [field]: field === 'result' ? (Number(actualValue) || 0) : actualValue
+        } : item
+    ));
+  }, []);
+
+  const handleSave = useCallback(async () => {
+    if (!selectedRow?.id) {
+      showError("입고 정보를 먼저 선택해주세요.");
+      throw new Error("No selected row");
+    }
+
+    for (const item of formData) {
+      const payload = {
+        ...item,
+        storeId: selectedRow.id,
+        id: data?.find(d => d.order === item.order)?.id || null,
+      };
+
+      await fetcher.post("/api/receiving/inspection/electric", payload);
+    }
+
+    await mutate();
+  }, [selectedRow, data, formData, mutate, showError]);
+
+  useEffect(() => {
+    registerSave("heater", handleSave);
+  }, [registerSave, handleSave]);
+
+  const testMethodSelectOptions = useMemo(() => {
+    if (!testMethodData) return [];
+    return testMethodData.map(option => ({
+      label: option.codeName,
+      value: option.codeName,
+    }));
+  }, [testMethodData]);
+
+  const allowableLimitSelectOptions = useMemo(() => {
+    if (!allowableLimitData) return [];
+    return allowableLimitData.map(option => ({
+      label: option.codeName,
+      value: option.codeName,
+    }));
+  }, [allowableLimitData]);
 
   const columns = [
     {
@@ -38,10 +139,81 @@ export default function Heater() {
       header: "항목",
       cell: (row: any) => getHeader(row.order),
     },
-    { accessorKey: "result", header: "측정값" },
-    { accessorKey: "testMethod", header: "시험방법" },
-    { accessorKey: "allowableLimit", header: "허용한도" },
-    { accessorKey: "testResult", header: "시험결과" },
+    {
+      accessorKey: "result",
+      header: "측정값",
+      cell: (row: any) => (
+          <input
+              type="number"
+              step="0.01"
+              value={row.result ?? 0}
+              onChange={(e) => handleChange(row.order, "result", e.target.value)}
+              className="w-full px-2 py-1 focus:outline-none bg-transparent"
+          />
+      ),
+    },
+    {
+      accessorKey: "testMethod",
+      header: "시험방법",
+      cell: (row: any) => (
+          <div className="w-full">
+            <MySelect
+                value={row.testMethod || ""}
+                onChange={(value) => {
+                  const actualValue = typeof value === 'object' && value?.target?.value
+                      ? value.target.value
+                      : value;
+                  handleChange(row.order, "testMethod", actualValue);
+                }}
+                options={testMethodSelectOptions}
+                placeholder="선택"
+            />
+          </div>
+      ),
+    },
+    {
+      accessorKey: "allowableLimit",
+      header: "허용한도",
+      cell: (row: any) => (
+          <div className="w-full">
+            <MySelect
+                value={row.allowableLimit || ""}
+                onChange={(value) => {
+                  const actualValue = typeof value === 'object' && value?.target?.value
+                      ? value.target.value
+                      : value;
+                  handleChange(row.order, "allowableLimit", actualValue);
+                }}
+                options={allowableLimitSelectOptions}
+                placeholder="선택"
+            />
+          </div>
+      ),
+    },
+    {
+      accessorKey: "testResult",
+      header: "시험결과",
+      cell: (row: any) => (
+          <div className="w-full">
+            <MySelect
+                value={row.testResult || ""}
+                onChange={(value) => {
+                  const actualValue = typeof value === 'object' && value?.target?.value
+                      ? value.target.value
+                      : value;
+                  handleChange(row.order, "testResult", actualValue);
+                }}
+                options={TEST_RESULT_OPTIONS}
+                placeholder="선택"
+            />
+          </div>
+      ),
+    },
   ];
-  return <SimpleTable columns={columns} data={data || []} />;
+
+  return (
+      <div>
+        <SimpleTable columns={columns} data={formData} />
+      </div>
+  );
 }

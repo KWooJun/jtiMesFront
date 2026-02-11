@@ -8,16 +8,17 @@ import { VisualType } from "../../types";
 import MySelect from "@/components/ui/input/mySelect";
 import { useAlert } from "@/hooks/useAlert";
 import { useState, useCallback, useEffect } from "react";
+import MyButton from "@/components/ui/myButton";
 
 const TEST_RESULT_OPTIONS = [
-  { label: "GOOD (양호)", value: "GOOD (양호)" },  // ← 변경
-  { label: "Corrosion (부식)", value: "Corrosion (부식)" },  // ← 변경
-  { label: "Fail (불량)", value: "Fail (불량)" },  // ← 변경
+  { label: "GOOD (양호)", value: "GOOD (양호)" },
+  { label: "Corrosion (부식)", value: "Corrosion (부식)" },
+  { label: "Fail (불량)", value: "Fail (불량)" },
 ];
 
 export default function Visual() {
   const { selectedRow } = usePage();
-  const { showSuccess, showError } = useAlert();
+  const { showSuccess, showError, showConfirm } = useAlert();
   const [localData, setLocalData] = useState<Record<number, string>>({});
 
   const { data, isLoading, mutate } = useSWR<VisualType[]>(
@@ -58,8 +59,6 @@ export default function Visual() {
         payload.id = Number(existingItem.id);
       }
 
-      console.log("전송 데이터:", JSON.stringify(payload, null, 2));
-
       await fetcher.post("/api/receiving/inspection/visual", payload);
       showSuccess("검사 결과가 저장되었습니다.");
       await mutate();
@@ -80,14 +79,37 @@ export default function Visual() {
     }
   }, [selectedRow, data, mutate, showSuccess, showError]);
 
+  const handleDeleteAll = useCallback(async () => {
+    if (!data || data.length === 0) {
+      showError("삭제할 검사 결과가 없습니다.");
+      return;
+    }
+
+    try {
+      const confirm = await showConfirm("모든 육안검사 결과를 삭제하시겠습니까?");
+      if (!confirm.isConfirmed) return;
+
+      // 모든 데이터 삭제
+      await Promise.all(
+          data.map((item) =>
+              fetcher.delete(`/api/receiving/inspection/visual/${item.id}`)
+          )
+      );
+
+      showSuccess("모든 검사 결과가 삭제되었습니다.");
+      await mutate();
+      setLocalData({});
+    } catch (error) {
+      console.error("삭제 에러:", error);
+      showError("검사 결과 삭제에 실패했습니다.");
+    }
+  }, [data, mutate, showSuccess, showError, showConfirm]);
 
   // 데이터 병합 (로컬 데이터 우선, 없으면 서버 데이터)
   const getValue = useCallback((order: number) => {
-    // 로컬에 변경사항이 있으면 우선 사용
     if (localData[order] !== undefined) {
       return localData[order];
     }
-    // 서버 데이터 사용
     const serverValue = data?.find((item) => item.order === order)?.testResult;
     return serverValue || "";
   }, [data, localData]);
@@ -271,5 +293,18 @@ export default function Visual() {
     },
   ];
 
-  return <SimpleTable columns={columns} data={transformedData} />;
+  return (
+      <div>
+        <div className="flex justify-end mb-2">
+          <MyButton
+              variant="danger"
+              onClick={handleDeleteAll}
+              disabled={!data || data.length === 0}
+          >
+            전체 삭제
+          </MyButton>
+        </div>
+        <SimpleTable columns={columns} data={transformedData} />
+      </div>
+  );
 }
