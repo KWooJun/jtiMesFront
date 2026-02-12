@@ -9,21 +9,19 @@ import { mutate } from "swr";
 
 export default function ActionButtons() {
     const { showError, showConfirm, showSuccess } = useAlert();
-    const { selectedDetailRow, setSelectedDetailRow, selectedStoreId } = useRepairHistoryPage();
+    const { selectedDetailRow, setSelectedDetailRow, selectedRow } = useRepairHistoryPage();
 
     const handleDelete = async () => {
         try {
             const confirm = await showConfirm(`삭제하시겠습니까?`);
             if (!confirm.isConfirmed) return;
 
-            // API 경로 수정 (실제 경로에 맞게)
             await fetcher.delete(`/api/delivery/repair-history/${selectedDetailRow?.id}`);
 
-            // Table2 데이터 새로고침 (selectedStoreId 사용)
-            if (selectedStoreId) {
-                await mutate(`/api/delivery/repair-history/${selectedStoreId}`);
+            // selectedRow.id 사용
+            if (selectedRow?.id) {
+                await mutate(`/api/delivery/repair-history/${selectedRow.id}`);
             }
-            // Table1 데이터도 새로고침
             await mutate("/api/delivery/repair-history");
 
             setSelectedDetailRow(null);
