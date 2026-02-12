@@ -1,3 +1,5 @@
+// app/(main)/receiving/inspection/_components/tabs.tsx
+
 import MyTab, { TabList, TabPanel, TabPanels } from "@/components/ui/tab/myTab";
 import Spec from "./tabs/spec";
 import Visual from "./tabs/visual";
@@ -12,6 +14,7 @@ import Spring from "./tabs/mechanical/spring";
 import Spacing from "./tabs/mechanical/spacing";
 import Clearance from "./tabs/mechanical/clearance";
 import MetalBearing from "./tabs/metalBearing";
+import Measures from "./tabs/measures"; // ⭐️ 추가
 
 export default function Tab() {
   return (
@@ -52,7 +55,7 @@ export default function Tab() {
             <MetalBearing />
           </TabPanel>
           <TabPanel>
-            {/* 문제점 및 대책 컴포넌트 */}
+            <Measures /> {/* ⭐️ 추가 */}
           </TabPanel>
         </TabPanels>
       </MyTab>
