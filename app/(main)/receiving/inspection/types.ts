@@ -103,6 +103,13 @@ export const MetalInspectionSchema = z.object({
   unit: z.string(),
 });
 
+export const MeasuresSchema = z.object({
+  id: z.number().optional(),
+  storeId: z.number(),
+  problem: z.string(),
+  measure: z.string(),
+});
+
 export type StoreType = z.infer<typeof StoreSchema>;
 export type SpecType = z.infer<typeof SpecSchema>;
 export type VisualType = z.infer<typeof VisualSchema>;
@@ -112,3 +119,4 @@ export type SensorType = z.infer<typeof SensorSchema>;
 export type MetalBearingType = z.infer<typeof MetalBearingSchema>;
 export type MetalEndPlayType = z.infer<typeof MetalEndPlaySchema>;
 export type MetalInspectionType = z.infer<typeof MetalInspectionSchema>;
+export type MeasuresType = z.infer<typeof MeasuresSchema>;
