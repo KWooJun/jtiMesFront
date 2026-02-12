@@ -50,7 +50,7 @@ const DEFAULT_FORM_DATA = {
 export default function Winding() {
   const { selectedRow } = usePage();
   const { showError } = useAlert();
-  const { registerSave } = useElectricSave();
+  const { registerSave, registerMutate } = useElectricSave();
 
   const { data, isLoading, mutate } = useSWR<WindingType>(
       selectedRow
@@ -152,7 +152,10 @@ export default function Winding() {
 
   useEffect(() => {
     registerSave("winding", handleSave);
-  }, [registerSave, handleSave]);
+    registerMutate("winding", async () => {
+      await mutate();
+    });
+  }, [registerSave, registerMutate, handleSave, mutate]);
 
   const formattedData = useMemo(() => {
     const row: any = {
