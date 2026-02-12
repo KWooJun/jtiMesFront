@@ -9,7 +9,7 @@ export const productInOutSchema = z.object({
     deliveryDate: z.string().optional(),
     userName: z.string().optional(),
     status: z.string().optional(),
-    storeType: z.string().optional(),
+    storeDivision: z.string().optional(),
 });
 
 export type ProductInOutType = z.infer<typeof productInOutSchema>;
