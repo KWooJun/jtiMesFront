@@ -2,7 +2,7 @@ import z from "zod";
 
 export const productOutSchema = z.object({
     id: z.number().optional(),
-    productId: z.number().optional(),
+    productId: z.coerce.number().optional(),
     projectId: z.string().optional(),
     productName: z.string().optional(),
     customerName: z.string().optional(),

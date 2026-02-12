@@ -2,7 +2,7 @@ import z from "zod";
 
 export const qualityAnalysisSchema = z.object({
     id: z.number().optional(),
-    productId: z.number().optional(),
+    productId: z.coerce.number().optional(),
     projectId: z.string().optional(),
     productName: z.string().optional(),
     marking: z.string().optional(),

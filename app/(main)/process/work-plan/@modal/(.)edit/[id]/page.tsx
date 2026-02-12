@@ -37,7 +37,6 @@ export default function EditWorkPlanModal() {
             id: selectedRow.id || 0,
             productId: selectedRow.productId || 0,
             projectId: selectedRow.projectId || "",
-            productName: selectedRow.productName || "",
             workContent: selectedRow.workContent || "",
             managerId: selectedRow.managerId || null,
             remark: selectedRow.remark || "",
