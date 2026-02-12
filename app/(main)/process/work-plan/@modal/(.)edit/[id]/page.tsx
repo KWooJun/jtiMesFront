@@ -32,9 +32,10 @@ export default function EditWorkPlanModal() {
         fileName: name,
     }));
 
-    const { control, handleSubmit } = useForm<WorkPlanType>({
+    const { control, handleSubmit, setValue } = useForm<WorkPlanType>({
         defaultValues: {
             id: selectedRow.id || 0,
+            productId: selectedRow.productId || 0,
             projectId: selectedRow.projectId || "",
             productName: selectedRow.productName || "",
             workContent: selectedRow.workContent || "",
@@ -62,7 +63,6 @@ export default function EditWorkPlanModal() {
 
     const handleRemoveFile = async (index: number) => {
         const fileId = fields[index].fileId;
-
         // 기존 파일이면 서버에서 삭제
         if (fileId) {
             try {
@@ -114,7 +114,7 @@ export default function EditWorkPlanModal() {
     return (
         <MyModal isOpen={true} onClose={handleClose} title="작업계획 수정">
             <form onSubmit={handleSubmit(onSubmit)}>
-                <Form2 control={control} />
+                <Form2 control={control} setValue={setValue}/>
 
                 <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
                     <span className="text-sm font-semibold">파일 정보</span>

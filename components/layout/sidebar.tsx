@@ -10,6 +10,7 @@ import {
   Monitor,
   Shield,
   ChevronDown,
+  TabletSmartphone,
 } from "lucide-react";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -24,6 +25,7 @@ const getMenuIcon = (menuText: string) => {
     전기에너지: Zap,
     자재관리: Archive,
     모니터링: Monitor,
+    POP: TabletSmartphone ,
     시스템: Shield,
   };
   return icons[menuText] || Settings;

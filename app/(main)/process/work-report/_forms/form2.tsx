@@ -1,6 +1,7 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
+import { useEffect, useRef } from "react";
 import {
     FormTable,
     FormRowController,
@@ -12,7 +13,7 @@ import { fetcher } from "@/libs/fetcher";
 import { useAlert } from "@/hooks/useAlert";
 import { useWorkReportPage } from "../workReportPageContext";
 import { useRouter } from "next/navigation";
-import {mutate} from "swr";
+import useSWR, { mutate } from "swr";
 
 export default function Form2() {
     const { validate } = useValidation();
@@ -20,9 +21,12 @@ export default function Form2() {
     const { selectedRow } = useWorkReportPage();
     const router = useRouter();
 
-    const { control, handleSubmit } = useForm<WorkReportType>({
+    const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
+
+    const { control, handleSubmit, setValue } = useForm<WorkReportType>({
         defaultValues: {
             id: selectedRow.id || 0,
+            productId: selectedRow.productId || 0,
             projectId: selectedRow.projectId || "",
             workType: selectedRow.workType || "",
             productName: selectedRow.productName || "",
@@ -33,6 +37,28 @@ export default function Form2() {
             endTime: selectedRow.endTime || "",
         },
     });
+
+    const productId = useWatch({ control, name: "productId" });
+    const isInitialMount = useRef(true);
+
+    useEffect(() => {
+        if (isInitialMount.current) {
+            isInitialMount.current = false;
+            return;
+        }
+
+        if (productId) {
+            fetcher.get(`/api/master-data/product/${productId}`)
+                .then((res: any) => {
+                    setValue("projectId", res.message ?? "");
+                })
+                .catch((err: any) => {
+                    console.error("제품 상세 조회 오류:", err);
+                });
+        } else {
+            setValue("projectId", "");
+        }
+    }, [productId, setValue]);
 
     const onSubmit = async (data: WorkReportType) => {
         try {
@@ -53,6 +79,7 @@ export default function Form2() {
         }
     };
 
+    console.log("selectedRow.productId:", selectedRow.productId, typeof selectedRow.productId);
     return (
         <FormTable onSubmit={handleSubmit(onSubmit)}>
             <FormRowController
@@ -62,11 +89,24 @@ export default function Form2() {
                         name: "projectId",
                         label: "프로젝트 ID",
                         children: <FormInput />,
+                        disabled: true,
                     },
                     {
-                        name: "productName",
+                        name: "productId",
                         label: "제품명",
-                        children: <FormInput />,
+                        children: (
+                            <select
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                disabled={productLoading}
+                            >
+                                <option value="">제품을 선택하세요</option>
+                                {products?.map((product: any) => (
+                                    <option key={product.id} value={product.id}>
+                                        {product.productName}
+                                    </option>
+                                ))}
+                            </select>
+                        ),
                     },
                     {
                         name: "workType",

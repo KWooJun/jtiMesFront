@@ -14,6 +14,7 @@ const MAIN = {
   energy: "/energy",
   inventory: "/inventory",
   monitoring: "/monitoring",
+  pop: "/pop",
 };
 
 export const PATH = [
@@ -141,43 +142,63 @@ export const PATH = [
       },
     ],
   },
-
+  {
+    text: "POP",
+    path: MAIN.pop,
+    children: [
+      {
+        no: 27,
+        text: "제품입출고등록",
+        path: `${MAIN.pop}/product-inout`,
+      },
+      {
+        no: 28,
+        text: "제품이력조회",
+        path: `${MAIN.pop}/product-history`,
+      },
+      {
+        no: 29,
+        text: "공정별 정보등록",
+        path: `${MAIN.pop}/process-info`,
+      },
+    ],
+  },
   {
     text: "시스템",
     path: MAIN.system,
     children: [
       {
-        no: 27,
+        no: 30,
         text: "사용자 등록",
         path: `${MAIN.system}/user`,
       },
       {
-        no: 28,
+        no: 31,
         text: "사용자 그룹권한 관리",
         path: `${MAIN.system}/user-role`,
       },
       {
-        no: 29,
+        no: 32,
         text: "그룹 등록",
         path: `${MAIN.system}/group`,
       },
       {
-        no: 30,
+        no: 33,
         text: "그룹 권한 설정",
         path: `${MAIN.system}/group-role`,
       },
       {
-        no: 31,
+        no: 34,
         text: "시스템 보안",
         path: `${MAIN.system}/security`,
       },
       {
-        no: 32,
+        no: 35,
         text: "사용이력 관리",
         path: `${MAIN.system}/login-history`,
       },
       {
-        no: 33,
+        no: 36,
         text: "사용자 개인 관리",
         path: `${MAIN.system}/profile`,
       },

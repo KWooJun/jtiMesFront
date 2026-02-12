@@ -18,7 +18,7 @@ export default function NewWorkReportModal() {
   const { showSuccess, showError } = useAlert();
   const { validate } = useValidation();
 
-  const { control, handleSubmit } = useForm<WorkReportType>({
+  const { control, handleSubmit, setValue } = useForm<WorkReportType>({
     defaultValues: {
       projectId: "",
       productName: "",
@@ -59,7 +59,7 @@ export default function NewWorkReportModal() {
   return (
     <MyModal isOpen={true} onClose={handleClose} title="작업일보 등록">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} />
+        <Form control={control} setValue={setValue}/>
         <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>
