@@ -38,21 +38,23 @@ export const ElectricSchema = z.object({
   result: z.number(),
   order: z.number(),
 });
+
 export const WindingSchema = z.object({
   id: z.number().optional(),
   testMethod: z.string(),
   allowableLimit: z.string(),
   testResult: z.string(),
   resultList: z.array(
-    z.object({
-      id: z.number().optional(),
-      windingResistance: z.string(),
-      unit: z.string(),
-      result: z.number(),
-      order: z.number(),
-    }),
+      z.object({
+        id: z.number().optional(),
+        windingResistance: z.string(),
+        unit: z.string(),
+        result: z.number(),
+        order: z.number(),
+      }),
   ),
 });
+
 export const SensorSchema = z.object({
   id: z.number().optional(),
   testMethod: z.string(),
@@ -60,12 +62,45 @@ export const SensorSchema = z.object({
   allowableLimit: z.string(),
   testResult: z.string(),
   resultList: z.array(
-    z.object({
-      id: z.number().optional(),
-      result: z.number(),
-      order: z.number(),
-    }),
+      z.object({
+        id: z.number().optional(),
+        result: z.number(),
+        order: z.number(),
+      }),
   ),
+});
+
+// 메탈 베어링 스키마 추가
+export const MetalBearingSchema = z.object({
+  id: z.number().optional(),
+  storeId: z.number(),
+  testMethod: z.string(),
+  allowableLimit: z.string(),
+  testResult: z.string(),
+  angle90: z.number(),
+  angle180: z.number(),
+  angle270: z.number(),
+  unit: z.string(),
+});
+
+export const MetalEndPlaySchema = z.object({
+  id: z.number().optional(),
+  storeId: z.number(),
+  pull: z.number(),
+  push: z.number(),
+  total: z.number().optional(),
+  unit: z.string(),
+});
+
+export const MetalInspectionSchema = z.object({
+  id: z.number().optional(),
+  storeId: z.number(),
+  resultIn: z.number(),
+  resultOut: z.number(),
+  division: z.string(),
+  item: z.string(),
+  order: z.number(),
+  unit: z.string(),
 });
 
 export type StoreType = z.infer<typeof StoreSchema>;
@@ -74,3 +109,6 @@ export type VisualType = z.infer<typeof VisualSchema>;
 export type ElectricType = z.infer<typeof ElectricSchema>;
 export type WindingType = z.infer<typeof WindingSchema>;
 export type SensorType = z.infer<typeof SensorSchema>;
+export type MetalBearingType = z.infer<typeof MetalBearingSchema>;
+export type MetalEndPlayType = z.infer<typeof MetalEndPlaySchema>;
+export type MetalInspectionType = z.infer<typeof MetalInspectionSchema>;

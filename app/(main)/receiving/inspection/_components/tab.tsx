@@ -11,6 +11,7 @@ import Commutator from "./tabs/mechanical/commutator";
 import Spring from "./tabs/mechanical/spring";
 import Spacing from "./tabs/mechanical/spacing";
 import Clearance from "./tabs/mechanical/clearance";
+import MetalBearing from "./tabs/metalBearing";
 
 export default function Tab() {
   return (
@@ -46,6 +47,12 @@ export default function Tab() {
               <Spacing />
               <Clearance />
             </MechanicalWrapper>
+          </TabPanel>
+          <TabPanel>
+            <MetalBearing />
+          </TabPanel>
+          <TabPanel>
+            {/* 문제점 및 대책 컴포넌트 */}
           </TabPanel>
         </TabPanels>
       </MyTab>

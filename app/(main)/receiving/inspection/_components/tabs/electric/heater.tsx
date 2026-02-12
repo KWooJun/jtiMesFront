@@ -29,7 +29,7 @@ const DEFAULT_FORM_DATA: ElectricType[] = [
 export default function Heater() {
   const { selectedRow } = usePage();
   const { showError } = useAlert();
-  const { registerSave } = useElectricSave();
+  const { registerSave, registerMutate } = useElectricSave();
 
   const { data, isLoading, mutate } = useSWR<ElectricType[]>(
       selectedRow
@@ -115,7 +115,10 @@ export default function Heater() {
 
   useEffect(() => {
     registerSave("heater", handleSave);
-  }, [registerSave, handleSave]);
+    registerMutate("heater", async () => {
+      await mutate();
+    });
+  }, [registerSave, registerMutate, handleSave, mutate]);
 
   const testMethodSelectOptions = useMemo(() => {
     if (!testMethodData) return [];
