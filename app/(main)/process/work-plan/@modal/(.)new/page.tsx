@@ -19,10 +19,9 @@ export default function NewWorkPlanModal() {
   const { showSuccess, showError } = useAlert();
   const { validate } = useValidation();
 
-  const { control, handleSubmit } = useForm<WorkPlanType>({
+  const { control, handleSubmit, setValue } = useForm<WorkPlanType>({
     defaultValues: {
       projectId: "",
-      productName: "",
       workContent: "",
       remark: "",
       files: [],
@@ -81,7 +80,7 @@ export default function NewWorkPlanModal() {
   return (
       <MyModal isOpen={true} onClose={handleClose} title="작업계획 등록">
         <form onSubmit={handleSubmit(onSubmit)}>
-          <Form control={control} />
+          <Form control={control} setValue={setValue}/>
 
           <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
             <span className="text-sm font-semibold">파일 정보</span>

@@ -18,9 +18,10 @@ export default function EditQualityAnalysisModal() {
     const { showSuccess, showError } = useAlert();
     const { validate } = useValidation();
 
-    const { control, handleSubmit } = useForm<QualityAnalysisType>({
+    const { control, handleSubmit, setValue } = useForm<QualityAnalysisType>({
         defaultValues: {
             id: selectedRow.id || 0,
+            productId: selectedRow.productId || 0,
             projectId: selectedRow.projectId || "",
             productName: selectedRow.productName || "",
             marking: selectedRow.marking || "",
@@ -58,7 +59,7 @@ export default function EditQualityAnalysisModal() {
     return (
         <MyModal isOpen={true} onClose={handleClose} title="품질분석 수정">
             <form onSubmit={handleSubmit(onSubmit)}>
-                <Form2 control={control} />
+                <Form2 control={control} setValue={setValue} />
 
                 <span className="flex justify-end mt-4">
                     <MyButton type="submit">저장</MyButton>

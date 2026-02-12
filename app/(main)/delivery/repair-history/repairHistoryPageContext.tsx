@@ -15,16 +15,22 @@ interface RepairHistoryPageContextType {
     onSearch: (filterData: any) => void;
     selectedRow: any;
     setSelectedRow: Dispatch<SetStateAction<any>>;
+    selectedStoreId: number | null;
+    setSelectedStoreId: Dispatch<SetStateAction<number | null>>;
+    selectedDetailRow: any;
+    setSelectedDetailRow: Dispatch<SetStateAction<any>>;
 }
 
 const RepairHistoryPageContext = createContext<RepairHistoryPageContextType | null>(null);
 
 export function RepairHistoryPageProvider({
-                                         children,
-                                     }: {
+                                              children,
+                                          }: {
     children: React.ReactNode;
 }) {
     const [selectedRow, setSelectedRow] = useState({});
+    const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null);
+    const [selectedDetailRow, setSelectedDetailRow] = useState({});
     const [clientFilters, setClientFilters] = useState({});
     const [facetedValues, setFacetedValues] = useState({});
 
@@ -40,6 +46,10 @@ export function RepairHistoryPageProvider({
         onSearch,
         selectedRow,
         setSelectedRow,
+        selectedStoreId,
+        setSelectedStoreId,
+        selectedDetailRow,
+        setSelectedDetailRow,
     };
 
     return (

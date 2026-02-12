@@ -18,7 +18,7 @@ export default function NewWorkInventoryModal() {
   const { showSuccess, showError } = useAlert();
   const { validate } = useValidation();
 
-  const { control, handleSubmit } = useForm<WorkInventoryType>({
+  const { control, handleSubmit, setValue } = useForm<WorkInventoryType>({
     defaultValues: {
       productName: "",
       status: ""
@@ -53,7 +53,7 @@ export default function NewWorkInventoryModal() {
   return (
     <MyModal isOpen={true} onClose={handleClose} title="재공재고 등록">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} />
+        <Form control={control} setValue={setValue}/>
         <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>

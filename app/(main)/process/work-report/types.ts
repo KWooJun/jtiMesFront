@@ -2,6 +2,7 @@ import z from "zod";
 
 export const workReportSchema = z.object({
     id: z.number().positive().optional(),
+    productId: z.number().optional(),
     projectId: z.string().optional(),
     productName: z.string().optional(),
     customerName: z.string().optional(),

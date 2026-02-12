@@ -1,27 +1,40 @@
 "use client";
 
-import { Control, useController } from "react-hook-form";
+import { Control, UseFormSetValue, useController, useWatch } from "react-hook-form";
+import { useEffect } from "react";
 import { FormTable, FormRowController, FormInput } from "@/components/ui/form";
 import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
 
 interface FormProps {
     control: Control<any>;
+    setValue: UseFormSetValue<any>;
 }
 
-export default function Form1({ control }: FormProps) {
-// 사용자 목록 가져오기
-    const { data: users, error, isLoading } = useSWR('/api/system/user', fetcher.get);
+export default function Form1({ control, setValue }: FormProps) {
+    const { data: users, isLoading: userLoading } = useSWR('/api/system/user', fetcher.get);
+    const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
 
     const { field: managerField } = useController({
         control,
         name: "managerId",
     });
 
-    // 디버깅 정보
-    if (error) console.error("사용자 목록 로드 오류:", error);
-    if (isLoading) console.log("사용자 목록 로딩 중...");
-    if (users) console.log("사용자 목록:", users);
+    const productId = useWatch({ control, name: "productId" });
+
+    useEffect(() => {
+        if (productId) {
+            fetcher.get(`/api/master-data/product/${productId}`)
+                .then((res: any) => {
+                    setValue("projectId", res.message ?? "");
+                })
+                .catch((err: any) => {
+                    console.error("제품 상세 조회 오류:", err);
+                });
+        } else {
+            setValue("projectId", "");
+        }
+    }, [productId, setValue]);
 
     return (
         <FormTable noForm>
@@ -35,9 +48,21 @@ export default function Form1({ control }: FormProps) {
                         disabled: true,
                     },
                     {
-                        name: "productName",
+                        name: "productId",
                         label: "제품명",
-                        children: <FormInput />,
+                        children: (
+                            <select
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                disabled={productLoading}
+                            >
+                                <option value="">제품을 선택하세요</option>
+                                {products?.map((product: any) => (
+                                    <option key={product.id} value={product.id}>
+                                        {product.productName}
+                                    </option>
+                                ))}
+                            </select>
+                        ),
                     },
                     {
                         name: "workContent",
@@ -58,11 +83,10 @@ export default function Form1({ control }: FormProps) {
                                 value={managerField.value || ""}
                                 onChange={(e) => {
                                     const value = e.target.value ? parseInt(e.target.value) : null;
-                                    console.log("선택된 담당자 ID:", value);
                                     managerField.onChange(value);
                                 }}
                                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                disabled={isLoading}
+                                disabled={userLoading}
                             >
                                 <option value="">담당자를 선택하세요</option>
                                 {users?.map((user: any) => (

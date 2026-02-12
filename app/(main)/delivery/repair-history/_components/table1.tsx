@@ -55,6 +55,7 @@ export default function Table1() {
     ];
 
     const handleRowClick = (row: RepairHistoryType) => {
+        console.log("Table1 클릭:", row.id);
         setSelectedRow(row);
         setSelectedStoreId(row.id);
     };

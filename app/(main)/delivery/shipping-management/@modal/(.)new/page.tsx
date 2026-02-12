@@ -18,7 +18,7 @@ export default function NewProductOutModal() {
   const { showSuccess, showError } = useAlert();
   const { validate } = useValidation();
 
-  const { control, handleSubmit } = useForm<ProductOutType>({
+  const { control, handleSubmit, setValue } = useForm<ProductOutType>({
     defaultValues: {
       productName: "",
       status: ""
@@ -53,7 +53,7 @@ export default function NewProductOutModal() {
   return (
     <MyModal isOpen={true} onClose={handleClose} title="제품출고관리 등록">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} />
+        <Form control={control} setValue={setValue}/>
         <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>

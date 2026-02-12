@@ -10,7 +10,8 @@ import { RepairHistoryType } from "../types";
 export default function Table2() {
     const { selectedStoreId, selectedDetailRow, setSelectedDetailRow, clientFilters, setFacetedValues } =
         useRepairHistoryPage();
-
+// Table2에서
+    console.log("selectedStoreId:", selectedStoreId);
     // selectedStoreId를 사용 (변경되지 않음)
     const { data, error, isLoading } = useSWR<RepairHistoryType[]>(
         selectedStoreId ? `/api/delivery/repair-history/${selectedStoreId}` : null,
