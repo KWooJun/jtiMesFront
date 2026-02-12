@@ -8,6 +8,6 @@ export async function DELETE(
     const { id } = await params;
     return proxy(request, {
         method: "DELETE",
-        endpoint: `/inventoryManagement/${id}`,
+        endpoint: `/itemInOut/itemIn/${id}`,
     });
 }

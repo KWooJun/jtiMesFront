@@ -7,22 +7,22 @@ import Form from "../../_forms/form1";
 import MyButton from "@/components/ui/myButton";
 import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
-import { useProductInOutPage } from "../../productInOutPageContext";
+import { useProductInPage } from "../../productInPageContext";
 import { useAlert } from "@/hooks/useAlert";
 import { useValidation } from "@/hooks/useValidation";
-import { productInOutSchema, ProductInOutType } from "../../types";
+import { productInSchema, ProductInType } from "../../types";
 
-export default function NewProductInOutModal() {
+export default function NewProductInModal() {
   const router = useRouter();
-  const { setSelectedRow } = useProductInOutPage();
+  const { setSelectedRow } = useProductInPage();
   const { showSuccess, showError } = useAlert();
   const { validate } = useValidation();
 
-  const { control, handleSubmit } = useForm<ProductInOutType>({
+  const { control, handleSubmit, setValue } = useForm<ProductInType>({
     defaultValues: {
-      productName: "",
+      productId: "",
       customerName: "",
-      storeType: ""
+      storeDivision: ""
     },
   });
 
@@ -30,13 +30,18 @@ export default function NewProductInOutModal() {
     router.back();
   };
 
-  const onSubmit = async (data: ProductInOutType) => {
+  const onSubmit = async (data: ProductInType) => {
     try {
-      if (!validate(productInOutSchema, data)) {
+      const submitData = {
+        ...data,
+        productId: data.productId ? Number(data.productId) : null,
+      };
+
+      if (!validate(productInSchema, submitData)) {
         return;
       }
 
-      const result = await fetcher.post("/api/pop/product-inout/in", data);
+      const result = await fetcher.post("/api/pop/product-inout/in", submitData);
       console.log("제품입고 등록 성공:", result);
       setSelectedRow(result);
 
@@ -46,7 +51,7 @@ export default function NewProductInOutModal() {
     } catch (error) {
       console.error("제품입고 등록 오류:", error);
       showError(
-        error instanceof Error ? error.message : "제품입고 등록에 실패했습니다."
+          error instanceof Error ? error.message : "제품입고 등록에 실패했습니다."
       );
     }
   };
@@ -54,7 +59,7 @@ export default function NewProductInOutModal() {
   return (
     <MyModal isOpen={true} onClose={handleClose} title="제품입고 등록">
       <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} />
+        <Form control={control} setValue={setValue}/>
         <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>

@@ -7,23 +7,24 @@ import Form2 from "../../../_forms/form2";
 import MyButton from "@/components/ui/myButton";
 import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
-import { useProductInOutPage } from "../../../productInOutPageContext";
+import { useProductInPage } from "../../../productInPageContext";
 import { useAlert } from "@/hooks/useAlert";
 import { useValidation } from "@/hooks/useValidation";
-import { productInOutSchema, ProductInOutType } from "../../../types";
+import { productInSchema, ProductInType } from "../../../types";
 
-export default function EditWorkInventoryModal() {
+export default function EditProductInModal() {
     const router = useRouter();
-    const { selectedRow, setSelectedRow } = useProductInOutPage();
+    const { selectedRow, setSelectedRow } = useProductInPage();
     const { showSuccess, showError } = useAlert();
     const { validate } = useValidation();
 
-    const { control, handleSubmit } = useForm<ProductInOutType>({
+    const { control, handleSubmit, setValue } = useForm<ProductInType>({
         defaultValues: {
             id: selectedRow.id || 0,
-            projectId: selectedRow.projectId || "",
+            productId: selectedRow.productId || 0,
             productName: selectedRow.productName || "",
-            status: selectedRow.status || ""
+            customerName: selectedRow.customerName || "",
+            storeDivision: selectedRow.storeDivision || ""
         },
     });
 
@@ -31,9 +32,9 @@ export default function EditWorkInventoryModal() {
         router.back();
     };
 
-    const onSubmit = async (data: ProductInOutType) => {
+    const onSubmit = async (data: ProductInType) => {
         try {
-            if (!validate(productInOutSchema, data)) {
+            if (!validate(productInSchema, data)) {
                 return;
             }
 
@@ -55,7 +56,7 @@ export default function EditWorkInventoryModal() {
     return (
         <MyModal isOpen={true} onClose={handleClose} title="제품입고 수정">
             <form onSubmit={handleSubmit(onSubmit)}>
-                <Form2 control={control} />
+                <Form2 control={control} setValue={setValue}/>
 
                 <span className="flex justify-end mt-4">
                     <MyButton type="submit">저장</MyButton>
