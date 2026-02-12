@@ -21,7 +21,7 @@ export default function NewWorkReportModal() {
   const { control, handleSubmit, setValue } = useForm<WorkReportType>({
     defaultValues: {
       projectId: "",
-      productName: "",
+      productId: 0,
       workType: "",
       workContent: "",
       state: "",
