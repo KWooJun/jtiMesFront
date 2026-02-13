@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     return proxy(request, {
         method: "POST",
-        endpoint: "/api/system/group/upsert",
+        endpoint: "/api/system/groupRole/upsert",
         body,
     });
 }
