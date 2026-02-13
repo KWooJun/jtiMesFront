@@ -24,7 +24,7 @@ const TEST_RESULT_OPTIONS = [
 export default function Sensor({ order }: { order: number }) {
   const { selectedRow } = usePage();
   const { showError } = useAlert();
-  const { registerSave } = useElectricSave();
+  const { registerSave, registerMutate } = useElectricSave();
 
   const { data, isLoading, mutate } = useSWR<SensorType[]>(
       selectedRow
@@ -161,7 +161,10 @@ export default function Sensor({ order }: { order: number }) {
 
   useEffect(() => {
     registerSave(`sensor-${order}`, handleSave);
-  }, [registerSave, handleSave, order]);
+    registerMutate(`sensor-${order}`, async () => {
+      await mutate();
+    });
+  }, [registerSave, registerMutate, handleSave, mutate, order]);
 
   const displayData = useMemo(() => {
     return [formData];

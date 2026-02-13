@@ -1,3 +1,17 @@
-export default function Page() {
-  return <div>고객사랑 똑같이!!</div>;
+import MainLayout from "@/components/layout/mainLayout";
+import Table1 from "./_components/table1";
+import Table2 from "./_components/table2";
+import FlexItem from "@/components/layout/flexItem";
+
+export default async function Page() {
+  return (
+    <MainLayout direction="row" gap={4} wrap={false}>
+      <FlexItem flex={1.5}>
+        <Table1 />
+      </FlexItem>
+      <FlexItem flex={1}>
+        <Table2 />
+      </FlexItem>
+    </MainLayout>
+  );
 }
