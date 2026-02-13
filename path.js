@@ -15,6 +15,7 @@ const MAIN = {
   inventory: "/inventory",
   monitoring: "/monitoring",
   pop: "/pop",
+  system: "/system",
 };
 
 export const PATH = [
