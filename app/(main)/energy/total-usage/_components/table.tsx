@@ -7,8 +7,10 @@ import Spinner from "@/components/ui/spinners";
 import { useTotalUsagePage } from "../totalUsagePageContext";
 import { ElectroResType } from "../../types";
 import { useMemo } from "react";
+import { useHeight } from "@/hooks/useHeight";
 
 export default function Table() {
+  const { floor } = useHeight(210);
   const {
     selectedRow,
     setSelectedRow,
@@ -142,7 +144,7 @@ export default function Table() {
         selectedRowId={selectedRow?.id}
         filters={clientFilters}
         onFacetedValues={setFacetedValues}
-        pageSize={20}
+        pageSize={floor}
       />
       <div className="absolute right-2 text-xs mt-1">단위 : kWh</div>
     </div>
