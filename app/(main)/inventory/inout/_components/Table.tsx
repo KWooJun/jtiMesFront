@@ -8,7 +8,7 @@ import { MaterialReceiptType } from "../types";
 import { useEffect } from "react";
 
 export default function Table() {
-    const { selectedRow, setSelectedRow, triggerRefresh } = useInoutPage();
+    const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = useInoutPage();
 
     const { data, error, isLoading, mutate } = useSWR<MaterialReceiptType[]>(
         "/api/inventory/inout",
@@ -46,7 +46,19 @@ export default function Table() {
         { accessorKey: "quantity", header: "수량" },
         { accessorKey: "reason", header: "사유" },
         { accessorKey: "manager", header: "담당자" },
-        { accessorKey: "receiptDate", header: "일시" },
+        {
+            accessorKey: "receiptDate",
+            header: "등록일",
+            filterFn: (row, columnId, value) => {
+                const cellValue = row.getValue(columnId);
+                if (!cellValue) return false;
+                const date = String(cellValue).slice(0, 10); // "2025-02-13T12:30:00" → "2025-02-13"
+                const { startDate, endDate } = value;
+                if (startDate && date < startDate) return false;
+                if (endDate && date > endDate) return false;
+                return true;
+            },
+        },
         { accessorKey: "remark", header: "비고" },
     ];
 
@@ -63,6 +75,7 @@ export default function Table() {
             <h3 className="text-lg font-semibold mb-2">자재 입고/불출 내역</h3>
             <MainTable
                 data={data || []}
+                filters={clientFilters}
                 columns={columns}
                 onRowClick={(row: any) => setSelectedRow(row)}
                 selectedRowId={selectedRow?.id}

@@ -8,57 +8,74 @@ import {
   SetStateAction,
 } from "react";
 
-interface ContextType {
-  clientFilters: any;
-  facetedValues: any;
-  setFacetedValues: Dispatch<SetStateAction<any>>;
-  onSearch: (filterData: any) => void;
+interface PageContextType {
   selectedRow: any;
   setSelectedRow: Dispatch<SetStateAction<any>>;
   refreshData: () => void;
   triggerRefresh: number;
-  closeModal: (() => void) | null;           // ← 추가
-  setCloseModal: Dispatch<SetStateAction<(() => void) | null>>;  // ← 추가
+  closeModal: (() => void) | null;
+  setCloseModal: Dispatch<SetStateAction<(() => void) | null>>;
+  clientFilters: any;
+  facetedValues: any;
+  setFacetedValues: Dispatch<SetStateAction<any>>;
+  onSearch: (filterData: any) => void;
 }
 
-const Context = createContext<ContextType | null>(null);
+const PageContext = createContext<PageContextType | null>(null);
 
-export function ContextProvider({ children }: { children: React.ReactNode }) {
-  const [selectedRow, setSelectedRow] = useState(null);
+export function ContextProvider({
+                                    children,
+                                  }: {
+  children: React.ReactNode;
+}) {
+  const [selectedRow, setSelectedRow] = useState<any>(null);
+  const [triggerRefresh, setTriggerRefresh] = useState(0);
+  const [closeModal, setCloseModal] = useState<(() => void) | null>(null);
   const [clientFilters, setClientFilters] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
-  const [triggerRefresh, setTriggerRefresh] = useState(0);
-  const [closeModal, setCloseModal] = useState<(() => void) | null>(null);  // ← 추가
-
-  const onSearch = (filterData: any) => {
-    console.log("필터 변경:", filterData);
-    setClientFilters(filterData.client);
-  };
 
   const refreshData = () => {
     setTriggerRefresh(prev => prev + 1);
   };
 
+  const onSearch = (filterData: any) => {
+    console.log("필터 변경:", filterData);
+    const clientData = { ...filterData.client };
+
+    if (clientData.period) {
+      clientData.createdAt = clientData.period;
+      delete clientData.period;
+    }
+
+    setClientFilters(clientData);
+  };
+
   const value = {
-    clientFilters,
-    facetedValues,
-    setFacetedValues,
-    onSearch,
     selectedRow,
     setSelectedRow,
     refreshData,
     triggerRefresh,
-    closeModal,        // ← 추가
-    setCloseModal,     // ← 추가
+    closeModal,
+    setCloseModal,
+    clientFilters,
+    facetedValues,
+    setFacetedValues,
+    onSearch,
   };
 
-  return <Context.Provider value={value}>{children}</Context.Provider>;
+  return (
+      <PageContext.Provider value={value}>
+        {children}
+      </PageContext.Provider>
+  );
 }
 
 export function usePage() {
-  const context = useContext(Context);
+  const context = useContext(PageContext);
   if (!context) {
-    throw new Error("use must be used within a Provider");
+    throw new Error(
+        "usePage must be used within a pageProvider",
+    );
   }
   return context;
 }

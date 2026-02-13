@@ -17,6 +17,10 @@ interface AdjustmentPageContextType {
   triggerRefresh: number;
   closeModal: (() => void) | null;
   setCloseModal: Dispatch<SetStateAction<(() => void) | null>>;
+  clientFilters: any;
+  facetedValues: any;
+  setFacetedValues: Dispatch<SetStateAction<any>>;
+  onSearch: (filterData: any) => void;
 }
 
 const AdjustmentPageContext = createContext<AdjustmentPageContextType | null>(
@@ -32,9 +36,16 @@ export function AdjustmentPageProvider({
   const [selectedMaterial, setSelectedMaterial] = useState(null);
   const [triggerRefresh, setTriggerRefresh] = useState(0);
   const [closeModal, setCloseModal] = useState<(() => void) | null>(null);
+  const [clientFilters, setClientFilters] = useState({});
+  const [facetedValues, setFacetedValues] = useState({});
 
   const refreshData = () => {
     setTriggerRefresh(prev => prev + 1);
+  };
+
+  const onSearch = (filterData: any) => {
+    console.log("필터 변경:", filterData);
+    setClientFilters(filterData.client);
   };
 
   const value = {
@@ -46,6 +57,10 @@ export function AdjustmentPageProvider({
     triggerRefresh,
     closeModal,
     setCloseModal,
+    clientFilters,
+    facetedValues,
+    setFacetedValues,
+    onSearch,
   };
 
   return (

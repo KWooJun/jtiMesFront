@@ -4,6 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Suspense } from "react";
 import { ContextProvider } from "./context";
 import Buttons from "./_components/buttons";
+import Filter from "./_components/filter";
 
 export default function Layout({
   children,
@@ -17,6 +18,7 @@ export default function Layout({
       <Template
         title="자재관리"
         subTitle="자재품목등록"
+        filter={<Filter />}
         actionButtons={<Buttons />}
       >
         <Suspense fallback={<PageSkeleton />}>{children}</Suspense>

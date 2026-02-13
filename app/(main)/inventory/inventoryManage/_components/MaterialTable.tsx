@@ -8,7 +8,7 @@ import { InventoryType } from "../types";
 import { useEffect } from "react";
 
 export default function MaterialTable() {
-    const { selectedMaterial, setSelectedMaterial, triggerRefresh } = useTransactionPage();
+    const { selectedMaterial, setSelectedMaterial, triggerRefresh, clientFilters } = useTransactionPage();
 
     const { data, isLoading, mutate } = useSWR<InventoryType[]>(
         "/api/inventory/inventoryManage",
@@ -32,6 +32,7 @@ export default function MaterialTable() {
             <h3 className="text-lg font-semibold mb-2">자재 목록</h3>
             <MainTable
                 data={data || []}
+                filters={clientFilters}
                 columns={columns}
                 onRowClick={(row: any) => setSelectedMaterial(row)}
                 selectedRowId={selectedMaterial?.id}

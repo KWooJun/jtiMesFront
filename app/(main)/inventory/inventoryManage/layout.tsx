@@ -5,6 +5,7 @@ import MainLayout from "@/components/layout/mainLayout";
 import FlexItem from "@/components/layout/flexItem";
 import { TransactionPageProvider } from "./context";
 import Buttons from "./_components/buttons";
+import Filter from "./_components/filter";
 
 export default function Layout({
                                    children,
@@ -18,6 +19,7 @@ export default function Layout({
             <Template
                 title="자재관리"
                 subTitle="수불관리"
+                filter={<Filter />}
                 actionButtons={<Buttons />}
             >
                 <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
