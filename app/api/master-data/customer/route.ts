@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
     }
 
     const customers = await prisma.base_info_customer.findMany({
-      where: { is_exist: 1 },
+      where: { is_exist: 1, division: "고객사" },
       orderBy: { id: "desc" },
     });
     return NextResponse.json(
@@ -75,6 +75,7 @@ export async function POST(request: NextRequest) {
         representative_name: customerData.representative_name,
         fax: customerData.fax,
         is_active: customerData.is_active ? 1 : 0,
+        division: "고객사",
         ...(managers &&
           managers.length > 0 && {
             managers: {
