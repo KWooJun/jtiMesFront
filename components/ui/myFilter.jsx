@@ -154,14 +154,14 @@ export default function MyFilter({
     switch (option.type) {
       case "select":
         return (
-          <MySelect
-            option={option}
-            value={getCurrentValue(option)}
-            onChange={(value) =>
-              handleChange(option.id, value, option.filterType, option)
-            }
-            placeholder={option.placeholder || "선택"}
-          />
+            <MySelect
+                option={option}
+                value={getCurrentValue(option)}
+                onChange={(e) =>
+                    handleChange(option.id, e.target.value, option.filterType, option)
+                }
+                placeholder={option.placeholder || "선택"}
+            />
         );
       case "input":
         return (

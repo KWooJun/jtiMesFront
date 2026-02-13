@@ -59,8 +59,11 @@ export default function Table1() {
       accessorKey: "is_active",
       header: "사용여부",
       meta: { width: "70px" },
+      filterFn: (row, columnId, value) => {
+        return String(row.getValue(columnId)) === String(value);
+      },
       cell: ({ row }: any) => (
-        <span>{row.original.is_active ? "사용" : "미사용"}</span>
+          <span>{row.original.is_active ? "사용" : "미사용"}</span>
       ),
     },
   ];
