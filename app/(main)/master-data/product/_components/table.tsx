@@ -77,9 +77,10 @@ export default function Table() {
     {
       accessorKey: "ratedCapacity",
       header: "정격용량",
+      filterFn: "includesString",  // 이거 추가
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
-          {row.original.ratedCapacity.toLocaleString()} [kVA]
+          <span className="flex justify-end">
+            {row.original.ratedCapacity.toLocaleString()} [kVA]
         </span>
       ),
       meta: { width: "90px" },

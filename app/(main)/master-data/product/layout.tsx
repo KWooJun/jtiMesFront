@@ -4,7 +4,7 @@ import Template from "@/components/layout/template";
 import MainLayout from "@/components/layout/mainLayout";
 import Buttons from "./_components/buttons";
 import { ProductPageProvider } from "./productPageContext";
-// import Filter from "./_components/filter";
+import Filter from "./_components/filter";
 // import ActionButtons from "./_components/actionButtons";
 
 export default function Layout({
@@ -19,7 +19,7 @@ export default function Layout({
       <Template
         title="기준정보"
         subTitle="제품 등록"
-        // filter={<Filter />}
+        filter={<Filter />}
         actionButtons={<Buttons />}
       >
         <Suspense fallback={<PageSkeleton />}>{children}</Suspense>

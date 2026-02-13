@@ -15,40 +15,27 @@ export default function Filter() {
         filterType: "client",
       },
       {
-        id: "business_number",
-        label: "사업자 등록번호",
-        type: "input",
-        filterType: "client",
-      },
-      {
         id: "representative_name",
         label: "대표자명",
         type: "input",
         filterType: "client",
       },
       {
-        id: "contact",
-        label: "전화번호",
+        id: "name",
+        label: "담당자명",
         type: "input",
         filterType: "client",
       },
       {
-        id: "fax",
-        label: "FAX",
-        type: "input",
+        id: "is_active",
+        label: "사용여부",
+        type: "select",
         filterType: "client",
-      },
-      {
-        id: "address",
-        label: "주소",
-        type: "input",
-        filterType: "client",
-      },
-      {
-        id: "account_number",
-        label: "계좌번호",
-        type: "input",
-        filterType: "client",
+        options: [
+          { label: "전체", value: "" },
+          { label: "사용", value: "1" },
+          { label: "미사용", value: "0" },
+        ],
       },
     ];
   }, [facetedValues]);
