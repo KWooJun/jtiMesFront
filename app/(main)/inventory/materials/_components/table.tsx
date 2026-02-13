@@ -8,7 +8,7 @@ import { MaterialType } from "../types";
 import { useEffect } from "react";
 
 export default function Table() {
-  const { selectedRow, setSelectedRow, triggerRefresh } = usePage();  // ← triggerRefresh 추가
+  const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = usePage();  // ← triggerRefresh 추가
 
   const { data, isLoading, mutate } = useSWR<MaterialType[]>(  // ← mutate 추가
       "/api/inventory/materials",
@@ -33,6 +33,7 @@ export default function Table() {
   return (
       <MainTable
           data={data || []}
+          filters={clientFilters}
           columns={columns}
           onRowClick={(row: any) => setSelectedRow(row)}
           selectedRowId={selectedRow?.id}
