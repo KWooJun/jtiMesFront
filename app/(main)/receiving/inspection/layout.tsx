@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import MainLayout from "@/components/layout/mainLayout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ContextProvider } from "./context";
+import Filter from "./_components/filter";
 
 export default function Layout({
   children,
@@ -14,7 +15,11 @@ export default function Layout({
 }) {
   return (
     <ContextProvider>
-      <Template title="입고관리" subTitle="입고 검사">
+      <Template
+          title="입고관리"
+          subTitle="입고 검사"
+          filter={<Filter />}
+      >
         <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
         {modal}
       </Template>
