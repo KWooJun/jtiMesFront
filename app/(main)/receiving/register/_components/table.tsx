@@ -8,7 +8,7 @@ import MainTable from "@/components/ui/mainTable";
 import { usePage } from "../context";
 
 export default function Table() {
-  const { selectedRow, setSelectedRow } = usePage();
+  const { selectedRow, setSelectedRow, clientFilters } = usePage();
   const { data, isLoading } = useSWR<ReceivingType[]>(
     "/api/receiving/register",
     fetcher.get,
@@ -20,6 +20,7 @@ export default function Table() {
     {
       accessorKey: "ratedCapacity",
       header: "정격용량",
+      filterFn: "includesString",
       cell: ({ row }: any) => (
         <span className="flex justify-end">
           {row.original.ratedCapacity} [kW]
@@ -45,6 +46,7 @@ export default function Table() {
       {isLoading && <Spinner />}
       <MainTable
         data={data || []}
+        filters={clientFilters}
         columns={columns}
         onRowClick={handleRowClick}
         selectedRowId={selectedRow?.id}

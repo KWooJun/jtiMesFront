@@ -8,7 +8,7 @@ import { usePage } from "../context";
 import Spinner from "@/components/ui/spinners";
 
 export default function Table() {
-  const { selectedRow, setSelectedRow } = usePage();
+  const { selectedRow, setSelectedRow, clientFilters } = usePage();
   const { data, isLoading } = useSWR<StoreType[]>(
     "/api/receiving/inspection",
     fetcher.get,
@@ -30,6 +30,7 @@ export default function Table() {
       {isLoading && <Spinner />}
       <MainTable
         data={data || []}
+        filters={clientFilters}
         columns={columns}
         pageSize={10}
         onRowClick={handleRowClick}
