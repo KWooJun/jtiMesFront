@@ -4,7 +4,7 @@ import MyDatepicker from "./input/myDatepicker";
 import MySelect from "./input/mySelect";
 import { useAlert } from "@/hooks/useAlert";
 import { Search, RotateCcw } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function MyFilter({
   filterOptions,
@@ -13,41 +13,48 @@ export default function MyFilter({
 }) {
   const [filters, setFilters] = useState(initialValues);
   const [startDate, setStartDate] = useState(
-    initialValues.period?.startDate || ""
+    initialValues.period?.startDate || "",
   );
   const [endDate, setEndDate] = useState(initialValues.period?.endDate || "");
   const [startMonth, setStartMonth] = useState(
-    initialValues.monthPeriod?.startMonth || ""
+    initialValues.monthPeriod?.startMonth || "",
   );
   const [endMonth, setEndMonth] = useState(
-    initialValues.monthPeriod?.endMonth || ""
+    initialValues.monthPeriod?.endMonth || "",
   );
   const { showWarning } = useAlert();
 
+  useEffect(() => {
+    setFilters(initialValues);
+  }, [JSON.stringify(initialValues)]);
+
   const handleChange = (id, value, filterType, option) => {
-    setFilters((prev) => ({ ...prev, [id]: value }));
+    // ✅ MySelect에서 {target: {value: ...}} 형태로 오는 경우 처리
+    const actualValue = value?.target?.value ?? value;
+
+    setFilters((prev) => ({ ...prev, [id]: actualValue }));
 
     // year 선택 시 period 업데이트
-    if (id === "autoYear" && value) {
-      const start = `${value}-01-01`;
-      const end = `${value}-12-31`;
+    if (id === "autoYear" && actualValue) {
+      const start = `${actualValue}-01-01`;
+      const end = `${actualValue}-12-31`;
       setStartDate(start);
       setEndDate(end);
       setFilters((prev) => ({
         ...prev,
-        [id]: value,
+        [id]: actualValue,
         period: { startDate: start, endDate: end },
       }));
     }
 
-    if (id === "autoYearMonth" && value) {
-      const start = `${value}-01`;
-      const end = `${value}-12`;
+    if (id === "autoYearMonth" && actualValue) {
+      const start = `${actualValue}-01`;
+      const end = `${actualValue}-12`;
       setStartMonth(start);
       setEndMonth(end);
       setFilters((prev) => ({
         ...prev,
-        [id]: value,
+        [id]: actualValue,
         monthPeriod: { startMonth: start, endMonth: end },
       }));
     }
@@ -84,6 +91,7 @@ export default function MyFilter({
 
       // year 값이 있으면 period로 변환
       if (option.id === "year" && value) {
+        clientFilters["year"] = value; // ✅ 추가!
         serverFilters["period"] = {
           startDate: `${value}-01-01`,
           endDate: `${value}-12-31`,
@@ -122,19 +130,27 @@ export default function MyFilter({
     const clientFilters = {};
     const serverFilters = {};
 
-    // period와 dateType 유지
-    if (filters.period) {
-      serverFilters.period = filters.period;
-    }
-    if (filters.dateType) {
-      serverFilters.dateType = filters.dateType;
-    }
-    if (filters.yearSearch) {
-      serverFilters.yearSearch = filters.yearSearch;
-    }
+    // 모든 필터를 initialValues로 완전 교체
+    setFilters(initialValues);
 
-    const resetFilters = { ...serverFilters };
-    setFilters(resetFilters);
+    // startDate, endDate 등도 초기화
+    setStartDate(initialValues.period?.startDate || "");
+    setEndDate(initialValues.period?.endDate || "");
+    setStartMonth(initialValues.monthPeriod?.startMonth || "");
+    setEndMonth(initialValues.monthPeriod?.endMonth || "");
+
+    // initialValues의 모든 값을 필터에 포함
+    filterOptions.forEach((option) => {
+      const value = initialValues[option.id];
+
+      if (value !== undefined && value !== null && value !== "") {
+        if (option.filterType === "client") {
+          clientFilters[option.id] = value;
+        } else if (option.filterType === "server") {
+          serverFilters[option.id] = value;
+        }
+      }
+    });
 
     try {
       await onSearch({
@@ -154,14 +170,14 @@ export default function MyFilter({
     switch (option.type) {
       case "select":
         return (
-            <MySelect
-                option={option}
-                value={getCurrentValue(option)}
-                onChange={(e) =>
-                    handleChange(option.id, e.target.value, option.filterType, option)
-                }
-                placeholder={option.placeholder || "선택"}
-            />
+          <MySelect
+            option={option}
+            value={getCurrentValue(option)}
+            onChange={(e) =>
+              handleChange(option.id, e.target.value, option.filterType, option)
+            }
+            placeholder={option.placeholder || "선택"}
+          />
         );
       case "input":
         return (
