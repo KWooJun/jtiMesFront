@@ -6,8 +6,8 @@ import {
     FormRowController,
     FormTable,
 } from "@/components/ui/form";
-import { useValidation } from "@/hooks/useValidation";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { ReceivingSchema, ReceivingType } from "../types";
 import "@/libs/date";
 import { fetcher } from "@/libs/fetcher";
@@ -26,12 +26,11 @@ const STORE_DIVISION_OPTIONS = [
 ];
 
 export default function Form1() {
-    const date = new Date();
-    const { validate } = useValidation();
     const { showSuccess, showError } = useAlert();
     const router = useRouter();
 
-    const { control, handleSubmit, reset } = useForm<ReceivingType>({
+    const { control, handleSubmit } = useForm<ReceivingType>({
+        resolver: zodResolver(ReceivingSchema),
         defaultValues: {
             productId: 0,
             storeDate: "",
@@ -45,18 +44,8 @@ export default function Form1() {
 
     const onSubmit = async (data: ReceivingType) => {
         try {
-            console.log("제출 데이터:", data);
-
-            const productIdNum = Number(data.productId);
-
-            if (!productIdNum || productIdNum === 0) {
-                showError("제품을 선택해주세요.");
-                return;
-            }
-
-            // 백엔드 형식에 맞게 데이터 변환
             const submitData = {
-                productId: productIdNum,
+                productId: Number(data.productId),
                 storeDate: data.storeDate,
                 expectedDeliveryDate: data.expectedDeliveryDate,
                 stockingReason: data.stockingReason,
@@ -65,13 +54,8 @@ export default function Form1() {
                 remark: data.remark || "",
             };
 
-            console.log("변환된 데이터:", submitData);
-
             await fetcher.post(`/api/receiving/register`, submitData);
-
             showSuccess("입고정보가 성공적으로 등록되었습니다.");
-
-            // 데이터 새로고침 후 모달 닫기
             mutate("/api/receiving/register");
             router.back();
         } catch (error) {
@@ -84,8 +68,18 @@ export default function Form1() {
         }
     };
 
+    const onError = (formErrors: any) => {
+        const messages = Object.values(formErrors)
+            .map((err: any) => err.message)
+            .filter(Boolean)
+            .join(", ");
+        if (messages) {
+            showError(`${messages}(을)를 확인해주세요`);
+        }
+    };
+
     return (
-        <FormTable onSubmit={handleSubmit(onSubmit)}>
+        <FormTable onSubmit={handleSubmit(onSubmit, onError)}>
             <FormRowController
                 control={control}
                 fields={[
@@ -136,7 +130,6 @@ export default function Form1() {
                     },
                 ]}
             />
-
             <FormRowController
                 control={control}
                 fields={[
