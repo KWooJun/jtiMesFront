@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MyModal from "@/components/ui/myModal";
 import Form2 from "../../../_forms/form2";
 import Form3 from "../../../_forms/form3";
@@ -10,21 +11,18 @@ import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
 import { useRepairHistoryPage } from "../../../repairHistoryPageContext";
 import { useAlert } from "@/hooks/useAlert";
-import { useValidation } from "@/hooks/useValidation";
 import { repairHistorySchema, RepairHistoryType } from "../../../types";
 
 export default function EditRepairHistoryModal() {
     const router = useRouter();
     const { selectedDetailRow, setSelectedDetailRow, selectedStoreId } = useRepairHistoryPage();
     const { showSuccess, showError } = useAlert();
-    const { validate } = useValidation();
 
     if (!selectedDetailRow) {
         router.back();
         return null;
     }
 
-    // 기존 파일 정보 파싱
     const fileNameList = Array.isArray(selectedDetailRow.fileName)
         ? selectedDetailRow.fileName
         : selectedDetailRow.fileName
@@ -43,6 +41,7 @@ export default function EditRepairHistoryModal() {
     }));
 
     const { control, handleSubmit } = useForm<RepairHistoryType>({
+        resolver: zodResolver(repairHistorySchema),
         defaultValues: {
             id: selectedDetailRow.id || 0,
             repairContent: selectedDetailRow.repairContent || "",
@@ -69,8 +68,6 @@ export default function EditRepairHistoryModal() {
 
     const handleRemoveFile = async (index: number) => {
         const fileId = fields[index].fileId;
-
-        // 기존 파일이면 서버에서 삭제
         if (fileId) {
             try {
                 await fetcher.delete(`/api/delivery/repair-history-file/${fileId}`);
@@ -81,25 +78,18 @@ export default function EditRepairHistoryModal() {
                 return;
             }
         }
-
-        // 배열에서 제거
         remove(index);
     };
 
     const onSubmit = async (data: RepairHistoryType) => {
         try {
-            // 업로드된 파일들의 ID와 이름 추출
-            const validFiles = data.files?.filter(file => file.fileId) || [];
+            const validFiles = data.files?.filter((file) => file.fileId) || [];
 
             const submitData = {
                 ...data,
-                fileIds: validFiles.map(file => file.fileId),
-                files: undefined, // files 필드는 제거
+                fileIds: validFiles.map((file) => file.fileId),
+                files: undefined,
             };
-
-            if (!validate(repairHistorySchema, submitData)) {
-                return;
-            }
 
             const result = await fetcher.post(`/api/delivery/repair-history/`, submitData);
             console.log("수리이력 수정 성공:", result);
@@ -118,9 +108,19 @@ export default function EditRepairHistoryModal() {
         }
     };
 
+    const onError = (formErrors: any) => {
+        const messages = Object.values(formErrors)
+            .map((err: any) => err.message)
+            .filter(Boolean)
+            .join(", ");
+        if (messages) {
+            showError(`${messages}를 확인해주세요`);
+        }
+    };
+
     return (
         <MyModal isOpen={true} onClose={handleClose} title="수리이력 수정">
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit, onError)}>
                 <Form2 control={control} />
 
                 <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
