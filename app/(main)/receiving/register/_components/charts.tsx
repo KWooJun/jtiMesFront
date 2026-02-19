@@ -33,81 +33,81 @@ export default function Charts() {
 
   // 연도 옵션 생성 (2025년부터 2030년까지)
   const yearOptions = Array.from(
-      { length: endYear - startYear + 1 },
-      (_, i) => startYear + i,
+    { length: endYear - startYear + 1 },
+    (_, i) => startYear + i,
   );
 
   // 월 옵션 생성
   const monthOptions = Array.from({ length: 12 }, (_, i) => i + 1);
 
   const periodText =
-      year === null
-          ? "전체 기간"
-          : month === null
-              ? `${year}년 전체`
-              : `${year}년 ${month}월`;
+    year === null
+      ? "전체 기간"
+      : month === null
+        ? `${year}년 전체`
+        : `${year}년 ${month}월`;
 
   return (
-      <div className="space-y-6">
-        {/* 연도/월 선택 */}
-        <div className="flex gap-6 items-center">
-          <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700">연도</label>
-            <select
-                value={year ?? ""}
-                onChange={(e) =>
-                    setYear(e.target.value ? Number(e.target.value) : null)
-                }
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="">전체</option>
-              {yearOptions.map((y) => (
-                  <option key={y} value={y}>
-                    {y}년
-                  </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-gray-700">월</label>
-            <select
-                value={month ?? ""}
-                onChange={(e) =>
-                    setMonth(e.target.value ? Number(e.target.value) : null)
-                }
-                className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="">전체</option>
-              {monthOptions.map((m) => (
-                  <option key={m} value={m}>
-                    {m}월
-                  </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="text-sm text-gray-600">
-            조회 기간: {beforeDate} ~ {afterDate}
-          </div>
+    <div className="space-y-7">
+      {/* 연도/월 선택 */}
+      <div className="flex gap-6 items-center">
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium text-gray-700">연도</label>
+          <select
+            value={year ?? ""}
+            onChange={(e) =>
+              setYear(e.target.value ? Number(e.target.value) : null)
+            }
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">전체</option>
+            {yearOptions.map((y) => (
+              <option key={y} value={y}>
+                {y}년
+              </option>
+            ))}
+          </select>
         </div>
 
-        {/* 그래프 */}
-        <div className="flex gap-6">
-          <div className="flex-1 bg-white p-6 rounded-lg shadow border border-gray-200">
-            <h3 className="text-lg font-semibold mb-4 text-gray-800">
-              입고분류별 현황 ({periodText})
-            </h3>
-            <DivisionBarChart beforeDate={beforeDate} afterDate={afterDate} />
-          </div>
+        <div className="flex items-center gap-2">
+          <label className="text-sm font-medium text-gray-700">월</label>
+          <select
+            value={month ?? ""}
+            onChange={(e) =>
+              setMonth(e.target.value ? Number(e.target.value) : null)
+            }
+            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="">전체</option>
+            {monthOptions.map((m) => (
+              <option key={m} value={m}>
+                {m}월
+              </option>
+            ))}
+          </select>
+        </div>
 
-          <div className="flex-1 bg-white p-6 rounded-lg shadow border border-gray-200">
-            <h3 className="text-lg font-semibold mb-4 text-gray-800">
-              신규제작 및 수리현황 ({periodText})
-            </h3>
-            <DivisionPieChart beforeDate={beforeDate} afterDate={afterDate} />
-          </div>
+        <div className="text-sm text-gray-600">
+          조회 기간: {beforeDate} ~ {afterDate}
         </div>
       </div>
+
+      {/* 그래프 */}
+      <div className="flex gap-6 mt-4">
+        <div className="flex-1 bg-white p-6 rounded-lg shadow border border-gray-200">
+          <h3 className="text-lg font-semibold mb-4 text-gray-800">
+            입고분류별 현황 ({periodText})
+          </h3>
+          <DivisionBarChart beforeDate={beforeDate} afterDate={afterDate} />
+        </div>
+
+        <div className="flex-1 bg-white p-6 rounded-lg shadow border border-gray-200">
+          <h3 className="text-lg font-semibold mb-4 text-gray-800">
+            신규제작 및 수리현황 ({periodText})
+          </h3>
+          <DivisionPieChart beforeDate={beforeDate} afterDate={afterDate} />
+        </div>
+      </div>
+    </div>
   );
 }

@@ -34,7 +34,7 @@ export default function Table() {
     },
     {
       accessorKey: "failPossibleCycle",
-      header: "로그인 실패 가능횟수",
+      header: "로그인 실패 가능 횟수",
       cell: ({ row }: any) => (
         <span className="flex justify-center">
           {row.original.failPossibleCycle || 0}
