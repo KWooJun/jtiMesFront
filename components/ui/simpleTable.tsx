@@ -37,33 +37,33 @@ export default function SimpleTable({
       () => [],
     );
 
-    const processColumn = (col: Column, depth: number, index: number) => {
+    const processColumn = (col: Column, depth: number, index: number, parentKey = "") => {
+      const uniqueKey = parentKey ? `${parentKey}-${index}` : `${depth}-${index}`;
+
       if (col.columns) {
-        // 그룹 헤더
         const colSpan = getLeafColumns([col]).length;
         rows[depth].push(
-          <th
-            key={`${depth}-${index}`}
-            colSpan={colSpan}
-            className="border border-gray-300 px-2 py-1 bg-blue-100 text-center text-xs whitespace-pre-line font-normal"
-          >
-            {col.header}
-          </th>,
+            <th
+                key={uniqueKey}
+                colSpan={colSpan}
+                className="border border-gray-300 px-2 py-1 bg-blue-100 text-center text-xs whitespace-pre-line font-normal"
+            >
+              {col.header}
+            </th>,
         );
         col.columns.forEach((subCol, subIndex) =>
-          processColumn(subCol, depth + 1, subIndex),
+            processColumn(subCol, depth + 1, subIndex, uniqueKey),
         );
       } else {
-        // 리프 헤더
         const rowSpan = maxDepth - depth;
         rows[depth].push(
-          <th
-            key={`${depth}-${index}`}
-            rowSpan={rowSpan}
-            className="border border-gray-300 px-2 py-1 bg-blue-100 text-center text-xs whitespace-pre-line font-normal"
-          >
-            {col.header}
-          </th>,
+            <th
+                key={uniqueKey}
+                rowSpan={rowSpan}
+                className="border border-gray-300 px-2 py-1 bg-blue-100 text-center text-xs whitespace-pre-line font-normal"
+            >
+              {col.header}
+            </th>,
         );
       }
     };
