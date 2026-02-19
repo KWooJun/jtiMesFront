@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MyModal from "@/components/ui/myModal";
 import Form2 from "../../../_forms/form2";
 import MyButton from "@/components/ui/myButton";
@@ -9,22 +10,21 @@ import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
 import { useWorkInventoryPage } from "../../../workInventoryPageContext";
 import { useAlert } from "@/hooks/useAlert";
-import { useValidation } from "@/hooks/useValidation";
 import { workInventorySchema, WorkInventoryType } from "../../../types";
 
 export default function EditWorkInventoryModal() {
     const router = useRouter();
     const { selectedRow, setSelectedRow } = useWorkInventoryPage();
     const { showSuccess, showError } = useAlert();
-    const { validate } = useValidation();
 
     const { control, handleSubmit, setValue } = useForm<WorkInventoryType>({
+        resolver: zodResolver(workInventorySchema),
         defaultValues: {
             id: selectedRow.id || 0,
             productId: selectedRow.productId || 0,
             projectId: selectedRow.projectId || "",
             productName: selectedRow.productName || "",
-            status: selectedRow.status || ""
+            status: selectedRow.status || "",
         },
     });
 
@@ -34,10 +34,6 @@ export default function EditWorkInventoryModal() {
 
     const onSubmit = async (data: WorkInventoryType) => {
         try {
-            if (!validate(workInventorySchema, data)) {
-                return;
-            }
-
             const result = await fetcher.post("/api/delivery/work-inventory", data);
             console.log("재공재고 수정 성공:", result);
             setSelectedRow(result);
@@ -53,11 +49,20 @@ export default function EditWorkInventoryModal() {
         }
     };
 
+    const onError = (formErrors: any) => {
+        const messages = Object.values(formErrors)
+            .map((err: any) => err.message)
+            .filter(Boolean)
+            .join(", ");
+        if (messages) {
+            showError(`${messages}을(를) 확인해주세요`);
+        }
+    };
+
     return (
         <MyModal isOpen={true} onClose={handleClose} title="재공재고 수정">
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit, onError)}>
                 <Form2 control={control} setValue={setValue} />
-
                 <span className="flex justify-end mt-4">
                     <MyButton type="submit">저장</MyButton>
                 </span>
