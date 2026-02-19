@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Suspense } from "react";
 import { RepairPlanPageProvider } from "./context";
 import Buttons from "./_components/buttons";
+import Filter from "./_components/filter";
 
 export default function Layout({
                                  children,
@@ -18,6 +19,7 @@ export default function Layout({
         <Template
             title="입고관리"
             subTitle="수리설계"
+            filter={<Filter />}
             actionButtons={<Buttons />}
         >
           <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
