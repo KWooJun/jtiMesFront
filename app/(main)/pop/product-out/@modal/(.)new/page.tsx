@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MyModal from "@/components/ui/myModal";
 import Form from "../../_forms/form1";
 import MyButton from "@/components/ui/myButton";
@@ -9,20 +10,19 @@ import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
 import { useProductOutPage } from "../../productOutPageContext";
 import { useAlert } from "@/hooks/useAlert";
-import { useValidation } from "@/hooks/useValidation";
-import { productOutSchema, ProductOutType } from "../../types";
+import { productInOutSchema, ProductInOutType } from "../../types";
 
 export default function NewProductOutModal() {
   const router = useRouter();
   const { setSelectedRow } = useProductOutPage();
   const { showSuccess, showError } = useAlert();
-  const { validate } = useValidation();
 
-  const { control, handleSubmit, setValue } = useForm<ProductOutType>({
+  const { control, handleSubmit, setValue } = useForm<ProductInOutType>({
+    resolver: zodResolver(productInOutSchema),
     defaultValues: {
-      productId: "",
+      productId: 0,
       customerName: "",
-      status: ""
+      status: "",
     },
   });
 
@@ -30,18 +30,9 @@ export default function NewProductOutModal() {
     router.back();
   };
 
-  const onSubmit = async (data: ProductOutType) => {
+  const onSubmit = async (data: ProductInOutType) => {
     try {
-      const submitData = {
-        ...data,
-        productId: data.productId ? Number(data.productId) : null,
-      };
-
-      if (!validate(productOutSchema, submitData)) {
-        return;
-      }
-
-      const result = await fetcher.post("/api/pop/product-inout/out", submitData);
+      const result = await fetcher.post("/api/pop/product-inout/out", data);
       console.log("제품출고 등록 성공:", result);
       setSelectedRow(result);
 
@@ -56,14 +47,24 @@ export default function NewProductOutModal() {
     }
   };
 
+  const onError = (formErrors: any) => {
+    const messages = Object.values(formErrors)
+        .map((err: any) => err.message)
+        .filter(Boolean)
+        .join(", ");
+    if (messages) {
+      showError(`${messages}(을)를 확인해주세요`);
+    }
+  };
+
   return (
-    <MyModal isOpen={true} onClose={handleClose} title="제품출고 등록">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} setValue={setValue}/>
-        <span className="flex justify-end mt-4">
+      <MyModal isOpen={true} onClose={handleClose} title="제품출고 등록">
+        <form onSubmit={handleSubmit(onSubmit, onError)}>
+          <Form control={control} setValue={setValue} />
+          <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>
-      </form>
-    </MyModal>
+        </form>
+      </MyModal>
   );
 }

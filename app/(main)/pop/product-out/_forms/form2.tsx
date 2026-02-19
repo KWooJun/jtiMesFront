@@ -1,6 +1,6 @@
 "use client";
 
-import { Control, UseFormSetValue, useWatch } from "react-hook-form";
+import { Control, UseFormSetValue, useWatch, useController } from "react-hook-form";
 import { useEffect, useRef } from "react";
 import { FormTable, FormRowController, FormInput } from "@/components/ui/form";
 import useSWR from "swr";
@@ -11,8 +11,10 @@ interface FormProps {
     setValue: UseFormSetValue<any>;
 }
 
-export default function Form({ control, setValue }: FormProps) {
+export default function Form2({ control, setValue }: FormProps) {
     const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
+
+    const { field: statusField } = useController({ control, name: "status" });
 
     const productId = useWatch({ control, name: "productId" });
     const isInitialMount = useRef(true);
@@ -78,8 +80,12 @@ export default function Form({ control, setValue }: FormProps) {
                         name: "status",
                         label: "진행현황",
                         children: (
-                            <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                                <option value=""></option>
+                            <select
+                                value={statusField.value || ""}
+                                onChange={(e) => statusField.onChange(e.target.value)}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                                <option value="">진행현황을 선택하세요</option>
                                 <option value="출고검사중">출고검사중</option>
                                 <option value="출고중">출고중</option>
                                 <option value="출고완료">출고완료</option>

@@ -54,7 +54,7 @@ export default function NewWorkInventoryModal() {
         .filter(Boolean)
         .join(", ");
     if (messages) {
-      showError(`${messages}을(를) 확인해주세요`);
+      showError(`${messages}(을)를 확인해주세요`);
     }
   };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Control, UseFormSetValue, useWatch } from "react-hook-form";
+import { Control, UseFormSetValue, useWatch, useController } from "react-hook-form";
 import { useEffect } from "react";
 import { FormTable, FormRowController, FormInput } from "@/components/ui/form";
 import useSWR from "swr";
@@ -11,8 +11,10 @@ interface FormProps {
     setValue: UseFormSetValue<any>;
 }
 
-export default function Form({ control, setValue }: FormProps) {
+export default function Form1({ control, setValue }: FormProps) {
     const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
+
+    const { field: storeDivisionField } = useController({ control, name: "storeDivision" });
 
     const productId = useWatch({ control, name: "productId" });
 
@@ -72,8 +74,12 @@ export default function Form({ control, setValue }: FormProps) {
                         name: "storeDivision",
                         label: "입고분류",
                         children: (
-                            <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                                <option value=""></option>
+                            <select
+                                value={storeDivisionField.value || ""}
+                                onChange={(e) => storeDivisionField.onChange(e.target.value)}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                                <option value="">입고분류를 선택하세요</option>
                                 <option value="신규입고">신규입고</option>
                                 <option value="신규제작">신규제작</option>
                                 <option value="재입고">재입고</option>
