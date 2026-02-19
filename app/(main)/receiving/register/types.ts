@@ -1,46 +1,35 @@
 import z from "zod";
 
 export const ReceivingSchema = z.object({
-  id: z.number().positive().optional(),
-  projectId: z
-      .string({ message: "프로젝트 ID를 입력해주세요" })
-      .nullable()
-      .optional(), //프로젝트 ID
-  productId: z.number({ message: "제품을 선택해주세요" }), //제품 ID
-  productName: z.string().nullable().optional(), //제품명
-  ratedCapacity: z.number().nullable().optional(), //정격용량
-  customerId: z.number({ message: "거래처를 선택해주세요" }).optional(), //거래처 ID
-  customerName: z.string().nullable().optional(), //거래처명
-  departmentName: z.string().nullable().optional(), //부서명
-  userName: z.string().nullable().optional(), //담당자명
-  storeDate: z
-      .string({ message: "입고일을 입력해주세요" }) //입고일 (YYYY-MM-DD)
-      .regex(/^\d{4}-\d{2}-\d{2}$/, {
-        message: "날짜 형식이 올바르지 않습니다 (YYYY-MM-DD)",
-      }),
-  storeDivision: z.string().nullable().optional(), // 입고분류
-  expectedDeliveryDate: z
-      .string({ message: "납품예정일을 입력해주세요" })
-      .regex(/^\d{4}-\d{2}-\d{2}$/, {
-        message: "날짜 형식이 올바르지 않습니다 (YYYY-MM-DD)",
-      }), //납품예정일 (YYYY-MM-DD)
-  lastRepairDate: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/, {
-        message: "날짜 형식이 올바르지 않습니다 (YYYY-MM-DD)",
-      })
-      .nullable()
-      .optional(), //최근수리일자 (YYYY-MM-DD)
-  stockingReason: z.string().nullable().optional(), //입고 사유
-  remark: z.string().nullable().optional(), //비고
-  managerId: z.number().positive().optional(), //담당자 ID (백엔드에서 자동 설정)
-  testDate: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/, {
-        message: "날짜 형식이 올바르지 않습니다 (YYYY-MM-DD)",
-      })
-      .nullable()
-      .optional(),
+    id: z.preprocess(
+        (val) => (val === 0 || val === "" || val == null ? undefined : Number(val)),
+        z.number().positive().optional()
+    ),
+    projectId: z.string().nullable().optional(),
+    productId: z.preprocess(
+        (val) => (val === "" || val === null || val === undefined || Number.isNaN(Number(val)) ? 0 : Number(val)),
+        z.number().refine((val) => val > 0, { message: "제품명" })
+    ),
+    productName: z.string().nullable().optional(),
+    ratedCapacity: z.number().nullable().optional(),
+    customerId: z.number().optional(),
+    customerName: z.string().nullable().optional(),
+    departmentName: z.string().nullable().optional(),
+    userName: z.string().nullable().optional(),
+    storeDate: z.string({ message: "입고일" })
+        .regex(/^\d{4}-\d{2}-\d{2}$/, { message: "입고일" }),
+    expectedDeliveryDate: z.string({ message: "납품예정일" })
+        .regex(/^\d{4}-\d{2}-\d{2}$/, { message: "납품예정일" }),
+    storeDivision: z.string({ required_error: "입고분류" })
+        .min(1, "입고분류"),
+    lastRepairDate: z.string().nullable().optional(),
+    stockingReason: z.string().nullable().optional(),
+    remark: z.string().nullable().optional(),
+    managerId: z.preprocess(
+        (val) => (val === 0 || val === "" || val == null ? undefined : Number(val)),
+        z.number().positive().optional()
+    ),
+    testDate: z.string().nullable().optional(),
 });
 
 export type ReceivingType = z.infer<typeof ReceivingSchema>;
