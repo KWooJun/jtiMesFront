@@ -46,15 +46,42 @@ export async function proxy(
     const response = await fetch(url, fetchOptions);
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
+      let errorData: any = {};
+      let errorText = "";
+
+      const contentType = response.headers.get("content-type");
+
+      try {
+        if (contentType && contentType.includes("application/json")) {
+          errorData = await response.json();
+        } else {
+          errorText = await response.text();
+        }
+      } catch (e) {
+        errorText = await response.text().catch(() => "");
+      }
+
       console.log("API 응답 (실패):", {
         url,
         status: response.status,
         statusText: response.statusText,
         error: errorData,
+        text: errorText,
       });
+
+      // 백엔드 에러 메시지 추출
+      const errorMessage =
+        errorData.message ||
+        errorData.error ||
+        errorData.details ||
+        errorText ||
+        "요청에 실패했습니다.";
+
       return NextResponse.json(
-        { error: errorData.error || "요청에 실패했습니다." },
+        {
+          error: errorMessage,
+          message: errorMessage,
+        },
         { status: response.status },
       );
     }

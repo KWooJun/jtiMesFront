@@ -15,7 +15,6 @@ async function handleUnauthorized(
   retryFn: () => Promise<any>,
   retryCount: number,
 ): Promise<any> {
-  // 토큰 만료인 경우 재시도
   if (errorData.code === "TOKEN_EXPIRED" && retryCount === 0) {
     const refreshed = await refreshToken();
     if (refreshed) {
@@ -23,9 +22,17 @@ async function handleUnauthorized(
     }
   }
 
-  // 리프레시 실패 또는 재시도 초과 시 로그인 페이지로
   window.location.href = "/login";
   throw new Error("Unauthorized");
+}
+
+function getErrorMessage(errorData: any): string {
+  return (
+    errorData.message ||
+    errorData.error ||
+    errorData.details ||
+    "요청에 실패했습니다."
+  );
 }
 
 async function get<T>(url: string, retryCount = 0): Promise<T> {
@@ -44,9 +51,7 @@ async function get<T>(url: string, retryCount = 0): Promise<T> {
     }
 
     const errorData = await res.json().catch(() => ({}));
-    const error = new Error(
-      errorData.error || "An error occurred while fetching the data.",
-    );
+    const error = new Error(getErrorMessage(errorData));
     throw error;
   }
 
@@ -74,9 +79,7 @@ async function post<T>(url: string, data: any, retryCount = 0): Promise<T> {
     }
 
     const errorData = await res.json().catch(() => ({}));
-    const error = new Error(
-      errorData.error || "An error occurred while fetching the data.",
-    );
+    const error = new Error(getErrorMessage(errorData));
     throw error;
   }
 
@@ -104,9 +107,7 @@ async function put<T>(url: string, data: any, retryCount = 0): Promise<T> {
     }
 
     const errorData = await res.json().catch(() => ({}));
-    const error = new Error(
-      errorData.error || "An error occurred while fetching the data.",
-    );
+    const error = new Error(getErrorMessage(errorData));
     throw error;
   }
 
@@ -134,9 +135,7 @@ async function patch<T>(url: string, data: any, retryCount = 0): Promise<T> {
     }
 
     const errorData = await res.json().catch(() => ({}));
-    const error = new Error(
-      errorData.error || "An error occurred while fetching the data.",
-    );
+    const error = new Error(getErrorMessage(errorData));
     throw error;
   }
 
@@ -160,9 +159,7 @@ async function del<T>(url: string, retryCount = 0): Promise<T> {
     }
 
     const errorData = await res.json().catch(() => ({}));
-    const error = new Error(
-      errorData.error || "An error occurred while fetching the data.",
-    );
+    const error = new Error(getErrorMessage(errorData));
     throw error;
   }
 

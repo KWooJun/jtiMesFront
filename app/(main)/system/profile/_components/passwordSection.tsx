@@ -6,16 +6,18 @@ import MyButton from "@/components/ui/myButton";
 import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
 import { useAlert } from "@/hooks/useAlert";
-import { PasswordType, passwordSchema, ProfileType } from "../types"; // ✅ ProfileType 추가
+import { PasswordType, passwordSchema, ProfileType } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 
 export default function PasswordSection() {
   const { showSuccess, showError } = useAlert();
+  const [serverError, setServerError] = useState<string>("");
 
   const { data: profile } = useSWR<ProfileType>(
     "/api/system/profile",
     fetcher.get,
-  ); // ✅ 타입 지정
+  );
 
   const {
     control,
@@ -33,6 +35,8 @@ export default function PasswordSection() {
 
   const onSubmit = async (data: PasswordType) => {
     try {
+      setServerError("");
+
       if (!profile?.id) {
         showError("사용자 정보를 찾을 수 없습니다.");
         return;
@@ -45,13 +49,13 @@ export default function PasswordSection() {
 
       showSuccess("비밀번호가 변경되었습니다");
       reset();
-    } catch (error) {
-      console.error("비밀번호 변경 오류:", error);
-      showError(
+    } catch (error: any) {
+      const errorMessage =
         error instanceof Error
           ? error.message
-          : "비밀번호 변경에 실패했습니다.",
-      );
+          : "비밀번호 변경에 실패했습니다.";
+      setServerError(errorMessage);
+      showError(errorMessage);
     }
   };
 
@@ -73,6 +77,15 @@ export default function PasswordSection() {
               },
             ]}
           />
+          {(errors.password || serverError.includes("현재 비밀번호")) && (
+            <div className="col-span-2 -mt-2 mb-2">
+              <p className="text-red-500 text-sm">
+                {errors.password?.message ||
+                  (serverError.includes("현재 비밀번호") ? serverError : "")}
+              </p>
+            </div>
+          )}
+
           <FormRowController
             control={control}
             fields={[
@@ -83,6 +96,14 @@ export default function PasswordSection() {
               },
             ]}
           />
+          {errors.newPassword && (
+            <div className="col-span-2 -mt-2 mb-2">
+              <p className="text-red-500 text-sm">
+                {errors.newPassword.message}
+              </p>
+            </div>
+          )}
+
           <FormRowController
             control={control}
             fields={[
@@ -93,13 +114,18 @@ export default function PasswordSection() {
               },
             ]}
           />
+          {errors.confirmPassword && (
+            <div className="col-span-2 -mt-2 mb-2">
+              <p className="text-red-500 text-sm">
+                {errors.confirmPassword.message}
+              </p>
+            </div>
+          )}
         </FormTable>
 
-        {(errors.password || errors.newPassword || errors.confirmPassword) && (
-          <div className="mt-2 text-red-500 text-sm">
-            {errors.password?.message ||
-              errors.newPassword?.message ||
-              errors.confirmPassword?.message}
+        {serverError && !serverError.includes("현재 비밀번호") && (
+          <div className="mt-2 mb-2">
+            <p className="text-red-500 text-sm">{serverError}</p>
           </div>
         )}
 
