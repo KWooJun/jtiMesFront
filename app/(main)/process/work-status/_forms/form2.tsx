@@ -1,14 +1,13 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
     FormTable,
     FormRowController,
     FormInput,
 } from "@/components/ui/form";
 import { workStatusSchema, WorkStatusType } from "../types";
-import { useValidation } from "@/hooks/useValidation";
 import { fetcher } from "@/libs/fetcher";
 import { useAlert } from "@/hooks/useAlert";
 import { useWorkStatusPage } from "../workStatusPageContext";
@@ -17,12 +16,12 @@ import { mutate } from "swr";
 import { useEffect } from "react";
 
 export default function Form2() {
-    const { validate } = useValidation();
     const { showSuccess, showError } = useAlert();
-    const { selectedDetailRow, selectedStoreId } = useWorkStatusPage(); // selectedDetailRow 사용
+    const { selectedDetailRow, selectedStoreId } = useWorkStatusPage();
     const router = useRouter();
 
     const { control, handleSubmit, reset } = useForm<WorkStatusType>({
+        resolver: zodResolver(workStatusSchema),
         defaultValues: {
             id: 0,
             storeId: 0,
@@ -33,7 +32,6 @@ export default function Form2() {
         },
     });
 
-    // selectedDetailRow가 변경될 때마다 폼 값을 업데이트
     useEffect(() => {
         if (selectedDetailRow && Object.keys(selectedDetailRow).length > 0) {
             console.log("폼 리셋 with selectedDetailRow:", selectedDetailRow);
@@ -49,11 +47,6 @@ export default function Form2() {
 
     const onSubmit = async (data: WorkStatusType) => {
         try {
-            if (!validate(workStatusSchema, data)) {
-                return;
-            }
-
-            // managerName 제외하고 서버로 전송
             const submitData = {
                 id: data.id,
                 process: data.process,
@@ -67,11 +60,9 @@ export default function Form2() {
             console.log("작업현황 수정 성공:", result);
             showSuccess("작업현황이 성공적으로 수정되었습니다.");
 
-            // Table2 데이터 새로고침
             if (selectedStoreId) {
                 await mutate(`/api/process/work-status/${selectedStoreId}`);
             }
-            // Table1 데이터도 새로고침
             await mutate("/api/process/work-status");
 
             router.back();
@@ -83,22 +74,40 @@ export default function Form2() {
         }
     };
 
+    const onError = (formErrors: any) => {
+        const messages = Object.values(formErrors)
+            .map((err: any) => err.message)
+            .filter(Boolean)
+            .join(", ");
+        if (messages) {
+            showError(`${messages}를 확인해주세요`);
+        }
+    };
+
     return (
-        <FormTable onSubmit={handleSubmit(onSubmit)}>
+        <FormTable onSubmit={handleSubmit(onSubmit, onError)}>
             <FormRowController
                 control={control}
                 fields={[
                     {
                         name: "process",
                         label: "공정",
-                        children: <FormInput />,
+                        children: (
+                            <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">공정을 선택하세요</option>
+                                <option value="건조로">건조로</option>
+                                <option value="집진기">집진기</option>
+                                <option value="벨런싱머신">벨런싱머신</option>
+                                <option value="무부하 테스트">무부하 테스트</option>
+                            </select>
+                        ),
                     },
                     {
                         name: "status",
                         label: "진행현황",
                         children: (
                             <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                                <option value=""></option>
+                                <option value="">진행현황을 선택하세요</option>
                                 <option value="작업전">작업전</option>
                                 <option value="작업중">작업중</option>
                                 <option value="작업중지">작업중지</option>

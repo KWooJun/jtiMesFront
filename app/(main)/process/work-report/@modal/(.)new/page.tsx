@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MyModal from "@/components/ui/myModal";
 import Form from "../../_forms/form1";
 import MyButton from "@/components/ui/myButton";
@@ -9,16 +10,15 @@ import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
 import { useWorkReportPage } from "../../workReportPageContext";
 import { useAlert } from "@/hooks/useAlert";
-import { useValidation } from "@/hooks/useValidation";
 import { workReportSchema, WorkReportType } from "../../types";
 
 export default function NewWorkReportModal() {
   const router = useRouter();
   const { setSelectedRow } = useWorkReportPage();
   const { showSuccess, showError } = useAlert();
-  const { validate } = useValidation();
 
   const { control, handleSubmit, setValue } = useForm<WorkReportType>({
+    resolver: zodResolver(workReportSchema),
     defaultValues: {
       projectId: "",
       productId: 0,
@@ -37,10 +37,6 @@ export default function NewWorkReportModal() {
 
   const onSubmit = async (data: WorkReportType) => {
     try {
-      if (!validate(workReportSchema, data)) {
-        return;
-      }
-
       const result = await fetcher.post("/api/process/work-report", data);
       console.log("작업일보 등록 성공:", result);
       setSelectedRow(result);
@@ -51,19 +47,29 @@ export default function NewWorkReportModal() {
     } catch (error) {
       console.error("작업일보 등록 오류:", error);
       showError(
-        error instanceof Error ? error.message : "작업일보 등록에 실패했습니다."
+          error instanceof Error ? error.message : "작업일보 등록에 실패했습니다."
       );
     }
   };
 
+  const onError = (formErrors: any) => {
+    const messages = Object.values(formErrors)
+        .map((err: any) => err.message)
+        .filter(Boolean)
+        .join(", ");
+    if (messages) {
+      showError(`${messages}를 확인해주세요`);
+    }
+  };
+
   return (
-    <MyModal isOpen={true} onClose={handleClose} title="작업일보 등록">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} setValue={setValue}/>
-        <span className="flex justify-end mt-4">
+      <MyModal isOpen={true} onClose={handleClose} title="작업일보 등록">
+        <form onSubmit={handleSubmit(onSubmit, onError)}>
+          <Form control={control} setValue={setValue} />
+          <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>
-      </form>
-    </MyModal>
+        </form>
+      </MyModal>
   );
 }

@@ -2,13 +2,14 @@
 
 import { useForm, useWatch } from "react-hook-form";
 import { useEffect, useRef } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useController } from "react-hook-form";
 import {
     FormTable,
     FormRowController,
     FormInput,
 } from "@/components/ui/form";
 import { workReportSchema, WorkReportType } from "../types";
-import { useValidation } from "@/hooks/useValidation";
 import { fetcher } from "@/libs/fetcher";
 import { useAlert } from "@/hooks/useAlert";
 import { useWorkReportPage } from "../workReportPageContext";
@@ -16,14 +17,16 @@ import { useRouter } from "next/navigation";
 import useSWR, { mutate } from "swr";
 
 export default function Form2() {
-    const { validate } = useValidation();
     const { showSuccess, showError } = useAlert();
     const { selectedRow } = useWorkReportPage();
     const router = useRouter();
 
     const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
+    const { data: workTypes, isLoading: workTypeLoading } = useSWR('/api/master-data/common-code/workType', fetcher.get);
+    const { data: workContents, isLoading: workContentLoading } = useSWR('/api/master-data/common-code/workContent', fetcher.get);
 
     const { control, handleSubmit, setValue } = useForm<WorkReportType>({
+        resolver: zodResolver(workReportSchema),
         defaultValues: {
             id: selectedRow.id || 0,
             productId: selectedRow.productId || 0,
@@ -37,6 +40,9 @@ export default function Form2() {
             endTime: selectedRow.endTime || "",
         },
     });
+
+    const { field: workTypeField } = useController({ control, name: "workType" });
+    const { field: workContentField } = useController({ control, name: "workContent" });
 
     const productId = useWatch({ control, name: "productId" });
     const isInitialMount = useRef(true);
@@ -62,9 +68,6 @@ export default function Form2() {
 
     const onSubmit = async (data: WorkReportType) => {
         try {
-            if (!validate(workReportSchema, data)) {
-                return;
-            }
             const result = await fetcher.post("/api/process/work-report", data);
             console.log("작업일보 수정 성공:", result);
             showSuccess("작업일보가 성공적으로 수정되었습니다.");
@@ -79,9 +82,18 @@ export default function Form2() {
         }
     };
 
-    console.log("selectedRow.productId:", selectedRow.productId, typeof selectedRow.productId);
+    const onError = (formErrors: any) => {
+        const messages = Object.values(formErrors)
+            .map((err: any) => err.message)
+            .filter(Boolean)
+            .join(", ");
+        if (messages) {
+            showError(`${messages}를 확인해주세요`);
+        }
+    };
+
     return (
-        <FormTable onSubmit={handleSubmit(onSubmit)}>
+        <FormTable onSubmit={handleSubmit(onSubmit, onError)}>
             <FormRowController
                 control={control}
                 fields={[
@@ -111,7 +123,23 @@ export default function Form2() {
                     {
                         name: "workType",
                         label: "작업유형",
-                        children: <FormInput />,
+                        children: (
+                            <select
+                                value={workTypeField.value || ""}
+                                onChange={(e) => {
+                                    workTypeField.onChange(e.target.value);
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                disabled={workTypeLoading}
+                            >
+                                <option value="">작업유형을 선택하세요</option>
+                                {workTypes?.map((item: any) => (
+                                    <option key={item.id} value={item.codeName}>
+                                        {item.codeName}
+                                    </option>
+                                ))}
+                            </select>
+                        ),
                     },
                 ]}
             />
@@ -122,14 +150,30 @@ export default function Form2() {
                     {
                         name: "workContent",
                         label: "작업내용",
-                        children: <FormInput />,
+                        children: (
+                            <select
+                                value={workContentField.value || ""}
+                                onChange={(e) => {
+                                    workContentField.onChange(e.target.value);
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                disabled={workContentLoading}
+                            >
+                                <option value="">작업내용을 선택하세요</option>
+                                {workContents?.map((item: any) => (
+                                    <option key={item.id} value={item.codeName}>
+                                        {item.codeName}
+                                    </option>
+                                ))}
+                            </select>
+                        ),
                     },
                     {
                         name: "state",
                         label: "진행현황",
                         children: (
                             <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                                <option value=""></option>
+                                <option value="">진행현황을 선택하세요</option>
                                 <option value="작업전">작업전</option>
                                 <option value="작업중">작업중</option>
                                 <option value="작업중지">작업중지</option>

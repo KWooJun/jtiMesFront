@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MyModal from "@/components/ui/myModal";
 import Form2 from "../../../_forms/form2";
 import Form3 from "../../../_forms/form3";
@@ -10,16 +11,13 @@ import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
 import { useSopPage } from "../../../sopPageContext";
 import { useAlert } from "@/hooks/useAlert";
-import { useValidation } from "@/hooks/useValidation";
 import { sopSchema, SopType } from "../../../types";
 
 export default function EditSopModal() {
     const router = useRouter();
     const { selectedRow, setSelectedRow } = useSopPage();
     const { showSuccess, showError } = useAlert();
-    const { validate } = useValidation();
 
-    // 기존 파일 정보 파싱
     const fileNameList = Array.isArray(selectedRow.fileNameList)
         ? selectedRow.fileNameList
         : [];
@@ -33,6 +31,7 @@ export default function EditSopModal() {
     }));
 
     const { control, handleSubmit } = useForm<SopType>({
+        resolver: zodResolver(sopSchema),
         defaultValues: {
             id: selectedRow.id || 0,
             workName: selectedRow.workName || "",
@@ -63,8 +62,6 @@ export default function EditSopModal() {
 
     const handleRemoveFile = async (index: number) => {
         const fileId = fields[index].fileId;
-
-        // 기존 파일이면 서버에서 삭제
         if (fileId) {
             try {
                 await fetcher.delete(`/api/process/sop-file/${fileId}`);
@@ -72,28 +69,21 @@ export default function EditSopModal() {
             } catch (error) {
                 console.error("파일 삭제 오류:", error);
                 showError("파일 삭제에 실패했습니다.");
-                return; // 삭제 실패 시 배열에서 제거하지 않음
+                return;
             }
         }
-
-        // 배열에서 제거
         remove(index);
     };
 
     const onSubmit = async (data: SopType) => {
         try {
-            if (!validate(sopSchema, data)) {
-                return;
-            }
-
-            // 업로드된 파일들의 ID와 이름 추출
             const validFiles = data.files?.filter(file => file.fileId) || [];
 
             const submitData = {
                 ...data,
                 fileIdList: validFiles.map(file => file.fileId),
                 fileNameList: validFiles.map(file => file.fileName),
-                files: undefined, // files 필드는 제거
+                files: undefined,
             };
 
             const result = await fetcher.post("/api/process/sop", submitData);
@@ -111,9 +101,19 @@ export default function EditSopModal() {
         }
     };
 
+    const onError = (formErrors: any) => {
+        const messages = Object.values(formErrors)
+            .map((err: any) => err.message)
+            .filter(Boolean)
+            .join(", ");
+        if (messages) {
+            showError(`${messages}를 확인해주세요`);
+        }
+    };
+
     return (
         <MyModal isOpen={true} onClose={handleClose} title="표준운영절차 수정">
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form onSubmit={handleSubmit(onSubmit, onError)}>
                 <Form2 control={control} />
 
                 <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
