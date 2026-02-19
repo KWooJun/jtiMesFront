@@ -11,7 +11,7 @@ export const useValidation = () => {
       const errors = result.error.issues?.map(
         (err) => `<span className='font-bold'>${err.message}</span>`,
       ) || ["검증 오류가 발생했습니다."];
-      showWarning(`${errors.join(", ")}를 확인해주세요`);
+      showWarning(`${errors.join(", ")}(을)를 확인해주세요`);
       return false;
     }
 

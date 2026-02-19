@@ -20,10 +20,13 @@ export type ProcessInfoType = z.infer<typeof processInfoSchema>;
 export const processDetailSchema = z.object({
     id: z.number().optional(),
     productId: z.coerce.number().optional(),
-    process: z.string().optional(),
-    status: z.string().optional(),
+    process: z.string({ required_error: "공정" })
+        .min(1, "공정"),
+    status: z.string({ required_error: "진행현황" })
+        .min(1, "진행현황"),
     managerName: z.string().optional(),
-    workDate: z.string().optional(),
+    workDate: z.string({ required_error: "작업일자" })
+        .min(1, "작업일자"),
     remark: z.string().optional(),
 });
 

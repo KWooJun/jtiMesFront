@@ -22,6 +22,7 @@ export default function EditProcessInfoModal() {
 
     const { control, handleSubmit, reset } = useForm<ProcessDetailType>({
         defaultValues: {
+            id: 0,
             process: "",
             status: "",
             workDate: "",
@@ -31,6 +32,7 @@ export default function EditProcessInfoModal() {
     useEffect(() => {
         if (selectedDetailRow?.id) {
             reset({
+                id: selectedDetailRow.id,
                 process: selectedDetailRow.process || "",
                 status: selectedDetailRow.status || "",
                 workDate: selectedDetailRow.workDate || "",
@@ -49,6 +51,7 @@ export default function EditProcessInfoModal() {
             }
 
             const submitData = {
+                id: data.id,
                 productId: selectedProductId,
                 process: data.process,
                 status: data.status,
