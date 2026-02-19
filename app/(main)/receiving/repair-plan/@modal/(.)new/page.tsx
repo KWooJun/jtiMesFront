@@ -7,7 +7,6 @@ import { useRepairPlanPage } from "../../context";
 import { useEffect } from "react";
 
 export default function NewModal() {
-    console.log("등록 모달 렌더링됨!");
     const router = useRouter();
     const { setCloseModal } = useRepairPlanPage();
 
@@ -16,7 +15,6 @@ export default function NewModal() {
     };
 
     useEffect(() => {
-        console.log("등록 모달 마운트됨!");
         setCloseModal(() => handleClose);
         return () => setCloseModal(null);
     }, [setCloseModal]);

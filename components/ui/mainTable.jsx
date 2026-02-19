@@ -256,6 +256,7 @@ export default function MainTable({
     data: data || [],
     columns: columnsWithDefaults,
     filterFns,
+    autoResetPageIndex: false,  // 이 줄 추가
     state: {
       grouping,
       expanded: true,

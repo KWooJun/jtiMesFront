@@ -40,7 +40,7 @@ export default function Form1() {
             try {
                 setIsLoading(true);
                 const response = await fetcher.get<string[]>("/api/receiving/repair-plan/product-name");
-                setProductNames(response);
+                setProductNames([...new Set(response)]);
             } catch (error) {
                 console.error("제품명 목록 조회 오류:", error);
                 showError("제품명 목록을 불러오는데 실패했습니다.");
