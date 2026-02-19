@@ -16,6 +16,10 @@ interface RepairPlanPageContextType {
     triggerRefresh: number;
     closeModal: (() => void) | null;
     setCloseModal: Dispatch<SetStateAction<(() => void) | null>>;
+    clientFilters: any;
+    facetedValues: any;
+    setFacetedValues: Dispatch<SetStateAction<any>>;
+    onSearch: (filterData: any) => void;
 }
 
 const RepairPlanPageContext = createContext<RepairPlanPageContextType | null>(null);
@@ -28,9 +32,23 @@ export function RepairPlanPageProvider({
     const [selectedRow, setSelectedRow] = useState<RepairPlanWithOutsourcingType | null>(null);
     const [triggerRefresh, setTriggerRefresh] = useState(0);
     const [closeModal, setCloseModal] = useState<(() => void) | null>(null);
+    const [clientFilters, setClientFilters] = useState({});
+    const [facetedValues, setFacetedValues] = useState({});
 
     const refreshData = () => {
         setTriggerRefresh(prev => prev + 1);
+    };
+
+    const onSearch = (filterData: any) => {
+        console.log("필터 변경:", filterData);
+        const clientData = { ...filterData.client };
+
+        if (clientData.period) {
+            clientData.storeDate = clientData.period;
+            delete clientData.period;
+        }
+
+        setClientFilters(clientData);
     };
 
     const value = {
@@ -40,6 +58,10 @@ export function RepairPlanPageProvider({
         triggerRefresh,
         closeModal,
         setCloseModal,
+        clientFilters,
+        facetedValues,
+        setFacetedValues,
+        onSearch,
     };
 
     return (

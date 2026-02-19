@@ -8,7 +8,7 @@ import { RepairPlanListItemType } from "../types";
 import { useEffect, useMemo } from "react";
 
 export default function RepairPlanTable() {
-    const { selectedRow, setSelectedRow, triggerRefresh } = useRepairPlanPage();
+    const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = useRepairPlanPage();
 
     const { data, isLoading, mutate } = useSWR<RepairPlanListItemType[]>(
         "/api/receiving/repair-plan",
@@ -113,6 +113,7 @@ export default function RepairPlanTable() {
             <h3 className="text-lg font-semibold mb-2">수리설계 목록</h3>
             <MainTable
                 data={tableData || []}
+                filters={clientFilters}
                 columns={columns}
                 onRowClick={(row: any) => setSelectedRow(row)}
                 selectedRowId={selectedRow?.id}

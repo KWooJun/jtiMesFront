@@ -23,7 +23,15 @@ export default function Form({ control }: FormProps) {
                     {
                         name: "process",
                         label: "공정",
-                        children: <FormInput />,
+                        children: (
+                            <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value=""></option>
+                                <option value="건조로">건조로</option>
+                                <option value="집진기">집진기</option>
+                                <option value="벨런싱머신">벨런싱머신</option>
+                                <option value="무부하 테스트">무부하 테스트</option>
+                            </select>
+                        ),
                     },
                     {
                         name: "status",
