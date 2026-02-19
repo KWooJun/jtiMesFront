@@ -10,10 +10,10 @@ import { usePage } from "../context";
 export default function Table() {
   const { selectedRow, setSelectedRow, clientFilters } = usePage();
   const { data, isLoading } = useSWR<ReceivingType[]>(
-    "/api/receiving/register",
-    fetcher.get,
+      "/api/receiving/register",
+      fetcher.get,
   );
-  // const {floor} = useHeight()
+
   const columns = [
     { accessorKey: "projectId", header: "프로젝트ID" },
     { accessorKey: "productName", header: "제품명" },
@@ -22,15 +22,16 @@ export default function Table() {
       header: "정격용량",
       filterFn: "includesString",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
-          {row.original.ratedCapacity} [kW]
-        </span>
+          <span className="flex justify-end">
+        {row.original.ratedCapacity} [kW]
+      </span>
       ),
     },
-    { accessorKey: "productId", header: "제품명" },
     { accessorKey: "customerName", header: "거래처명" },
     { accessorKey: "departmentName", header: "부서명" },
+    { accessorKey: "userName", header: "담당자" },
     { accessorKey: "storeDate", header: "입고일" },
+    { accessorKey: "storeDivision", header: "입고분류" }, // 추가
     { accessorKey: "expectedDeliveryDate", header: "납품예정일" },
     { accessorKey: "lastRepairDate", header: "최근수리일자" },
     { accessorKey: "stockingReason", header: "입고사유" },
@@ -42,15 +43,15 @@ export default function Table() {
   };
 
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        data={data || []}
-        filters={clientFilters}
-        columns={columns}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            data={data || []}
+            filters={clientFilters}
+            columns={columns}
+            onRowClick={handleRowClick}
+            selectedRowId={selectedRow?.id}
+        />
+      </div>
   );
 }
