@@ -44,7 +44,7 @@ export default function Form({ control }: FormProps) {
                         label: "상태",
                         children: (
                             <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                                <option value=""></option>
+                                <option value="">상태를 선택하세요.</option>
                                 <option value="사용">사용</option>
                                 <option value="미사용">미사용</option>
                             </select>

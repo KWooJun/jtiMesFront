@@ -14,10 +14,16 @@ interface FormProps {
 export default function Form1({ control, setValue }: FormProps) {
     const { data: users, isLoading: userLoading } = useSWR('/api/system/user', fetcher.get);
     const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
+    const { data: workContents, isLoading: workContentLoading } = useSWR('/api/master-data/common-code/workContent', fetcher.get);
 
     const { field: managerField } = useController({
         control,
         name: "managerId",
+    });
+
+    const { field: workContentField } = useController({
+        control,
+        name: "workContent",
     });
 
     const productId = useWatch({ control, name: "productId" });
@@ -67,7 +73,23 @@ export default function Form1({ control, setValue }: FormProps) {
                     {
                         name: "workContent",
                         label: "작업내용",
-                        children: <FormInput />,
+                        children: (
+                            <select
+                                value={workContentField.value || ""}
+                                onChange={(e) => {
+                                    workContentField.onChange(e.target.value);
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                disabled={workContentLoading}
+                            >
+                                <option value="">작업내용을 선택하세요</option>
+                                {workContents?.map((item: any) => (
+                                    <option key={item.id} value={item.codeName}>
+                                        {item.codeName}
+                                    </option>
+                                ))}
+                            </select>
+                        ),
                     },
                 ]}
             />

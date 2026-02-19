@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import MyModal from "@/components/ui/myModal";
 import Form from "../../_forms/form1";
 import Form3 from "../../_forms/form3";
@@ -10,19 +11,21 @@ import { fetcher } from "@/libs/fetcher";
 import { mutate } from "swr";
 import { useWorkPlanPage } from "../../workPlanPageContext";
 import { useAlert } from "@/hooks/useAlert";
-import { useValidation } from "@/hooks/useValidation";
 import { workPlanSchema, WorkPlanType } from "../../types";
 
 export default function NewWorkPlanModal() {
   const router = useRouter();
   const { setSelectedRow } = useWorkPlanPage();
   const { showSuccess, showError } = useAlert();
-  const { validate } = useValidation();
 
-  const { control, handleSubmit, setValue } = useForm<WorkPlanType>({
+  const { control, handleSubmit, setValue, formState: { errors } } = useForm<WorkPlanType>({
+    resolver: zodResolver(workPlanSchema),
     defaultValues: {
       projectId: "",
+      productId: "",      // 추가
+      productName: "",
       workContent: "",
+      managerId: 0,
       remark: "",
       files: [],
     },
@@ -46,20 +49,14 @@ export default function NewWorkPlanModal() {
 
   const onSubmit = async (data: WorkPlanType) => {
     try {
-      if (!validate(workPlanSchema, data)) {
-        return;
-      }
-
-      // 업로드된 파일들의 ID만 추출
       const fileIds = data.files
           ?.filter(file => file.fileId)
           .map(file => file.fileId) || [];
 
-      // 작업계획 등록 데이터 준비
       const submitData = {
         ...data,
-        fileIds, // 파일 ID 배열 추가
-        files: undefined, // files 필드는 제거
+        fileIds,
+        files: undefined,
       };
 
       const result = await fetcher.post("/api/process/work-plan", submitData);
@@ -77,10 +74,18 @@ export default function NewWorkPlanModal() {
     }
   };
 
+  // zodResolver 검증 실패 시 에러 메시지 표시
+  const onError = (formErrors: any) => {
+    const firstError = Object.values(formErrors)[0] as any;
+    if (firstError?.message) {
+      showError(firstError.message);
+    }
+  };
+
   return (
       <MyModal isOpen={true} onClose={handleClose} title="작업계획 등록">
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <Form control={control} setValue={setValue}/>
+        <form onSubmit={handleSubmit(onSubmit, onError)}>
+          <Form control={control} setValue={setValue} />
 
           <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
             <span className="text-sm font-semibold">파일 정보</span>
