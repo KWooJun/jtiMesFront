@@ -17,12 +17,6 @@ export default function OutsourcingTable() {
         fetcher.get
     );
 
-    useEffect(() => {
-        console.log("외주 데이터:", data);
-        console.log("로딩 상태:", isLoading);
-        console.log("에러:", error);
-        console.log("선택된 행:", selectedRow);
-    }, [data, isLoading, error, selectedRow]);
 
     useEffect(() => {
         if (selectedRow?.id && triggerRefresh > 0) {

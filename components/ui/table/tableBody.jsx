@@ -1,39 +1,37 @@
 import { flexRender } from "@tanstack/react-table";
+import { Fragment } from "react";
 
 export const TableBody = ({
-  table,
-  isAdd,
-  selectedRowId,
-  onRowClick,
-  emptyRowColumnCount,
-  pageSize,
-  showSummary = false, // 합계 행 표시 여부
-  summaryCalculations = {}, // 합계 계산 함수들 { columnId: (data) => sum }
-  showGroupSummary = false, // 그룹별 소계 표시 여부
-  renderSubComponent, // 확장 행 렌더링 함수
-  expandedRows = {}, // 확장된 행들의 ID 맵
-  triggerRowRef = null, // 무한 스크롤용 트리거 행 ref
-  infiniteScrollOffset = 10, // 마지막에서 몇 번째 행에서 트리거할지
-  enableVirtualization = false, // 가상화 활성화
-  virtualRows = [], // 가상화된 행들
-  paddingTop = 0, // 가상화 상단 패딩
-  paddingBottom = 0, // 가상화 하단 패딩
-  columns = [], // 원 테이블 컬럼 정의
-  subColumns, // 서브 테이블 컬럼 정의
-  subDataKey, // 서브 데이터 키
-  subSummaryFn, // 서브 소계 함수
-}) => {
+                            table,
+                            isAdd,
+                            selectedRowId,
+                            onRowClick,
+                            emptyRowColumnCount,
+                            pageSize,
+                            showSummary = false,
+                            summaryCalculations = {},
+                            showGroupSummary = false,
+                            renderSubComponent,
+                            expandedRows = {},
+                            triggerRowRef = null,
+                            infiniteScrollOffset = 10,
+                            enableVirtualization = false,
+                            virtualRows = [],
+                            paddingTop = 0,
+                            paddingBottom = 0,
+                            columns = [],
+                            subColumns,
+                            subDataKey,
+                            subSummaryFn,
+                          }) => {
   const { rows } = table.getRowModel();
   const rowCount = rows.length + (isAdd ? 1 : 0);
   const emptyRowsCount =
-    rowCount > 0 && rowCount < pageSize ? pageSize - rowCount : 0;
+      rowCount > 0 && rowCount < pageSize ? pageSize - rowCount : 0;
 
   const groupingColumnIds = table.getState().grouping || [];
-
-  // 그룹핑을 제외한 실제 표시할 컬럼 수 계산
   const visibleColumnCount = emptyRowColumnCount - groupingColumnIds.length;
 
-  // fixed left 컬럼의 left 위치를 동적으로 계산
   const calculateFixedLeft = (cells, currentCell) => {
     if (!currentCell.column.columnDef.meta?.fixed) return undefined;
 
@@ -47,424 +45,408 @@ export const TableBody = ({
     return leftPosition;
   };
 
-  // 가상화 활성화 시 실제 렌더링할 행 결정
   const rowsToRender = enableVirtualization
-    ? virtualRows
-        .map((virtualRow) => ({
-          row: rows[virtualRow.index],
-          originalIndex: virtualRow.index,
-        }))
-        .filter((item) => item.row !== undefined)
-    : rows.map((row, index) => ({ row, originalIndex: index }));
+      ? virtualRows
+          .map((virtualRow) => ({
+            row: rows[virtualRow.index],
+            originalIndex: virtualRow.index,
+          }))
+          .filter((item) => item.row !== undefined)
+      : rows.map((row, index) => ({ row, originalIndex: index }));
 
   return (
-    <tbody className="bg-white text-xs">
+      <tbody className="bg-white text-xs">
       {isAdd && (
-        <tr className="bg-orange-100  h-6.25">
-          {Array.from({ length: visibleColumnCount }, (_, index) => (
-            <td
-              key={`new-${index}`}
-              className="py-1 px-2 border-gray-200 last:border-r-0 border-b whitespace-nowrap overflow-hidden text-ellipsis"
-            >
-              &nbsp;
-            </td>
-          ))}
-        </tr>
+          <tr className="bg-orange-100  h-6.25">
+            {Array.from({ length: visibleColumnCount }, (_, index) => (
+                <td
+                    key={`new-${index}`}
+                    className="py-1 px-2 border-gray-200 last:border-r-0 border-b whitespace-nowrap overflow-hidden text-ellipsis"
+                >
+                  &nbsp;
+                </td>
+            ))}
+          </tr>
       )}
 
       {enableVirtualization && paddingTop > 0 && (
-        <tr>
-          <td
-            colSpan={emptyRowColumnCount}
-            style={{ height: `${paddingTop}px` }}
-          />
-        </tr>
+          <tr>
+            <td
+                colSpan={emptyRowColumnCount}
+                style={{ height: `${paddingTop}px` }}
+            />
+          </tr>
       )}
 
       {rowsToRender.length > 0 ? (
-        rowsToRender.map((item, arrayIndex) => {
-          const { row, originalIndex: rowIndex } = item;
-          const isSelected =
-            (selectedRowId !== null && row.original.id === selectedRowId) ||
-            row.original.번호 === selectedRowId ||
-            row.original.pjtPjtId === selectedRowId;
-          // row.original.userId === selectedRowId;
+          rowsToRender.map((item, arrayIndex) => {
+            const { row, originalIndex: rowIndex } = item;
+            const isSelected =
+                (selectedRowId !== null && row.original.id === selectedRowId) ||
+                row.original.번호 === selectedRowId ||
+                row.original.pjtPjtId === selectedRowId;
 
-          // 트리거 행인지 확인 (마지막에서 offset번째 행)
-          // 가상화 활성화 시: 마지막 가상화된 행이 트리거
-          // 가상화 비활성화 시: 마지막에서 offset번째 행이 트리거
-          const isTriggerRow = enableVirtualization
-            ? triggerRowRef && arrayIndex === rowsToRender.length - 1
-            : triggerRowRef && rowIndex === rows.length - infiniteScrollOffset;
+            const isTriggerRow = enableVirtualization
+                ? triggerRowRef && arrayIndex === rowsToRender.length - 1
+                : triggerRowRef && rowIndex === rows.length - infiniteScrollOffset;
 
-          if (row.getIsGrouped()) {
-            return (
-              <tr
-                key={row.id}
-                className="bg-blue-50 border-b border-blue-200 shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)]"
-              >
-                <td
-                  colSpan={emptyRowColumnCount}
-                  className="py-1 px-2 font-semibold text-blue-800"
-                >
-                  <div className="flex items-center gap-2">
-                    <span>{row.getGroupingValue(row.groupingColumnId)}</span>
-                  </div>
-                </td>
-              </tr>
-            );
-          }
+            if (row.getIsGrouped()) {
+              return (
+                  <tr
+                      key={row.id}
+                      className="bg-blue-50 border-b border-blue-200 shadow-[inset_0_1px_2px_rgba(0,0,0,0.1)]"
+                  >
+                    <td
+                        colSpan={emptyRowColumnCount}
+                        className="py-1 px-2 font-semibold text-blue-800"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span>{row.getGroupingValue(row.groupingColumnId)}</span>
+                      </div>
+                    </td>
+                  </tr>
+              );
+            }
 
-          // 현재 행이 그룹 내의 마지막 데이터 행인지 확인
-          const isLastDataInGroup =
-            showGroupSummary &&
-            (rowIndex === rows.length - 1 || // 전체 마지막 행
-              (rowIndex < rows.length - 1 &&
-                rows[rowIndex + 1].getIsGrouped())); // 다음 행이 그룹 헤더
+            const isLastDataInGroup =
+                showGroupSummary &&
+                (rowIndex === rows.length - 1 ||
+                    (rowIndex < rows.length - 1 &&
+                        rows[rowIndex + 1].getIsGrouped()));
 
-          // 현재 행이 속한 그룹의 데이터 (소계 계산용)
-          let groupData = [];
-          if (isLastDataInGroup) {
-            // 역방향으로 같은 그룹의 데이터 찾기
-            let currentGroupId = null;
-            for (let i = rowIndex; i >= 0; i--) {
-              if (rows[i].getIsGrouped()) {
-                currentGroupId = rows[i].id;
-                groupData = rows[i].subRows
-                  .filter((subRow) => !subRow.getIsGrouped())
-                  .map((subRow) => subRow.original);
-                break;
+            let groupData = [];
+            if (isLastDataInGroup) {
+              for (let i = rowIndex; i >= 0; i--) {
+                if (rows[i].getIsGrouped()) {
+                  groupData = rows[i].subRows
+                      .filter((subRow) => !subRow.getIsGrouped())
+                      .map((subRow) => subRow.original);
+                  break;
+                }
               }
             }
-          }
 
-          // 일반 데이터 행
-          return (
-            <>
-              <tr
-                key={row.id}
-                ref={isTriggerRow ? triggerRowRef : null}
-                className={`border-b border-gray-200 ${
-                  !isSelected ? "group hover:bg-gray-50" : ""
-                } transition-colors h-6.25
+            return (
+                <Fragment key={row.id}>
+                  <tr
+                      ref={isTriggerRow ? triggerRowRef : null}
+                      className={`border-b border-gray-200 ${
+                          !isSelected ? "group hover:bg-gray-50" : ""
+                      } transition-colors h-6.25
                 ${onRowClick ? "cursor-pointer" : ""}
                 ${isSelected ? "bg-orange-100" : ""}
                 ${row.depth > 0 ? "bg-gray-25" : ""}
               `}
-                onClick={
-                  onRowClick
-                    ? () => {
-                        console.log("행선택", row.original);
-                        onRowClick(row.original);
+                      onClick={
+                        onRowClick
+                            ? () => {
+                              console.log("행선택", row.original);
+                              onRowClick(row.original);
+                            }
+                            : undefined
                       }
-                    : undefined
-                }
-              >
-                {row
-                  .getVisibleCells()
-                  .filter((cell) => {
-                    // 그룹핑된 컬럼은 제외
-                    const columnId = cell.column.id;
-                    const isGroupedColumn = table
-                      .getState()
-                      .grouping.includes(columnId);
-                    return !isGroupedColumn;
-                  })
-                  .map((cell) => (
-                    // {row.getVisibleCells().map((cell) => (
-                    <td
-                      key={cell.id}
-                      className={`py-1 px-2 border-b border-gray-200 last:border-r-0 text-center
+                  >
+                    {row
+                        .getVisibleCells()
+                        .filter((cell) => {
+                          const columnId = cell.column.id;
+                          const isGroupedColumn = table
+                              .getState()
+                              .grouping.includes(columnId);
+                          return !isGroupedColumn;
+                        })
+                        .map((cell) => (
+                            <td
+                                key={cell.id}
+                                className={`py-1 px-2 border-b border-gray-200 last:border-r-0 text-center
                       ${!isSelected ? "group-hover:bg-gray-50!" : ""}
                     `}
-                      style={{
-                        width: cell.column.getSize(),
-                        minWidth: cell.column.columnDef.minSize,
-                        maxWidth: cell.column.getSize(),
-                        ...(!isSelected &&
-                          cell.column.columnDef.meta?.backgroundColor && {
-                            backgroundColor:
-                              cell.column.columnDef.meta.backgroundColor,
-                          }),
-                        borderLeft: cell.column.columnDef.meta?.borderLeft,
-                        borderRight: cell.column.columnDef.meta?.border
-                          ? `${cell.column.columnDef.meta.border}px solid #d1d5db`
-                          : undefined,
-                        ...(cell.column.columnDef.meta?.fixed && {
-                          position: "sticky",
-                          left: calculateFixedLeft(
-                            row
-                              .getVisibleCells()
-                              .filter(
-                                (c) =>
-                                  !table
-                                    .getState()
-                                    .grouping.includes(c.column.id),
-                              ),
-                            cell,
-                          ),
-                          zIndex: 10,
-                        }),
-                      }}
-                    >
-                      <div className="whitespace-nowrap overflow-hidden text-ellipsis w-full">
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </div>
-                    </td>
-                  ))}
-              </tr>
-              {/* 확장 행 렌더링 */}
-              {/* 추후 삭제 */}
-              {renderSubComponent && renderSubComponent({ row: row })}
-              {/* 확장행2 */}
-              {subColumns &&
-                subDataKey &&
-                expandedRows[row.original.pjtPjtId || row.original.id] &&
-                (() => {
-                  const subData = row.original[subDataKey];
-                  const summary = subSummaryFn
-                    ? subSummaryFn(subData, row.original)
-                    : null;
-
-                  const getValue = (item, accessor) => {
-                    if (!accessor) return "";
-                    if (typeof accessor === "function") {
-                      return accessor(item);
-                    }
-                    return item[accessor];
-                  };
-
-                  const visibleCells = row.getVisibleCells().filter((cell) => {
-                    const columnId = cell.column.id;
-                    return !table.getState().grouping.includes(columnId);
-                  });
-
-                  return (
-                    <div>
-                      {subData?.map((item, idx) => {
-                        const isFirst = idx === 0;
-                        const isLast = idx === subData.length - 1;
-                        return (
-                          <tr
-                            key={`${row.id}-sub-${idx}`}
-                            className="bg-gray-100"
-                          >
-                            {visibleCells.map((cell) => {
-                              const columnKey = cell.column.id;
-                              const subColumn = subColumns.find(
-                                (sub) => sub.columnKey === columnKey,
-                              );
-
-                              return (
-                                <td
-                                  key={`${columnKey}-${idx}`}
-                                  className={`py-1 px-2 text-center text-xs ${
-                                    isFirst ? "border-t border-gray-300" : ""
-                                  } ${
-                                    isLast ? "border-b border-gray-300" : ""
-                                  }`}
-                                  style={{
-                                    width: cell.column.getSize(),
-                                    minWidth: cell.column.columnDef.minSize,
-                                    maxWidth: cell.column.getSize(),
-                                  }}
-                                >
-                                  {subColumn?.cell
-                                    ? subColumn.cell(item)
-                                    : subColumn
-                                      ? getValue(item, subColumn.accessor)
-                                      : ""}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        );
-                      })}
-                      {summary && (
-                        <tr className="bg-blue-100 font-semibold">
-                          {visibleCells.map((cell) => {
-                            const columnKey = cell.column.id;
-                            return (
-                              <td
-                                key={`summary-${columnKey}`}
-                                className="py-1 px-2 border-b border-gray-200 text-center text-xs"
                                 style={{
                                   width: cell.column.getSize(),
                                   minWidth: cell.column.columnDef.minSize,
                                   maxWidth: cell.column.getSize(),
+                                  ...(!isSelected &&
+                                      cell.column.columnDef.meta?.backgroundColor && {
+                                        backgroundColor:
+                                        cell.column.columnDef.meta.backgroundColor,
+                                      }),
+                                  borderLeft: cell.column.columnDef.meta?.borderLeft,
+                                  borderRight: cell.column.columnDef.meta?.border
+                                      ? `${cell.column.columnDef.meta.border}px solid #d1d5db`
+                                      : undefined,
+                                  ...(cell.column.columnDef.meta?.fixed && {
+                                    position: "sticky",
+                                    left: calculateFixedLeft(
+                                        row
+                                            .getVisibleCells()
+                                            .filter(
+                                                (c) =>
+                                                    !table
+                                                        .getState()
+                                                        .grouping.includes(c.column.id),
+                                            ),
+                                        cell,
+                                    ),
+                                    zIndex: 10,
+                                  }),
                                 }}
-                              >
-                                {summary[columnKey] || ""}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      )}
-                    </div>
-                  );
-                })()}
-              {/* 그룹 내 마지막 데이터 행 다음에 소계 추가 */}
-              {isLastDataInGroup && (
-                <tr
-                  key={`${row.id}-subtotal`}
-                  className="bg-gray-100 border-b-2 border-blue-300 font-semibold h-[25px]"
-                >
-                  {row
-                    .getVisibleCells()
-                    .filter((cell) => {
-                      const columnId = cell.column.id;
-                      const isGroupedColumn = table
-                        .getState()
-                        .grouping.includes(columnId);
-                      return !isGroupedColumn;
-                    })
-                    .map((cell, index) => {
-                      const columnId = cell.column.id;
-                      const calculation = summaryCalculations[columnId];
+                            >
+                              <div className="whitespace-nowrap overflow-hidden text-ellipsis w-full">
+                                {flexRender(
+                                    cell.column.columnDef.cell,
+                                    cell.getContext(),
+                                )}
+                              </div>
+                            </td>
+                        ))}
+                  </tr>
+                  {/* 확장 행 렌더링 */}
+                  {renderSubComponent && renderSubComponent({ row: row })}
+                  {/* 확장행2 */}
+                  {subColumns &&
+                      subDataKey &&
+                      expandedRows[row.original.pjtPjtId || row.original.id] &&
+                      (() => {
+                        const subData = row.original[subDataKey];
+                        const summary = subSummaryFn
+                            ? subSummaryFn(subData, row.original)
+                            : null;
 
-                      let content = "";
-                      if (index === 0) {
-                        content = "소계";
-                      } else if (calculation) {
-                        if (typeof calculation === "function") {
-                          content = calculation(groupData);
-                        } else if (typeof calculation === "object") {
-                          content = calculation.calculate(groupData);
-                        }
-                      }
+                        const getValue = (item, accessor) => {
+                          if (!accessor) return "";
+                          if (typeof accessor === "function") {
+                            return accessor(item);
+                          }
+                          return item[accessor];
+                        };
 
-                      return (
-                        <td
-                          key={`subtotal-${columnId}`}
-                          className=" text-center text-xs"
-                          style={{
-                            width: cell.column.getSize(),
-                            minWidth: cell.column.columnDef.minSize,
-                            maxWidth: cell.column.getSize(),
-                            ...(cell.column.columnDef.meta?.fixed && {
-                              position: "sticky",
-                              left: calculateFixedLeft(
-                                row
-                                  .getVisibleCells()
-                                  .filter(
-                                    (c) =>
-                                      !table
-                                        .getState()
-                                        .grouping.includes(c.column.id),
-                                  ),
-                                cell,
-                              ),
-                              zIndex: 10,
-                            }),
-                          }}
-                        >
-                          {content}
-                        </td>
-                      );
-                    })}
-                </tr>
-              )}
-            </>
-          );
-        })
+                        const visibleCells = row.getVisibleCells().filter((cell) => {
+                          const columnId = cell.column.id;
+                          return !table.getState().grouping.includes(columnId);
+                        });
+
+                        return (
+                            <>
+                              {subData?.map((item, idx) => {
+                                const isFirst = idx === 0;
+                                const isLast = idx === subData.length - 1;
+                                return (
+                                    <tr
+                                        key={`${row.id}-sub-${idx}`}
+                                        className="bg-gray-100"
+                                    >
+                                      {visibleCells.map((cell) => {
+                                        const columnKey = cell.column.id;
+                                        const subColumn = subColumns.find(
+                                            (sub) => sub.columnKey === columnKey,
+                                        );
+
+                                        return (
+                                            <td
+                                                key={`${columnKey}-${idx}`}
+                                                className={`py-1 px-2 text-center text-xs ${
+                                                    isFirst ? "border-t border-gray-300" : ""
+                                                } ${
+                                                    isLast ? "border-b border-gray-300" : ""
+                                                }`}
+                                                style={{
+                                                  width: cell.column.getSize(),
+                                                  minWidth: cell.column.columnDef.minSize,
+                                                  maxWidth: cell.column.getSize(),
+                                                }}
+                                            >
+                                              {subColumn?.cell
+                                                  ? subColumn.cell(item)
+                                                  : subColumn
+                                                      ? getValue(item, subColumn.accessor)
+                                                      : ""}
+                                            </td>
+                                        );
+                                      })}
+                                    </tr>
+                                );
+                              })}
+                              {summary && (
+                                  <tr className="bg-blue-100 font-semibold">
+                                    {visibleCells.map((cell) => {
+                                      const columnKey = cell.column.id;
+                                      return (
+                                          <td
+                                              key={`summary-${columnKey}`}
+                                              className="py-1 px-2 border-b border-gray-200 text-center text-xs"
+                                              style={{
+                                                width: cell.column.getSize(),
+                                                minWidth: cell.column.columnDef.minSize,
+                                                maxWidth: cell.column.getSize(),
+                                              }}
+                                          >
+                                            {summary[columnKey] || ""}
+                                          </td>
+                                      );
+                                    })}
+                                  </tr>
+                              )}
+                            </>
+                        );
+                      })()}
+                  {/* 그룹 내 마지막 데이터 행 다음에 소계 추가 */}
+                  {isLastDataInGroup && (
+                      <tr
+                          className="bg-gray-100 border-b-2 border-blue-300 font-semibold h-[25px]"
+                      >
+                        {row
+                            .getVisibleCells()
+                            .filter((cell) => {
+                              const columnId = cell.column.id;
+                              const isGroupedColumn = table
+                                  .getState()
+                                  .grouping.includes(columnId);
+                              return !isGroupedColumn;
+                            })
+                            .map((cell, index) => {
+                              const columnId = cell.column.id;
+                              const calculation = summaryCalculations[columnId];
+
+                              let content = "";
+                              if (index === 0) {
+                                content = "소계";
+                              } else if (calculation) {
+                                if (typeof calculation === "function") {
+                                  content = calculation(groupData);
+                                } else if (typeof calculation === "object") {
+                                  content = calculation.calculate(groupData);
+                                }
+                              }
+
+                              return (
+                                  <td
+                                      key={`subtotal-${columnId}`}
+                                      className=" text-center text-xs"
+                                      style={{
+                                        width: cell.column.getSize(),
+                                        minWidth: cell.column.columnDef.minSize,
+                                        maxWidth: cell.column.getSize(),
+                                        ...(cell.column.columnDef.meta?.fixed && {
+                                          position: "sticky",
+                                          left: calculateFixedLeft(
+                                              row
+                                                  .getVisibleCells()
+                                                  .filter(
+                                                      (c) =>
+                                                          !table
+                                                              .getState()
+                                                              .grouping.includes(c.column.id),
+                                                  ),
+                                              cell,
+                                          ),
+                                          zIndex: 10,
+                                        }),
+                                      }}
+                                  >
+                                    {content}
+                                  </td>
+                              );
+                            })}
+                      </tr>
+                  )}
+                </Fragment>
+            );
+          })
       ) : (
-        <tr>
-          {!isAdd && (
-            <td
-              colSpan={emptyRowColumnCount}
-              className="text-center text-gray-500"
-              style={{ height: `${pageSize * 25}px` }}
-            >
-              데이터가 없습니다.
-            </td>
-          )}
-        </tr>
+          <tr>
+            {!isAdd && (
+                <td
+                    colSpan={emptyRowColumnCount}
+                    className="text-center text-gray-500"
+                    style={{ height: `${pageSize * 25}px` }}
+                >
+                  데이터가 없습니다.
+                </td>
+            )}
+          </tr>
       )}
 
       {enableVirtualization && paddingBottom > 0 && (
-        <tr>
-          <td
-            colSpan={emptyRowColumnCount}
-            style={{ height: `${paddingBottom}px` }}
-          />
-        </tr>
+          <tr>
+            <td
+                colSpan={emptyRowColumnCount}
+                style={{ height: `${paddingBottom}px` }}
+            />
+          </tr>
       )}
 
       {/* 빈 행을 추가하여 높이를 채움 */}
       {emptyRowsCount > 0 &&
-        Array.from({ length: emptyRowsCount }).map((_, index) => (
-          <tr key={`empty-${index}`} className="h-[25px]">
-            <td
-              colSpan={emptyRowColumnCount}
-              className="border-b border-gray-200"
-            >
-              &nbsp;
-            </td>
-          </tr>
-        ))}
+          Array.from({ length: emptyRowsCount }).map((_, index) => (
+              <tr key={`empty-${index}`} className="h-[25px]">
+                <td
+                    colSpan={emptyRowColumnCount}
+                    className="border-b border-gray-200"
+                >
+                  &nbsp;
+                </td>
+              </tr>
+          ))}
       {/* 합계 행 */}
       {showSummary && rows.length > 0 && (
-        <tr className="sticky bottom-0 bg-blue-100 border-t-2 border-blue-300 font-semibold h-[25px] z-20">
-          {rows[0]
-            .getVisibleCells()
-            .filter((cell) => {
-              const columnId = cell.column.id;
-              const isGroupedColumn = table
-                .getState()
-                .grouping.includes(columnId);
-              return !isGroupedColumn;
-            })
-            .map((cell, index) => {
-              const columnId = cell.column.id;
-              const calculation = summaryCalculations[columnId];
+          <tr className="sticky bottom-0 bg-blue-100 border-t-2 border-blue-300 font-semibold h-[25px] z-20">
+            {rows[0]
+                .getVisibleCells()
+                .filter((cell) => {
+                  const columnId = cell.column.id;
+                  const isGroupedColumn = table
+                      .getState()
+                      .grouping.includes(columnId);
+                  return !isGroupedColumn;
+                })
+                .map((cell, index) => {
+                  const columnId = cell.column.id;
+                  const calculation = summaryCalculations[columnId];
 
-              let content = "";
-              let cellClassName = "";
-              if (index === 0) {
-                content = "합계";
-              } else if (calculation) {
-                const data = rows
-                  .filter((row) => !row.getIsGrouped())
-                  .map((row) => row.original);
-                if (typeof calculation === "function") {
-                  content = calculation(data);
-                } else if (typeof calculation === "object") {
-                  content = calculation.calculate(data);
-                  cellClassName = calculation.cellClassName || "";
-                }
-              }
+                  let content = "";
+                  let cellClassName = "";
+                  if (index === 0) {
+                    content = "합계";
+                  } else if (calculation) {
+                    const data = rows
+                        .filter((row) => !row.getIsGrouped())
+                        .map((row) => row.original);
+                    if (typeof calculation === "function") {
+                      content = calculation(data);
+                    } else if (typeof calculation === "object") {
+                      content = calculation.calculate(data);
+                      cellClassName = calculation.cellClassName || "";
+                    }
+                  }
 
-              return (
-                <td
-                  key={`summary-${columnId}`}
-                  className={`py-1 px-2 border-b border-gray-200 last:border-r-0 whitespace-nowrap overflow-hidden ${
-                    cellClassName || "text-center"
-                  } bg-blue-100`}
-                  style={{
-                    ...(cell.column.columnDef.meta?.fixed && {
-                      position: "sticky",
-                      left: calculateFixedLeft(
-                        rows[0]
-                          .getVisibleCells()
-                          .filter(
-                            (c) =>
-                              !table.getState().grouping.includes(c.column.id),
-                          ),
-                        cell,
-                      ),
-                      zIndex: 30,
-                    }),
-                  }}
-                >
-                  {content}
-                </td>
-              );
-            })}
-        </tr>
+                  return (
+                      <td
+                          key={`summary-${columnId}`}
+                          className={`py-1 px-2 border-b border-gray-200 last:border-r-0 whitespace-nowrap overflow-hidden ${
+                              cellClassName || "text-center"
+                          } bg-blue-100`}
+                          style={{
+                            ...(cell.column.columnDef.meta?.fixed && {
+                              position: "sticky",
+                              left: calculateFixedLeft(
+                                  rows[0]
+                                      .getVisibleCells()
+                                      .filter(
+                                          (c) =>
+                                              !table.getState().grouping.includes(c.column.id),
+                                      ),
+                                  cell,
+                              ),
+                              zIndex: 30,
+                            }),
+                          }}
+                      >
+                        {content}
+                      </td>
+                  );
+                })}
+          </tr>
       )}
-    </tbody>
+      </tbody>
   );
 };
