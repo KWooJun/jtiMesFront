@@ -11,7 +11,7 @@ import z from "zod";
 // 수정 스키마 (사유만)
 const MaterialTransactionUpdateSchema = z.object({
     id: z.number().positive(),
-    reason: z.string().min(1, { message: "사유를 입력해주세요" }),
+    reason: z.string().min(1, { message: "사유" }),
 });
 
 type MaterialTransactionUpdateType = z.infer<typeof MaterialTransactionUpdateSchema>;
