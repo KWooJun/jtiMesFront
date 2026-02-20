@@ -3,7 +3,7 @@ import z from "zod";
 export const managerSchema = z.object({
   id: z.number().positive().optional(),
   supplier_id: z.number().positive().optional(),
-  name: z.string().min(1, "담당자명은 필수입니다"),
+  name: z.string().min(1, "담당자명"),
   department_name: z.string().nullable().optional(),
   position: z.string().nullable().optional(),
   phone_number: z
@@ -25,7 +25,7 @@ export const managerSchema = z.object({
 
 export const supplierSchema = z.object({
   id: z.number().positive().optional(),
-  supplier_name: z.string().min(1, "업체명은 필수입니다"),
+  supplier_name: z.string().min(1, "업체명"),
   business_number: z
     .string()
     .regex(/^\d{3}-\d{2}-\d{5}$/, "사업자번호는 XXX-XX-XXXXX 형식이어야 합니다")
