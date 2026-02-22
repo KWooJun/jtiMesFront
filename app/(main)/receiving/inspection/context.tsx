@@ -13,14 +13,14 @@ interface ContextType {
   facetedValues: any;
   setFacetedValues: Dispatch<SetStateAction<any>>;
   onSearch: (filterData: any) => void;
-  selectedRow: any;
-  setSelectedRow: Dispatch<SetStateAction<any>>;
+  selectedRow: any | null;
+  setSelectedRow: Dispatch<SetStateAction<any | null>>;
 }
 
 const Context = createContext<ContextType | null>(null);
 
 export function ContextProvider({ children }: { children: React.ReactNode }) {
-  const [selectedRow, setSelectedRow] = useState({});
+  const [selectedRow, setSelectedRow] = useState<any | null>(null);
   const [clientFilters, setClientFilters] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
 
