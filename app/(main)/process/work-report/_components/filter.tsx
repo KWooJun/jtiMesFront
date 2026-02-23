@@ -11,7 +11,7 @@ export default function Filter() {
             {
                 id: "workDate",
                 label: "작업일시",
-                type: "input",
+                type: "date",
                 filterType: "client",
             },
             {

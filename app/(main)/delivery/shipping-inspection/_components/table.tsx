@@ -8,16 +8,16 @@ import { useInspectionPage } from "../inspectionPageContext";
 import Spinner from "@/components/ui/spinners";
 
 export default function Table() {
-  const { selectedRow, setSelectedRow } = useInspectionPage();
+  const { selectedRow, setSelectedRow, clientFilters, setFacetedValues } = useInspectionPage();
   const { data, isLoading } = useSWR<StoreType[]>(
-    "/api/delivery/delivery-inspection",
-    fetcher.get,
+      "/api/delivery/delivery-inspection",
+      fetcher.get,
   );
   const columns = [
-    { accessorKey: "id", header: "PK", meta: {hidden: true} },
+    { accessorKey: "id", header: "PK", meta: { hidden: true } },
     { accessorKey: "projectId", header: "프로젝트 ID" },
     { accessorKey: "productName", header: "제품명" },
-    { accessorKey: "customerName", header: "거래처명" },
+    { accessorKey: "customerName", header: "업체명" },
     { accessorKey: "storeDate", header: "입고일" },
     { accessorKey: "testDate", header: "검사일" },
   ];
@@ -27,15 +27,17 @@ export default function Table() {
   };
 
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        data={data || []}
-        columns={columns}
-        pageSize={10}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            data={data || []}
+            columns={columns}
+            pageSize={10}
+            onRowClick={handleRowClick}
+            selectedRowId={selectedRow?.id}
+            filters={clientFilters}
+            onFacetedValues={setFacetedValues}
+        />
+      </div>
   );
 }

@@ -1,18 +1,24 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode, useCallback } from "react";
 
 interface WorkStatusContextType {
     selectedRow: any;
     setSelectedRow: (row: any) => void;
-    selectedStoreId: number | null; // 추가
-    setSelectedStoreId: (id: number | null) => void; // 추가
-    selectedDetailRow: any; // Table2에서 선택한 행
+    selectedStoreId: number | null;
+    setSelectedStoreId: (id: number | null) => void;
+    selectedDetailRow: any;
     setSelectedDetailRow: (row: any) => void;
     clientFilters: any;
     setClientFilters: (filters: any) => void;
     facetedValues: any;
     setFacetedValues: (values: any) => void;
+    // 검색 관련
+    searchParams: Record<string, any>;
+    setSearchParams: (params: Record<string, any>) => void;
+    searchTrigger: number;
+    onSearch: (params?: Record<string, any>) => void;
+    onReset: () => void;
 }
 
 const WorkStatusPageContext = createContext<WorkStatusContextType | undefined>(undefined);
@@ -23,6 +29,25 @@ export function WorkStatusPageProvider({ children }: { children: ReactNode }) {
     const [selectedDetailRow, setSelectedDetailRow] = useState<any>({});
     const [clientFilters, setClientFilters] = useState<any>({});
     const [facetedValues, setFacetedValues] = useState<any>({});
+    const [searchParams, setSearchParams] = useState<Record<string, any>>({});
+    const [searchTrigger, setSearchTrigger] = useState<number>(0);
+
+    const onSearch = useCallback((filterData?: any) => {
+        if (filterData) {
+            setClientFilters(filterData.client || {});
+            setSearchParams(filterData.server || {});
+        }
+        // 필터 변경 시 선택 상태 초기화
+        setSelectedRow({});
+        setSelectedStoreId(null);
+        setSelectedDetailRow({});
+        setSearchTrigger((prev) => prev + 1);
+    }, []);
+
+    const onReset = useCallback(() => {
+        setSearchParams({});
+        setSearchTrigger((prev) => prev + 1);
+    }, []);
 
     return (
         <WorkStatusPageContext.Provider
@@ -36,7 +61,12 @@ export function WorkStatusPageProvider({ children }: { children: ReactNode }) {
                 clientFilters,
                 setClientFilters,
                 facetedValues,
-                setFacetedValues
+                setFacetedValues,
+                searchParams,
+                setSearchParams,
+                searchTrigger,
+                onSearch,
+                onReset,
             }}
         >
             {children}

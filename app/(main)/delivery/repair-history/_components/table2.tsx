@@ -120,7 +120,7 @@ export default function Table2() {
     if (!selectedStoreId) {
         return (
             <div className="relative flex-1 flex items-center justify-center">
-                <p className="text-gray-500">위 테이블에서 항목을 선택해주세요.</p>
+                <p className="text-gray-500">옆 테이블에서 항목을 선택해주세요.</p>
             </div>
         );
     }

@@ -37,6 +37,10 @@ export function RepairHistoryPageProvider({
     const onSearch = (filterData: any) => {
         console.log("필터 변경:", filterData);
         setClientFilters(filterData.client);
+        // 필터 변경 시 선택 상태 초기화
+        setSelectedRow({});
+        setSelectedStoreId(null);
+        setSelectedDetailRow({});
     };
 
     const value = {
