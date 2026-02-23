@@ -10,10 +10,36 @@ import { useEffect, useMemo } from "react";
 export default function RepairPlanTable() {
     const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = useRepairPlanPage();
 
-    const { data, isLoading, mutate } = useSWR<RepairPlanListItemType[]>(
+    const { data: rawData, isLoading, mutate } = useSWR<RepairPlanListItemType[]>(
         "/api/receiving/repair-plan",
         fetcher.get
     );
+
+    // ⭐️ 중복 제거
+    const data = useMemo(() => {
+        if (!rawData) return undefined;
+
+        const uniqueMap = new Map<number, RepairPlanListItemType>();
+        rawData.forEach(item => {
+            if (!uniqueMap.has(item.id)) {
+                uniqueMap.set(item.id, item);
+            }
+        });
+
+        const uniqueData = Array.from(uniqueMap.values());
+
+        // 중복이 있었다면 콘솔에 경고
+        if (rawData.length !== uniqueData.length) {
+            console.warn(`⚠️ 중복 데이터 ${rawData.length - uniqueData.length}건 제거됨`);
+            console.log("중복된 ID:",
+                rawData.filter((item, index, self) =>
+                    self.findIndex(t => t.id === item.id) !== index
+                ).map(item => item.id)
+            );
+        }
+
+        return uniqueData;
+    }, [rawData]);
 
     useEffect(() => {
         if (triggerRefresh > 0) {

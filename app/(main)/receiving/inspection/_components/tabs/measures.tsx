@@ -138,15 +138,15 @@ export default function Measures() {
                     <MyButton variant="secondary" onClick={handleAdd}>
                         행 추가
                     </MyButton>
+                    <MyButton onClick={handleSave}>
+                        저장
+                    </MyButton>
                     <MyButton
                         variant="danger"
                         onClick={handleDelete}
                         disabled={selectedIndex === null}
                     >
                         삭제
-                    </MyButton>
-                    <MyButton onClick={handleSave}>
-                        저장
                     </MyButton>
                 </div>
             </div>
@@ -176,21 +176,21 @@ export default function Measures() {
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
                                 <textarea
-                                    value={item.problem}
-                                    onChange={(e) => handleChange(index, "problem", e.target.value)}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="w-full px-2 py-1 border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded resize-none min-h-[80px]"
-                                    placeholder="문제점을 입력하세요"
-                                />
+                                value={item.problem ?? ''}  // ⭐️ null일 때 빈 문자열
+                                onChange={(e) => handleChange(index, "problem", e.target.value)}
+                                onClick={(e) => e.stopPropagation()}
+                                className="w-full px-2 py-1 border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded resize-none min-h-[80px]"
+                                placeholder="문제점을 입력하세요"
+                            />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <textarea
-                                    value={item.measure}
-                                    onChange={(e) => handleChange(index, "measure", e.target.value)}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="w-full px-2 py-1 border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded resize-none min-h-[80px]"
-                                    placeholder="대책을 입력하세요"
-                                />
+                            <textarea
+                            value={item.measure ?? ''}  // ⭐️ null일 때 빈 문자열
+                            onChange={(e) => handleChange(index, "measure", e.target.value)}
+                            onClick={(e) => e.stopPropagation()}
+                            className="w-full px-2 py-1 border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded resize-none min-h-[80px]"
+                            placeholder="대책을 입력하세요"
+                            />
                             </td>
                         </tr>
                     ))}

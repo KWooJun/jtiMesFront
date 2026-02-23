@@ -48,8 +48,8 @@ export default function Table() {
         { accessorKey: "manager", header: "담당자" },
         {
             accessorKey: "receiptDate",
-            header: "등록일",
-            filterFn: (row, columnId, value) => {
+            header: "등록일시",
+            filterFn: (row: any, columnId: string, value: any) => {  // ⭐️ 타입 추가
                 const cellValue = row.getValue(columnId);
                 if (!cellValue) return false;
                 const date = String(cellValue).slice(0, 10); // "2025-02-13T12:30:00" → "2025-02-13"

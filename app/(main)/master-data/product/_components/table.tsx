@@ -6,30 +6,46 @@ import { ProductType } from "../types";
 import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useProductPage } from "../productPageContext";
+import { useEffect } from "react";  // ⭐️ 추가
 
 export default function Table() {
-  const { data, error, isLoading } = useSWR<ProductType[]>(
-    "/api/master-data/product",
-    fetcher.get,
+  const {
+    selectedRow,
+    setSelectedRow,
+    clientFilters,
+    setFacetedValues,
+    triggerRefresh  // ⭐️ 추가
+  } = useProductPage();
+
+  const { data, error, isLoading, mutate } = useSWR<ProductType[]>(  // ⭐️ mutate 추가
+      "/api/master-data/product",
+      fetcher.get,
   );
-  const { selectedRow, setSelectedRow, clientFilters, setFacetedValues } =
-    useProductPage();
+
+  // ⭐️ triggerRefresh 감지하여 데이터 재조회
+  useEffect(() => {
+    if (triggerRefresh > 0) {
+      mutate();
+    }
+  }, [triggerRefresh, mutate]);
+
   const handleRowClick = (row: ProductType) => {
     setSelectedRow(row);
   };
+
   const columns = [
     {
       accessorKey: "productName",
       header: "제품명",
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.productName}</span>
+          <span className="flex justify-start">{row.original.productName}</span>
       ),
     },
     {
       accessorKey: "customerName",
       header: "업체명",
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.customerName}</span>
+          <span className="flex justify-start">{row.original.customerName}</span>
       ),
     },
     {
@@ -50,7 +66,7 @@ export default function Table() {
       accessorKey: "serialNumber",
       header: "일련번호",
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.serialNumber}</span>
+          <span className="flex justify-start">{row.original.serialNumber}</span>
       ),
       meta: { width: "120px" },
     },
@@ -58,7 +74,7 @@ export default function Table() {
       accessorKey: "ratedVoltage",
       header: "정격전압",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.ratedVoltage.toLocaleString()} [V]
         </span>
       ),
@@ -68,7 +84,7 @@ export default function Table() {
       accessorKey: "ratedBattle",
       header: "정격전류",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.ratedBattle.toLocaleString()} [A]
         </span>
       ),
@@ -77,10 +93,10 @@ export default function Table() {
     {
       accessorKey: "ratedCapacity",
       header: "정격용량",
-      filterFn: "includesString",  // 이거 추가
+      filterFn: "includesString",
       cell: ({ row }: any) => (
           <span className="flex justify-end">
-            {row.original.ratedCapacity.toLocaleString()} [kVA]
+          {row.original.ratedCapacity.toLocaleString()} [kVA]
         </span>
       ),
       meta: { width: "90px" },
@@ -90,19 +106,19 @@ export default function Table() {
       header: "절연등급",
       meta: { width: "90px" },
     },
-    // { accessorKey: "createdAt" },
   ];
+
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        columns={columns}
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        filters={clientFilters}
-        onFacetedValues={setFacetedValues}
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            columns={columns}
+            data={data || []}
+            onRowClick={handleRowClick}
+            selectedRowId={selectedRow?.id}
+            filters={clientFilters}
+            onFacetedValues={setFacetedValues}
+        />
+      </div>
   );
 }

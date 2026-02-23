@@ -10,15 +10,24 @@ import { TreeDetailType } from "../types";
 import { useHeight } from "@/hooks/useHeight";
 
 export default function Table() {
-  const { selectedTree, selectedRow, setSelectedRow } = useCommonCodePage();
-  const { data, isLoading } = useSWR<TreeDetailType[]>(
-    selectedTree
-      ? `/api/master-data/common-code?categoryId=${selectedTree.masterId}`
-      : null,
-    fetcher.get,
+  const { selectedTree, selectedRow, setSelectedRow, triggerRefresh } = useCommonCodePage();  // ⭐️ triggerRefresh 추가
+
+  const { data, isLoading, mutate } = useSWR<TreeDetailType[]>(
+      selectedTree
+          ? `/api/master-data/common-code?categoryId=${selectedTree.masterId}`
+          : null,
+      fetcher.get,
   );
+
+  // ⭐️ triggerRefresh 감지하여 데이터 재조회
+  useEffect(() => {
+    if (triggerRefresh > 0) {
+      mutate();
+    }
+  }, [triggerRefresh, mutate]);
+
   const { floor } = useHeight(110);
-  
+
   const columns = [
     { accessorKey: "commonGroup", header: "그룹" },
     { accessorKey: "code", header: "코드" },
@@ -32,15 +41,15 @@ export default function Table() {
   };
 
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        columns={columns}
-        pageSize={floor}
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            data={data || []}
+            onRowClick={handleRowClick}
+            selectedRowId={selectedRow?.id}
+            columns={columns}
+            pageSize={floor}
+        />
+      </div>
   );
 }

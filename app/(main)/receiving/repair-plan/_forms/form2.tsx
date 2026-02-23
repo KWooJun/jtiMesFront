@@ -40,7 +40,15 @@ export default function Form2() {
             try {
                 setIsLoading(true);
                 const response = await fetcher.get<string[]>("/api/receiving/repair-plan/product-name");
-                setProductNames(response);
+
+                // ⭐️ 중복 제거 + 정렬
+                const uniqueNames = [...new Set(response)].sort();
+                setProductNames(uniqueNames);
+
+                // 디버깅용
+                if (response.length !== uniqueNames.length) {
+                    console.warn(`⚠️ 제품명 중복 ${response.length - uniqueNames.length}건 제거됨`);
+                }
             } catch (error) {
                 console.error("제품명 목록 조회 오류:", error);
                 showError("제품명 목록을 불러오는데 실패했습니다.");
@@ -136,7 +144,7 @@ export default function Form2() {
     return (
         <div className="space-y-8">
             {/* 기본 정보 - FormTable */}
-            <FormTable onSubmit={handleSubmit(onSubmit)}>
+            <FormTable noForm>
                 <FormRowController
                     control={control}
                     fields={[
@@ -244,6 +252,7 @@ export default function Form2() {
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
+                                                    value={field.value ?? ''}  // ⭐️ 수정
                                                     type="text"
                                                     placeholder="업체명"
                                                     style={{width: '100%', minWidth: '100px', height: '45px', fontSize: '16px'}}
@@ -259,6 +268,7 @@ export default function Form2() {
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
+                                                    value={field.value ?? ''}  // ⭐️ 수정
                                                     type="date"
                                                     style={{width: '100%', minWidth: '200px', height: '45px', fontSize: '16px'}}
                                                     className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
@@ -273,6 +283,7 @@ export default function Form2() {
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
+                                                    value={field.value ?? ''}  // ⭐️ 수정
                                                     type="date"
                                                     style={{width: '100%', minWidth: '200px', height: '45px', fontSize: '16px'}}
                                                     className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
@@ -287,6 +298,7 @@ export default function Form2() {
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
+                                                    value={field.value ?? ''}  // ⭐️ 수정
                                                     type="text"
                                                     placeholder="외주사유"
                                                     style={{width: '100%', minWidth: '350px', height: '45px', fontSize: '16px'}}
