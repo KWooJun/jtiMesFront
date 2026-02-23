@@ -15,8 +15,8 @@ export default function ActionButtons() {
         try {
             const confirm = await showConfirm(`삭제하시겠습니까?`);
             if (!confirm.isConfirmed) return;
-            await fetcher.delete(`/api/pop/product-out/${selectedRow?.id}`);
-            await mutate("/api/pop/product-out");
+            await fetcher.delete(`/api/pop/product-inout/out/${selectedRow?.id}`);
+            await mutate("/api/pop/product-inout/out");
             setSelectedRow(null);
             showSuccess("제품출고가 성공적으로 삭제되었습니다.");
         } catch (error) {

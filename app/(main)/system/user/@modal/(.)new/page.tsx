@@ -36,11 +36,11 @@ export default function NewGroupModal() {
 
   const onSubmit = async (data: UserType) => {
     try {
-      const parsed = userSchema.parse(data);
-
-      if (!validate(userSchema, parsed)) {
+      if (!validate(userSchema, data)) {
         return;
       }
+
+      const parsed = userSchema.parse(data);
 
       const result = await fetcher.post("/api/system/user/user", parsed);
       setSelectedRow(result);

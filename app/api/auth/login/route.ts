@@ -14,8 +14,8 @@ export async function POST(request: NextRequest) {
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: "로그인에 실패했습니다." },
-        { status: 401 }
+          { error: "로그인에 실패했습니다." },
+          { status: 401 }
       );
     }
 
@@ -30,9 +30,9 @@ export async function POST(request: NextRequest) {
 
     res.cookies.set("token", accessToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production", 
-      sameSite: "lax", 
-      maxAge: 60 * 60 * 10, 
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 10,
       path: "/",
     });
 
@@ -44,12 +44,20 @@ export async function POST(request: NextRequest) {
       path: "/",
     });
 
+    res.cookies.set("roles", JSON.stringify(roles), {
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 10,
+      path: "/",
+    });
+
     return res;
   } catch (error) {
     console.error("로그인 오류:", error);
     return NextResponse.json(
-      { error: "로그인 처리 중 오류가 발생했습니다." },
-      { status: 500 }
+        { error: "로그인 처리 중 오류가 발생했습니다." },
+        { status: 500 }
     );
   }
 }

@@ -61,9 +61,12 @@ export default function NewWorkPlanModal() {
 
       const result = await fetcher.post("/api/process/work-plan", submitData);
       console.log("작업계획 등록 성공:", result);
-      setSelectedRow(result);
 
-      await mutate("/api/process/work-plan");
+      // mutate 후 최신 데이터에서 해당 row를 찾아서 setSelectedRow
+      const freshList = await mutate("/api/process/work-plan");
+      const freshRow = freshList?.find((item: any) => item.id === result.id);
+      setSelectedRow(freshRow || result);
+
       showSuccess("작업계획이 성공적으로 등록되었습니다");
       router.back();
     } catch (error) {

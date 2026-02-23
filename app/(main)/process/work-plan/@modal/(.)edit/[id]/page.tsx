@@ -84,7 +84,6 @@ export default function EditWorkPlanModal() {
                 return;
             }
 
-            // 업로드된 파일들의 ID만 추출
             const fileIds = data.files
                 ?.filter(file => file.fileId)
                 .map(file => file.fileId) || [];
@@ -92,14 +91,16 @@ export default function EditWorkPlanModal() {
             const submitData = {
                 ...data,
                 fileIds,
-                files: undefined, // files 필드는 제거
+                files: undefined,
             };
 
             const result = await fetcher.post("/api/process/work-plan", submitData);
             console.log("작업계획 수정 성공:", result);
-            setSelectedRow(result);
 
-            await mutate("/api/process/work-plan");
+            const freshList = await mutate("/api/process/work-plan");
+            const freshRow = freshList?.find((item: any) => item.id === result.id);
+            setSelectedRow(freshRow || result);
+
             showSuccess("작업계획이 성공적으로 수정되었습니다");
             router.back();
         } catch (error) {

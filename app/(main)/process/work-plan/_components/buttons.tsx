@@ -25,6 +25,34 @@ export default function ActionButtons() {
         }
     };
 
+    const handleEdit = async () => {
+        if (!selectedRow?.id) return;
+        try {
+            const freshData = await fetcher.get(`/api/process/work-plan/${selectedRow.id}`);
+
+            let files = [];
+            if (Array.isArray(freshData.fileIdList) && Array.isArray(freshData.fileNameList)) {
+                files = freshData.fileIdList.map((id: number, index: number) => ({
+                    fileId: id,
+                    fileName: freshData.fileNameList[index] || '',
+                }));
+            }
+
+            if (files.length === 0) {
+                files = [{ fileId: null, fileName: "" }];
+            }
+
+            setSelectedRow({
+                ...freshData,
+                files,
+                managerId: parseInt(freshData.managerId) || freshData.managerId,
+            });
+            router.push(`/process/work-plan/edit/${selectedRow.id}`);
+        } catch (error) {
+            console.error("데이터 조회 오류:", error);
+        }
+    };
+
     return (
         <span className="flex justify-end gap-2">
       <Link href="/process/work-plan/new">

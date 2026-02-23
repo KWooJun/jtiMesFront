@@ -12,18 +12,6 @@ export async function GET(
     });
 }
 
-export async function DOWNLOAD(
-    request: NextRequest,
-    { params }: { params: Promise<{ id: string }> },
-) {
-    const { id } = await params;
-    return proxy(request, {
-        method: "GET",
-        endpoint: `/repairHistoryFile/download/${id}`,
-    });
-}
-
-
 export async function DELETE(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> },

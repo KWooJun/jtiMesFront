@@ -2,15 +2,15 @@ import z from "zod";
 
 export const userSchema = z.object({
     id: z.number().optional(),
+    email: z.string().min(1, "이메일"),
+    userName: z.string().min(1, "사용자명"),
     groupId: z.preprocess(
         (val) => (val === "" || val === null || val === undefined) ? undefined : Number(val),
-        z.number().optional(),
+        z.number({ required_error: "그룹" }).min(1, "그룹"),
     ),
     group: z.string().optional(),
     socialSecurityNumber: z.string().optional(),
     hireDate: z.string().optional(),
-    userName: z.string().optional(),
-    email: z.string().optional(),
     phone: z.string().optional(),
     address: z.string().optional(),
     isUsed: z.preprocess(

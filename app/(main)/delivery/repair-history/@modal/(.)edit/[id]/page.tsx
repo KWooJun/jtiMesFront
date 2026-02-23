@@ -44,6 +44,7 @@ export default function EditRepairHistoryModal() {
         resolver: zodResolver(repairHistorySchema),
         defaultValues: {
             id: selectedDetailRow.id || 0,
+            repairHistoryId: selectedDetailRow.repairHistoryId || 0,
             repairContent: selectedDetailRow.repairContent || "",
             createdAt: selectedDetailRow.createdAt || "",
             files: initialFiles.length > 0 ? initialFiles : [{ fileId: undefined, fileName: "" }],
@@ -93,10 +94,10 @@ export default function EditRepairHistoryModal() {
 
             const result = await fetcher.post(`/api/delivery/repair-history/`, submitData);
             console.log("수리이력 수정 성공:", result);
-            setSelectedDetailRow(result);
 
-            await mutate("/api/delivery/repair-history");
-            await mutate(`/api/delivery/repair-history/${selectedStoreId}`);
+            const freshList = await mutate(`/api/delivery/repair-history/${selectedStoreId}`);
+            const freshRow = freshList?.find((item: any) => item.id === result.id);
+            setSelectedDetailRow(freshRow || result);
 
             showSuccess("수리이력이 성공적으로 수정되었습니다");
             router.back();
@@ -117,6 +118,9 @@ export default function EditRepairHistoryModal() {
             showError(`${messages}(을)를 확인해주세요`);
         }
     };
+
+    console.log("selectedDetailRow:", selectedDetailRow);
+    console.log("repairHistoryId:", selectedDetailRow.repairHistoryId);
 
     return (
         <MyModal isOpen={true} onClose={handleClose} title="수리이력 수정">

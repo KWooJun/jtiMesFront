@@ -96,6 +96,25 @@ export async function proxy(
       });
       return NextResponse.json(data);
     } else {
+      // 파일 다운로드인 경우 (바이너리)
+      const contentDisposition = response.headers.get("Content-Disposition");
+      if (contentDisposition && contentDisposition.includes("attachment")) {
+        const data = await response.arrayBuffer();
+        console.log("API 응답 (성공 - 바이너리):", {
+          url,
+          status: response.status,
+          size: data.byteLength,
+        });
+        return new NextResponse(data, {
+          status: response.status,
+          headers: {
+            "Content-Type": contentType || "application/octet-stream",
+            "Content-Disposition": contentDisposition,
+          },
+        });
+      }
+
+      // 일반 텍스트 응답
       const text = await response.text();
       console.log("API 응답 (성공):", {
         url,
