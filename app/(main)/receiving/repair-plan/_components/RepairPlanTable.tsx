@@ -15,6 +15,8 @@ export default function RepairPlanTable() {
         fetcher.get
     );
 
+    console.log("rawData:", rawData);
+
     // ⭐️ 중복 제거
     const data = useMemo(() => {
         if (!rawData) return undefined;
@@ -112,11 +114,21 @@ export default function RepairPlanTable() {
             maxSize: 180
         },
         {
-            accessorKey: "storeDate",
+            accessorKey: "storeDate", // 실제 입고일 컬럼명
             header: "입고일",
-            size: 100,
-            minSize: 100,
-            maxSize: 160
+            filterFn: (row, columnId, filterValue) => {
+                if (filterValue && typeof filterValue === "object" && ("startDate" in filterValue || "endDate" in filterValue)) {
+                    const cellValue = row.getValue(columnId);
+                    if (!cellValue) return false;
+                    const cellDate = new Date(cellValue);
+                    const { startDate, endDate } = filterValue;
+                    if (startDate && !endDate) return cellDate >= new Date(startDate);
+                    if (!startDate && endDate) return cellDate <= new Date(endDate);
+                    if (startDate && endDate) return cellDate >= new Date(startDate) && cellDate <= new Date(endDate);
+                    return true;
+                }
+                return row.getValue(columnId)?.toString().includes(filterValue);
+            },
         },
         {
             accessorKey: "expectedDeliveryDate",

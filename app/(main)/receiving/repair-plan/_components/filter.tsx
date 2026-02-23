@@ -21,14 +21,14 @@ export default function Filter() {
                 filterType: "client",
             },
             {
-                id: "customerName",
+                id: "projectId",
                 label: "프로젝트 ID",
                 type: "input",
                 filterType: "client",
             },
 
             {
-                id: "ratedCapacity",
+                id: "userName",
                 label: "담당자",
                 type: "input",
                 filterType: "client",

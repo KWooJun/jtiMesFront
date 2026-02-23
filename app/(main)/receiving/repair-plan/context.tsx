@@ -49,6 +49,7 @@ export function RepairPlanPageProvider({
         }
 
         setClientFilters(clientData);
+        setSelectedRow(null);
     };
 
     const value = {
