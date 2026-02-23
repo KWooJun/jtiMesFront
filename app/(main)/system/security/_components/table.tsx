@@ -20,7 +20,7 @@ export default function Table() {
   const columns = [
     {
       accessorKey: "userEmail",
-      header: "사용자ID",
+      header: "사용자 ID",
       cell: ({ row }: any) => (
         <span className="flex justify-center">{row.original.userEmail}</span>
       ),

@@ -45,7 +45,7 @@ export default function LoginForm() {
             htmlFor="id"
             className="block text-sm font-medium text-gray-700"
           >
-            Email
+            ID
           </label>
         </div>
         <input
