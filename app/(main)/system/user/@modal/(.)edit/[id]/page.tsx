@@ -37,11 +37,11 @@ export default function EditGroupModal() {
 
   const onSubmit = async (data: UserType) => {
     try {
-      const parsed = userSchema.parse(data);
-
-      if (!validate(userSchema, parsed)) {
+      if (!validate(userSchema, data)) {
         return;
       }
+
+      const parsed = userSchema.parse(data);
 
       const result = await fetcher.post("/api/system/user/user", parsed);
       setSelectedRow(result);
@@ -51,7 +51,7 @@ export default function EditGroupModal() {
     } catch (error) {
       console.error("사용자 수정 오류:", error);
       showError(
-        error instanceof Error ? error.message : "사용자 수정에 실패했습니다.",
+          error instanceof Error ? error.message : "사용자 수정에 실패했습니다.",
       );
     }
   };

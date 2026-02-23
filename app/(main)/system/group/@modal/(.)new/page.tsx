@@ -31,11 +31,11 @@ export default function NewGroupModal() {
 
   const onSubmit = async (data: GroupType) => {
     try {
-      const parsed = groupSchema.parse(data);
-
-      if (!validate(groupSchema, parsed)) {
+      if (!validate(groupSchema, data)) {
         return;
       }
+
+      const parsed = groupSchema.parse(data);
 
       const result = await fetcher.post("/api/system/group", parsed);
       setSelectedRow(result);
