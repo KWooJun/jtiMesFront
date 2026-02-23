@@ -6,6 +6,7 @@ import MyFilter from "@/components/ui/myFilter";
 
 export default function Filter() {
   const { facetedValues, onSearch } = useSupplierPage();
+
   const filterOptions = useMemo(() => {
     return [
       {
@@ -17,12 +18,6 @@ export default function Filter() {
       {
         id: "representative_name",
         label: "대표자명",
-        type: "input",
-        filterType: "client",
-      },
-      {
-        id: "name",
-        label: "담당자명",
         type: "input",
         filterType: "client",
       },

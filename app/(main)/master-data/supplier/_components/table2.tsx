@@ -10,7 +10,7 @@ import Spinner from "@/components/ui/spinners";
 
 export default function Table2() {
   const { floor } = useHeight(210);
-  const { selectedRow, clientFilters2 } = useSupplierPage();
+  const { selectedRow } = useSupplierPage();
   const { data, isLoading } = useSWR<ManagerType[]>(
     selectedRow?.id
       ? `/api/master-data/supplier/manager?supplier_id=${selectedRow?.id}`
@@ -19,7 +19,6 @@ export default function Table2() {
   );
 
   const columns = [
-    // { accessorKey: "id" },
     { accessorKey: "name", header: "성명", meta: { width: "80px" } },
     {
       accessorKey: "department_name",
@@ -37,7 +36,6 @@ export default function Table2() {
       {isLoading && <Spinner />}
       <MainTable
         data={data || []}
-        filters={clientFilters2}
         columns={columns}
         className="flex-1"
         pageSize={floor}

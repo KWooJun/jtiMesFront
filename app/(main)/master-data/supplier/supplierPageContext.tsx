@@ -10,7 +10,6 @@ import {
 
 interface SupplierPageContextType {
   clientFilters: any;
-  clientFilters2: any;
   facetedValues: any;
   setFacetedValues: Dispatch<SetStateAction<any>>;
   onSearch: (filterData: any) => void;
@@ -21,30 +20,29 @@ interface SupplierPageContextType {
 const SupplierPageContext = createContext<SupplierPageContextType | null>(null);
 
 export function SupplierPageProvider({
-                                       children,
-                                     }: {
+  children,
+}: {
   children: React.ReactNode;
 }) {
   const [selectedRow, setSelectedRow] = useState({});
   const [clientFilters, setClientFilters] = useState({});
-  const [clientFilters2, setClientFilters2] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
 
   const onSearch = (filterData: any) => {
-    console.log("필터 변경:", filterData);
-    const { name, is_active, ...table1Filters } = filterData.client || {};
+    const { is_active, ...table1Filters } = filterData.client || {};
 
     if (is_active !== undefined && is_active !== "") {
       table1Filters.is_active = Number(is_active);
     }
 
     setClientFilters(table1Filters);
-    setClientFilters2(name ? { name } : {});
+
+    // ✅ 검색 시 selectedRow 초기화
+    setSelectedRow({});
   };
 
   const value = {
     clientFilters,
-    clientFilters2,
     facetedValues,
     setFacetedValues,
     onSearch,
@@ -53,9 +51,9 @@ export function SupplierPageProvider({
   };
 
   return (
-      <SupplierPageContext.Provider value={value}>
-        {children}
-      </SupplierPageContext.Provider>
+    <SupplierPageContext.Provider value={value}>
+      {children}
+    </SupplierPageContext.Provider>
   );
 }
 
@@ -63,7 +61,7 @@ export function useSupplierPage() {
   const context = useContext(SupplierPageContext);
   if (!context) {
     throw new Error(
-        "useSupplierPage must be used within a SupplierPageProvider",
+      "useSupplierPage must be used within a SupplierPageProvider",
     );
   }
   return context;
