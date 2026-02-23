@@ -4,10 +4,12 @@ export const userSchema = z.object({
     id: z.number().optional(),
     email: z.string().min(1, "이메일"),
     userName: z.string().min(1, "사용자명"),
-    groupId: z.preprocess(
-        (val) => (val === "" || val === null || val === undefined) ? undefined : Number(val),
-        z.number({ required_error: "그룹" }).min(1, "그룹"),
-    ),
+    groupId: z.union([z.string(), z.number()])
+        .refine(
+            (val) => val !== "" && val !== null && val !== undefined && Number(val) > 0,
+            { message: "그룹" }
+        )
+        .transform((val) => Number(val)),
     group: z.string().optional(),
     socialSecurityNumber: z.string().optional(),
     hireDate: z.string().optional(),

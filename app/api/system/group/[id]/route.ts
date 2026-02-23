@@ -11,3 +11,14 @@ export async function GET(
         endpoint: `/api/system/groupRole/${id}`,
     });
 }
+
+export async function DELETE(
+    request: NextRequest,
+    { params }: { params: Promise<{ id: string }> },
+) {
+    const { id } = await params;
+    return proxy(request, {
+        method: "DELETE",
+        endpoint: `/api/system/group/delete/${id}`,
+    });
+}
