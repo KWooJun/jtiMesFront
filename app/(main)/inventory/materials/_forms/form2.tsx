@@ -1,3 +1,5 @@
+"use client";
+
 import { FormInput, FormRowController, FormTable } from "@/components/ui/form";
 import { useAlert } from "@/hooks/useAlert";
 import { useValidation } from "@/hooks/useValidation";
@@ -5,13 +7,20 @@ import { useForm } from "react-hook-form";
 import { MaterialSchema, MaterialType } from "../types";
 import { fetcher } from "@/libs/fetcher";
 import { usePage } from "../context";
+import useSWR from "swr";
 
 export default function Form2() {
     const { validate } = useValidation();
     const { showSuccess, showError } = useAlert();
-    const { selectedRow, refreshData, closeModal } = usePage();  // ← closeModal 추가
+    const { selectedRow, refreshData, closeModal } = usePage();
 
-    const { control, handleSubmit } = useForm<MaterialType>({
+    // ⭐️ 기존 자재 목록 가져오기 (중복 체크용)
+    const { data: materials } = useSWR<MaterialType[]>(
+        "/api/inventory/materials",
+        fetcher.get
+    );
+
+    const { control, handleSubmit, watch } = useForm<MaterialType>({
         defaultValues: {
             id: selectedRow?.id || 0,
             materialName: selectedRow?.materialName || "",
@@ -22,14 +31,38 @@ export default function Form2() {
         },
     });
 
+    // ⭐️ 실시간 중복 체크 (자기 자신은 제외) - undefined 처리
+    const materialName = watch("materialName");
+    const standard = watch("standard");
+
+    const isDuplicate = materials?.some(
+        (item) =>
+            item.id !== selectedRow?.id &&
+            item.materialName?.trim() === materialName?.trim() &&
+            item.standard?.trim() === standard?.trim()  // ⭐️ optional chaining
+    );
+
     const onSubmit = async (data: MaterialType) => {
         try {
+            // ⭐️ 제출 전 중복 체크 (자기 자신 제외) - undefined 처리
+            const exists = materials?.some(
+                (item) =>
+                    item.id !== selectedRow?.id &&
+                    item.materialName?.trim() === data.materialName?.trim() &&
+                    item.standard?.trim() === data.standard?.trim()  // ⭐️ optional chaining
+            );
+
+            if (exists) {
+                showError("동일한 자재명과 규격이 이미 존재합니다.");
+                return;
+            }
+
             if (!validate(MaterialSchema, data)) return;
             await fetcher.post('/api/inventory/materials', data);
 
             showSuccess("자재품목이 성공적으로 수정되었습니다.");
-            refreshData();      // 목록 갱신
-            closeModal?.();     // ← 모달 닫기
+            refreshData();
+            closeModal?.();
 
         } catch (error) {
             showError(
@@ -45,7 +78,21 @@ export default function Form2() {
             <FormRowController
                 control={control}
                 fields={[
-                    { name: "materialName", label: "자재명", children: <FormInput /> },
+                    {
+                        name: "materialName",
+                        label: "자재명",
+                        children: (
+                            <div>
+                                <FormInput />
+                                {/* ⭐️ 중복 경고 메시지 */}
+                                {isDuplicate && materialName && standard && (
+                                    <p className="text-red-500 text-sm mt-1">
+                                        ⚠️ 동일한 자재명과 규격이 이미 존재합니다.
+                                    </p>
+                                )}
+                            </div>
+                        )
+                    },
                     {
                         name: "materialDivision",
                         label: "자재구분",
@@ -61,7 +108,11 @@ export default function Form2() {
             <FormRowController
                 control={control}
                 fields={[
-                    { name: "standard", label: "규격/사양", children: <FormInput /> },
+                    {
+                        name: "standard",
+                        label: "규격/사양",
+                        children: <FormInput />
+                    },
                     {
                         name: "unit",
                         label: "단위",

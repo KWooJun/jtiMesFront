@@ -29,7 +29,7 @@ export default function TransactionTable() {
             accessorKey: "division",
             header: "구분",
             cell: ({ row }: any) => (
-                <span className={row.original.division === 1 ? "text-blue-600" : "text-red-600"}>
+                <span className={row.original.division === 1 ? "text-red-600" : "text-blue-600"}>
                     {row.original.division === 1 ? "입고" : "출고"}
                 </span>
             )
