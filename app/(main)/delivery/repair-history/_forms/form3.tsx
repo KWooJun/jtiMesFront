@@ -102,27 +102,38 @@ export default function Form3({ control, index }: Form3Props) {
                         children: (
                             <div className="space-y-2">
                                 {!uploadedFile ? (
-                                    <input
-                                        type="file"
-                                        accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xlsx,.xls"
-                                        onChange={handleFileChange}
-                                        disabled={isUploading}
-                                        className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 disabled:opacity-50"
-                                    />
-                                ) : (
-                                    <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
-                                        <div className="flex items-center space-x-2">
-                                            <span className="text-sm text-green-700 font-medium">
-                                                {uploadedFile.originalName}
-                                            </span>
-                                        </div>
+                                    <div>
+                                        <button
+                                            type="button"
+                                            onClick={() => document.getElementById(`repair-file-input-${index}`)?.click()}
+                                            disabled={isUploading}
+                                            className="inline-flex items-center gap-2 px-2 py-1 bg-blue-600 text-gray-500 border border-gray-500 text-xs font-medium rounded-md cursor-pointer hover:bg-blue-700 transition-colors disabled:opacity-50"
+                                        >
+                                            파일 선택
+                                        </button>
                                         <input
+                                            id={`repair-file-input-${index}`}
                                             type="file"
                                             accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xlsx,.xls"
                                             onChange={handleFileChange}
                                             disabled={isUploading}
                                             className="hidden"
                                         />
+                                    </div>
+                                ) : (
+                                    <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
+                                        <div className="flex items-center space-x-2">
+                                            <span className="text-sm text-green-700 font-medium">
+                    {uploadedFile.originalName}
+                </span>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={handleFileRemove}
+                                            className="text-sm text-red-500 hover:text-red-700 font-medium"
+                                        >
+                                            삭제
+                                        </button>
                                     </div>
                                 )}
                                 {isUploading && (
