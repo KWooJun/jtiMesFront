@@ -29,7 +29,7 @@ export default function Form({ control, setValue }: FormProps) {
           {
             name: "email",
             label: "ID",
-            children: <FormInput />,
+            children: <FormInput disabled className="bg-gray-100" />,
           },
           {
             name: "userName",
