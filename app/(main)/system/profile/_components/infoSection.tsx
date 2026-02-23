@@ -21,6 +21,7 @@ export default function InfoSection() {
   const { control, handleSubmit, reset } = useForm<ProfileType>({
     defaultValues: {
       email: "",
+      fullEmail: "",
       userName: "",
       group: "",
       phone: "",
@@ -31,7 +32,8 @@ export default function InfoSection() {
   useEffect(() => {
     if (profile) {
       reset({
-        email: profile.email || "",
+        email: profile.email?.split("@")[0] || "",
+        fullEmail: profile.email || "",
         userName: profile.userName || "",
         group: profile.group || "",
         phone: profile.phone || "",
@@ -100,7 +102,7 @@ export default function InfoSection() {
                 children: <FormInput disabled className="bg-gray-100" />,
               },
               {
-                name: "email",
+                name: "fullEmail",
                 label: "이메일",
                 children: <FormInput disabled className="bg-gray-100" />,
               },

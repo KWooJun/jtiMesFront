@@ -19,7 +19,9 @@ export default function Table() {
       accessorKey: "email",
       header: "ID",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.email}</span>
+        <span className="flex justify-center">
+          {row.original.email?.split("@")[0]}
+        </span>
       ),
     },
     {

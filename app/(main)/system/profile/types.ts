@@ -4,6 +4,7 @@ export const profileSchema = z.object({
   id: z.number(),
   userName: z.string().optional(),
   email: z.string().optional(),
+  fullEmail: z.string().optional(),
   group: z.string().optional(),
   phone: z.string().optional(),
   address: z.string().optional(),

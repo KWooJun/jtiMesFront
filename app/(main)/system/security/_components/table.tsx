@@ -22,7 +22,9 @@ export default function Table() {
       accessorKey: "userEmail",
       header: "사용자 ID",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.userEmail}</span>
+        <span className="flex justify-center">
+          {row.original.userEmail?.split("@")[0]}
+        </span>
       ),
     },
     {

@@ -48,17 +48,23 @@ export default function LoginForm() {
             ID
           </label>
         </div>
-        <input
-          id="id"
-          type="text"
-          {...register("email")}
-          disabled={isSubmitting}
-          className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 text-sm disabled:bg-gray-200"
-          placeholder="이메일을 입력해주세요."
-          onInput={() => {
-            if (authError) setAuthError("");
-          }}
-        />
+        {/* 수정: 입력창 + @jtiltd.co.kr 고정 텍스트 */}
+        <div className="flex items-center border border-gray-300 rounded-lg transition-all duration-200">
+          <input
+            id="id"
+            type="text"
+            {...register("email")}
+            disabled={isSubmitting}
+            className="flex-1 px-3 py-3 rounded-lg outline-none text-sm"
+            placeholder="아이디를 입력해주세요."
+            onInput={() => {
+              if (authError) setAuthError("");
+            }}
+          />
+          <span className="px-3 text-gray-700 text-base whitespace-nowrap">
+            @jtiltd.co.kr
+          </span>
+        </div>
         {errors.email && (
           <p className="text-red-500 text-sm mt-1 absolute">
             {errors.email.message}
@@ -81,7 +87,7 @@ export default function LoginForm() {
           type="password"
           {...register("password")}
           disabled={isSubmitting}
-          className="w-full px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200 text-sm disabled:bg-gray-200"
+          className="w-full px-3 py-3 border border-gray-300 rounded-lg outline-none text-sm transition-all duration-200"
           placeholder="비밀번호를 입력해주세요."
           onInput={() => {
             if (authError) setAuthError("");
