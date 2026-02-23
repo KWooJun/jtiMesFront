@@ -30,7 +30,7 @@ export default function EditSopModal() {
         fileName: name,
     }));
 
-    const { control, handleSubmit } = useForm<SopType>({
+    const { control, handleSubmit, getValues } = useForm<SopType>({
         resolver: zodResolver(sopSchema),
         defaultValues: {
             id: selectedRow.id || 0,
@@ -61,7 +61,8 @@ export default function EditSopModal() {
     };
 
     const handleRemoveFile = async (index: number) => {
-        const fileId = fields[index].fileId;
+        const currentFiles = getValues("files") || [];
+        const fileId = currentFiles[index]?.fileId;
         if (fileId) {
             try {
                 await fetcher.delete(`/api/process/sop-file/${fileId}`);
@@ -77,20 +78,26 @@ export default function EditSopModal() {
 
     const onSubmit = async (data: SopType) => {
         try {
-            const validFiles = data.files?.filter(file => file.fileId) || [];
+            const currentFiles = getValues("files") || [];
+            const validFileIds = currentFiles
+                .map((file: any) => file.fileId)
+                .filter(Boolean);
 
             const submitData = {
                 ...data,
-                fileIdList: validFiles.map(file => file.fileId),
-                fileNameList: validFiles.map(file => file.fileName),
+                fileIds: validFileIds,
                 files: undefined,
             };
 
+            console.log("submitData:", submitData);
+
             const result = await fetcher.post("/api/process/sop", submitData);
             console.log("표준운영절차 수정 성공:", result);
-            setSelectedRow(result);
 
-            await mutate("/api/process/sop");
+            const freshList = await mutate("/api/process/sop");
+            const freshRow = freshList?.find((item: any) => item.id === result.id);
+            setSelectedRow(freshRow || result);
+
             showSuccess("표준운영절차가 성공적으로 수정되었습니다");
             router.back();
         } catch (error) {

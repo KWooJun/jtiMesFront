@@ -14,7 +14,7 @@ interface Form2Props {
 
 export default function Form2({ control }: Form2Props) {
     return (
-        <FormTable>
+        <FormTable noForm>
             <FormRowController
                 control={control}
                 fields={[
