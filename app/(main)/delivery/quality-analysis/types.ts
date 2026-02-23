@@ -15,8 +15,7 @@ export const qualityAnalysisSchema = z.object({
         .min(1, "분석결과"),
     createdAt: z.string().optional(),
     remark: z.string().optional(),
-    detailContent: z.string({ required_error: "상세내용" })
-        .min(1, "상세내용"),
+    detailContent: z.string().optional(),
 });
 
 export type QualityAnalysisType = z.infer<typeof qualityAnalysisSchema>;

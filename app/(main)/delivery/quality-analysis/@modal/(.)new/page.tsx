@@ -40,8 +40,8 @@ export default function NewQualityAnalysisModal() {
       console.log("품질분석 등록 성공:", result);
       setSelectedRow(result);
 
-      await mutate("/api/delivery/quality-analysis");
       showSuccess("품질분석이 성공적으로 등록되었습니다");
+      await mutate("/api/delivery/qualityAnalysis");
       router.back();
     } catch (error) {
       console.error("품질분석 등록 오류:", error);

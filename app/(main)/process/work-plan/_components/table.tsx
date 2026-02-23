@@ -22,43 +22,35 @@ export default function Table() {
     };
 
 
-    const handleEdit = (row: any) => {
-        // 파일 정보를 배열로 변환 - 이미 배열인 경우와 문자열인 경우 모두 처리
-        let files = [];
+    const handleEdit = async (row: any) => {
+        try {
+            // 최신 데이터를 API에서 직접 조회
+            const freshData = await fetcher.get(`/api/process/work-plan/${row.id}`);
 
-        if (Array.isArray(row.fileIdList) && Array.isArray(row.fileNameList)) {
-            // 배열인 경우
-            files = row.fileIdList.map((id: number, index: number) => ({
-                fileId: id,
-                fileName: row.fileNameList[index] || '',
-            }));
-        } else if (row.fileIdList && row.fileNameList) {
-            // 문자열인 경우 (기존 로직)
-            files = row.fileIdList.split(',').map((id: string, index: number) => {
-                const fileNames = row.fileNameList.split(',');
-                return {
-                    fileId: parseInt(id.trim()),
-                    fileName: fileNames[index]?.trim() || '',
-                };
-            });
+            let files = [];
+            if (Array.isArray(freshData.fileIdList) && Array.isArray(freshData.fileNameList)) {
+                files = freshData.fileIdList.map((id: number, index: number) => ({
+                    fileId: id,
+                    fileName: freshData.fileNameList[index] || '',
+                }));
+            }
+
+            if (files.length === 0) {
+                files = [{ fileId: null, fileName: "" }];
+            }
+
+            const rowData = {
+                ...freshData,
+                files: files,
+                managerId: parseInt(freshData.managerId) || freshData.managerId,
+            };
+
+            setSelectedRow(rowData);
+            router.push(`/process/work-plan/edit/${row.id}`);
+        } catch (error) {
+            console.error("데이터 조회 오류:", error);
+            showError("데이터를 불러오는데 실패했습니다.");
         }
-
-        // 파일이 없는 경우 기본값
-        if (files.length === 0) {
-            files = [{ fileId: null, fileName: "" }];
-        }
-
-        const rowData = {
-            ...row,
-            files: files,
-            // managerId를 숫자로 변환
-            managerId: parseInt(row.managerId) || row.managerId,
-        };
-
-        console.log("수정할 데이터:", rowData);
-        setSelectedRow(rowData);
-        // ID를 포함한 경로로 변경
-        router.push(`/process/work-plan/edit/${row.id}`);
     };
 
     const columns = [
@@ -95,15 +87,43 @@ export default function Table() {
             header: "첨부파일",
             cell: ({ row }: any) => {
                 const fileNames = row.original.fileNameList;
+                const fileIds = row.original.fileIdList;
                 if (!fileNames || fileNames.length === 0) {
                     return <span className="flex justify-center text-gray-400">-</span>;
                 }
 
-                // 배열을 쉼표로 구분하여 표시
+                const handleDownload = async (fileId: number, fileName: string, e: React.MouseEvent) => {
+                    e.stopPropagation(); // 행 클릭 이벤트 방지
+                    try {
+                        const response = await fetch(`/api/process/work-plan-file/download/${fileId}`);
+                        if (!response.ok) throw new Error("다운로드 실패");
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = fileName;
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    } catch (error) {
+                        console.error("파일 다운로드 오류:", error);
+                    }
+                };
+
                 return (
-                    <span className="flex justify-center text-sm">
-                        {fileNames.join(', ')}
-                    </span>
+                    <div className="flex justify-center gap-1 flex-wrap">
+                        {fileNames.map((name: string, idx: number) => (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={(e) => handleDownload(fileIds[idx], name, e)}
+                                className="text-sm text-blue-600 hover:text-blue-800 hover:underline"
+                            >
+                                {name}
+                            </button>
+                        ))}
+                    </div>
                 );
             },
         },

@@ -70,15 +70,43 @@ export default function Table2() {
             header: "첨부파일",
             cell: ({ row }: any) => {
                 const fileNames = row.original.fileName;
+                const fileIds = row.original.fileId;
                 if (!fileNames || fileNames.length === 0) {
                     return <span className="flex justify-center text-gray-400">-</span>;
                 }
 
-                // 배열을 쉼표로 구분하여 표시
+                const handleDownload = async (fileId: number, fileName: string, e: React.MouseEvent) => {
+                    e.stopPropagation();
+                    try {
+                        const response = await fetch(`/api/delivery/repair-history-file/download/${fileId}`);
+                        if (!response.ok) throw new Error("다운로드 실패");
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = fileName;
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    } catch (error) {
+                        console.error("파일 다운로드 오류:", error);
+                    }
+                };
+
                 return (
-                    <span className="flex justify-center text-sm">
-                        {fileNames.join(', ')}
-                    </span>
+                    <div className="flex justify-center gap-1 flex-wrap">
+                        {fileNames.map((name: string, idx: number) => (
+                            <button
+                                key={idx}
+                                type="button"
+                                onClick={(e) => handleDownload(fileIds[idx], name, e)}
+                                className="text-sm text-blue-600 hover:text-blue-800 hover:underline"
+                            >
+                                {name}
+                            </button>
+                        ))}
+                    </div>
                 );
             },
             meta: { width: 250 }
