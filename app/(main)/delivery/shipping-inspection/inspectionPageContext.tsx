@@ -13,8 +13,8 @@ interface inspectionContextType {
   facetedValues: any;
   setFacetedValues: Dispatch<SetStateAction<any>>;
   onSearch: (filterData: any) => void;
-  selectedRow: any;
-  setSelectedRow: Dispatch<SetStateAction<any>>;
+  selectedRow: any | null;
+  setSelectedRow: Dispatch<SetStateAction<any | null>>;
   activeTab: number;
   setActiveTab: Dispatch<SetStateAction<number>>;
 }
@@ -22,7 +22,7 @@ interface inspectionContextType {
 const InspectionPageContext = createContext<inspectionContextType | null>(null);
 
 export function ContextProvider({ children }: { children: React.ReactNode }) {
-  const [selectedRow, setSelectedRow] = useState({});
+  const [selectedRow, setSelectedRow] = useState<any | null>(null);
   const [clientFilters, setClientFilters] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
   const [activeTab, setActiveTab] = useState(0);
@@ -43,7 +43,11 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
     setActiveTab,
   };
 
-  return <InspectionPageContext.Provider value={value}>{children}</InspectionPageContext.Provider>;
+  return (
+    <InspectionPageContext.Provider value={value}>
+      {children}
+    </InspectionPageContext.Provider>
+  );
 }
 
 export function useInspectionPage() {
