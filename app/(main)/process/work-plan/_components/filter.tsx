@@ -9,12 +9,6 @@ export default function Filter() {
     const filterOptions = useMemo(() => {
         return [
             {
-                id: "workDate",
-                label: "작업일시",
-                type: "input",
-                filterType: "client",
-            },
-            {
                 id: "productName",
                 label: "제품명",
                 type: "input",

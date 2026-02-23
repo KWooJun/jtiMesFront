@@ -180,7 +180,6 @@ export default function MainTable({
   const hasFilters = Object.keys(filters || {}).length > 0;
   const isFilterable = hasFilters || onFacetedValues;
 
-  // 필터 함수 정의
   const filterFns = {
     faceted: (row, columnId, value) => {
       return value.includes(row.getValue(columnId));
@@ -188,6 +187,19 @@ export default function MainTable({
     includesString: (row, columnId, value) => {
       const cellValue = row.getValue(columnId);
       return cellValue?.toString().toLowerCase().includes(value.toLowerCase());
+    },
+    period: (row, columnId, value) => {
+      if (!value || typeof value !== "object") return true;
+      const cellValue = row.getValue(columnId);
+      if (!cellValue) return false;
+
+      const cellDate = new Date(cellValue);
+      const { startDate, endDate } = value;
+
+      if (startDate && !endDate) return cellDate >= new Date(startDate);
+      if (!startDate && endDate) return cellDate <= new Date(endDate);
+      if (startDate && endDate) return cellDate >= new Date(startDate) && cellDate <= new Date(endDate);
+      return true;
     },
   };
 

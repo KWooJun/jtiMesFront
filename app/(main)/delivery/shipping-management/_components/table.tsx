@@ -99,6 +99,7 @@ export default function Table() {
             <MainTable
                 columns={columns}
                 data={data || []}
+                pageSize={25}
                 onRowClick={handleRowClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
