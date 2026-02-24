@@ -6,6 +6,7 @@ import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import MySelect from "@/components/ui/input/mySelect";
+import { useMechanicalSave } from "./mechanicalWrapper";
 
 interface CodeOption {
     id: number;
@@ -44,6 +45,7 @@ const ALL_DIVISIONS = [
 
 export default function Clearance() {
     const { selectedRow } = usePage();
+    const { registerSave, registerMutate } = useMechanicalSave();
 
     const { data, mutate } = useSWR<ClearanceData[]>(
         selectedRow
@@ -109,6 +111,39 @@ export default function Clearance() {
     useEffect(() => {
         setFormData(initialFormData);
     }, [initialFormData]);
+
+    // 저장 함수 등록
+    useEffect(() => {
+        const saveFn = async () => {
+            if (!selectedRow?.id) return;
+
+            // 각 division별로 개별 저장
+            const savePromises = formData.map(item => {
+                const payload = {
+                    storeId: selectedRow.id,
+                    division: item.division,
+                    bearingNumber: item.bearingNumber,
+                    resultList: item.resultList.map((r: any, index: number) => ({
+                        testMethod: r.testMethod,
+                        allowableLimit: r.allowableLimit,
+                        testResult: r.testResult,
+                        result: r.result,
+                        order: index + 1,
+                    })),
+                };
+                return fetcher.post("/api/receiving/inspection/mechanical/clearance", payload);
+            });
+
+            await Promise.all(savePromises);
+        };
+
+        const mutateFn = async () => {
+            await mutate();
+        };
+
+        registerSave("clearance", saveFn);
+        registerMutate("clearance", mutateFn);
+    }, [formData, selectedRow?.id, registerSave, registerMutate, mutate]);
 
     const handleChange = useCallback((division: string, field: string, value: any) => {
         const actualValue = typeof value === 'object' && value?.target?.value
