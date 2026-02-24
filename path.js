@@ -25,12 +25,12 @@ export const PATH = [
     children: [
       {
         no: 1,
-        text: "공통코드",
+        text: "공통코드 등록",
         path: `${MAIN["master-data"]}/common-code`,
       },
       {
         no: 2,
-        text: "제품등록",
+        text: "제품 등록",
         path: `${MAIN["master-data"]}/product`,
       },
       {
