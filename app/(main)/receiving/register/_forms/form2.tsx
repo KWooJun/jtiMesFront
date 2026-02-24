@@ -16,7 +16,6 @@ import FormDateInput from "@/components/ui/form/FormDateInput";
 import { usePage } from "../context";
 import { FormAutocomplete } from "./FormAutocomplete";
 import { FormSelect } from "./FormSelect";
-import { mutate } from "swr";
 import { useRouter } from "next/navigation";
 
 const STORE_DIVISION_OPTIONS = [
@@ -28,14 +27,14 @@ const STORE_DIVISION_OPTIONS = [
 
 export default function Form2() {
     const { showSuccess, showError } = useAlert();
-    const { selectedRow, setSelectedRow } = usePage();
+    const { selectedRow, setSelectedRow, refreshData } = usePage();
     const router = useRouter();
 
     const { control, handleSubmit } = useForm<ReceivingType>({
         resolver: zodResolver(ReceivingSchema),
         defaultValues: {
-            id: selectedRow?.id || undefined,
-            productId: selectedRow?.productId || undefined,
+            id: selectedRow?.id,
+            productId: selectedRow?.productId || 0,
             storeDate: selectedRow?.storeDate || "",
             expectedDeliveryDate: selectedRow?.expectedDeliveryDate || "",
             stockingReason: selectedRow?.stockingReason || "",
@@ -49,6 +48,11 @@ export default function Form2() {
         try {
             if (!data.id || data.id === 0) {
                 showError("수정할 항목을 선택해주세요.");
+                return;
+            }
+
+            if (!data.productId || data.productId === 0) {
+                showError("제품명을 선택해주세요");
                 return;
             }
 
@@ -66,7 +70,7 @@ export default function Form2() {
             await fetcher.post(`/api/receiving/register`, submitData);
             showSuccess("입고정보가 성공적으로 수정되었습니다.");
             setSelectedRow(null);
-            mutate("/api/receiving/register");
+            refreshData(); // ← 데이터 새로고침
             router.back();
         } catch (error) {
             console.error("수정 에러:", error);

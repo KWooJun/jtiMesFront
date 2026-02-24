@@ -13,16 +13,29 @@ interface ContextType {
   facetedValues: any;
   setFacetedValues: Dispatch<SetStateAction<any>>;
   onSearch: (filterData: any) => void;
+  refreshData: () => void;
+  triggerRefresh: number;
   selectedRow: any;
   setSelectedRow: Dispatch<SetStateAction<any>>;
+  mutateData: (() => void) | null;
+  setMutateData: Dispatch<SetStateAction<(() => void) | null>>;
 }
 
 const Context = createContext<ContextType | null>(null);
 
 export function ContextProvider({ children }: { children: React.ReactNode }) {
-  const [selectedRow, setSelectedRow] = useState({});
+  const [selectedRow, setSelectedRow] = useState(null);
   const [clientFilters, setClientFilters] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
+  const [triggerRefresh, setTriggerRefresh] = useState(0);
+  const [mutateData, setMutateData] = useState<(() => void) | null>(null);
+
+  const refreshData = () => {
+    setTriggerRefresh(prev => prev + 1);
+    if (mutateData) {
+      mutateData();
+    }
+  };
 
   const onSearch = (filterData: any) => {
     console.log("필터 변경:", filterData);
@@ -39,10 +52,14 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
   const value = {
     clientFilters,
     facetedValues,
+    refreshData,
+    triggerRefresh,
     setFacetedValues,
     onSearch,
     selectedRow,
     setSelectedRow,
+    mutateData,
+    setMutateData,
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

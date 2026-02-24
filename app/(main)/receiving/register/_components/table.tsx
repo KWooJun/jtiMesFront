@@ -8,10 +8,11 @@ import MainTable from "@/components/ui/mainTable";
 import { usePage } from "../context";
 
 export default function Table() {
-  const { selectedRow, setSelectedRow, clientFilters } = usePage();
+  const { selectedRow, setSelectedRow, clientFilters, triggerRefresh } = usePage();
+
   const { data, isLoading } = useSWR<ReceivingType[]>(
-      "/api/receiving/register",
-      fetcher.get,
+      ["/api/receiving/register", triggerRefresh], // ← triggerRefresh 추가
+      () => fetcher.get("/api/receiving/register"),
   );
 
   const columns = [
