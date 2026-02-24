@@ -113,10 +113,9 @@ export const FormAutocomplete = forwardRef<HTMLInputElement, FormAutocompletePro
 
         const handleSelect = (option: AutocompleteOption) => {
             if (onChange) {
-                // id를 e.target.value 형태로 전달
                 const fakeEvent = {
-                    target: { value: String(option.id) },
-                } as React.ChangeEvent<HTMLInputElement>;
+                    target: { value: option.id },  // String() 제거
+                } as any;
                 onChange(fakeEvent);
             }
             setSearchTerm(option.productName);
@@ -130,8 +129,8 @@ export const FormAutocomplete = forwardRef<HTMLInputElement, FormAutocompletePro
 
             if (value && onChange) {
                 const fakeEvent = {
-                    target: { value: "0" },
-                } as React.ChangeEvent<HTMLInputElement>;
+                    target: { value: 0 },  // "0" → 0
+                } as any;
                 onChange(fakeEvent);
             }
         };
