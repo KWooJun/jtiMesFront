@@ -17,8 +17,8 @@ export default function Layout({
     return (
         <ProcessInfoPageProvider>
             <Template
-                title="품질/출고"
-                subTitle="재공재고"
+                title="POP"
+                subTitle="공정별 정보등록"
                 filter={
                     <div className="mobile-filter">
                         <style>{`

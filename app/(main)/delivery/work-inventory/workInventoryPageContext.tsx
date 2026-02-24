@@ -30,7 +30,14 @@ export function WorkInventoryPageProvider({
 
     const onSearch = (filterData: any) => {
         console.log("필터 변경:", filterData);
-        setClientFilters(filterData.client);
+        const clientData = { ...filterData.client };
+
+        if (clientData.period) {
+            clientData.storeDate = clientData.period;
+            delete clientData.period;
+        }
+
+        setClientFilters(clientData);
     };
 
     const value = {

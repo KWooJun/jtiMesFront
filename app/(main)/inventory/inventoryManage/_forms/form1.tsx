@@ -59,19 +59,6 @@ export default function Form1() {
 
     return (
         <FormTable onSubmit={handleSubmit(onSubmit)}>
-            <div className="mb-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                <div className="flex gap-4">
-                    <div>
-                        <span className="font-semibold text-gray-700">선택된 자재:</span>
-                        <span className="ml-2 text-blue-700">{selectedMaterial?.materialName || "없음"}</span>
-                    </div>
-                    <div>
-                        <span className="font-semibold text-gray-700">현재 재고:</span>
-                        <span className="ml-2 text-blue-700">{selectedMaterial?.realQuantity || 0} {selectedMaterial?.unit || ""}</span>
-                    </div>
-                </div>
-            </div>
-
             <FormRowController
                 control={control}
                 fields={[

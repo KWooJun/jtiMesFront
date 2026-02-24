@@ -67,7 +67,7 @@ export default function Table() {
         },
         {
             accessorKey: "workDate",
-            header: "작업일시",
+            header: "작업일",
             cell: ({ row }: any) => (
                 <span className="flex justify-center">{row.original.workDate} </span>
             ),

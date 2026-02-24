@@ -9,9 +9,9 @@ export default function Filter() {
     const filterOptions = useMemo(() => {
         return [
             {
-                id: "storeDate",       // createdAt → storeDate로 변경
+                id: "storeDate",
                 label: "입고일",
-                type: "date",
+                type: "period",
                 filterType: "client",
             },
             {

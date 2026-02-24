@@ -11,7 +11,7 @@ export default function Filter() {
             {
                 id: "storeDate",
                 label: "입고일",
-                type: "date",
+                type: "period",
                 filterType: "client",
             },
             {

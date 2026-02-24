@@ -86,7 +86,24 @@ export default function MyFilter({
     const clientFilters = {};
     const serverFilters = {};
 
+    // ✅ period 값 추가
+    if (startDate || endDate) {
+      const periodValue = { startDate: startDate || "", endDate: endDate || "" };
+      // period 타입 filterOption 찾기
+      const periodOption = filterOptions.find((opt) => opt.type === "period");
+      if (periodOption) {
+        if (periodOption.filterType === "client") {
+          clientFilters.period = periodValue;
+        } else {
+          serverFilters.period = periodValue;
+        }
+      }
+    }
+
     filterOptions.forEach((option) => {
+      // period 타입은 위에서 이미 처리했으므로 스킵
+      if (option.type === "period") return;
+
       let value = filters[option.id];
 
       // year 값이 있으면 period로 변환

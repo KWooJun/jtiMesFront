@@ -29,8 +29,15 @@ export function ProductInPageProvider({
     const [facetedValues, setFacetedValues] = useState({});
 
     const onSearch = (filterData: any) => {
-        console.log("필터 변경:", filterData);
-        setClientFilters(filterData.client);
+        const clientData = { ...filterData.client };
+
+        // period를 storeDate 범위 필터로 변환
+        if (filterData.client?.period) {
+            clientData.storeDate = filterData.client.period;
+            delete clientData.period;
+        }
+
+        setClientFilters(clientData);
     };
 
     const value = {

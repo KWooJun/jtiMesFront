@@ -7,12 +7,19 @@ import {useMemo} from "react";
 export default function Filter() {
     const { facetedValues, onSearch } = useMonitoringPage();
     const filterOptions = useMemo(() => {
+        const currentYear = new Date().getFullYear();
+        const years = Array.from({ length: 10 }, (_, i) => ({
+            label: `${currentYear - i}년`,
+            value: String(currentYear - i),
+        }));
+
         return [
             {
                 id: "completeDate",
                 label: "연도",
-                type: "input",
+                type: "select", // input → select
                 filterType: "client",
+                options: years,
             }
         ];
     }, [facetedValues]);
