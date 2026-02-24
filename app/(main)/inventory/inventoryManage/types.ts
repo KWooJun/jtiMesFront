@@ -28,7 +28,7 @@ export type MaterialTransactionType = z.infer<typeof MaterialTransactionSchema>;
 // 수불 등록 스키마
 export const MaterialTransactionCreateSchema = z.object({
   materialId: z.number().positive({ message: "자재" }),
-  quantity: z.coerce.number({ message: "수량" }),
+  quantity: z.coerce.number({ message: "수량" }).positive({ message: "수량은 0보다 커야 합니다" }),
   reason: z.string().min(1, { message: "사유" }),
   division: z.coerce.number().min(1).max(2, { message: "입출고 구분" }),
 });
