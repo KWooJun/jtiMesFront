@@ -10,16 +10,16 @@ import { TreeDetailType } from "../types";
 import { useHeight } from "@/hooks/useHeight";
 
 export default function Table() {
-  const { selectedTree, selectedRow, setSelectedRow, triggerRefresh } = useCommonCodePage();  // ⭐️ triggerRefresh 추가
+  const { selectedTree, selectedRow, setSelectedRow, triggerRefresh } =
+    useCommonCodePage(); // ⭐️ triggerRefresh 추가
 
   const { data, isLoading, mutate } = useSWR<TreeDetailType[]>(
-      selectedTree
-          ? `/api/master-data/common-code?categoryId=${selectedTree.masterId}`
-          : null,
-      fetcher.get,
+    selectedTree
+      ? `/api/master-data/common-code?categoryId=${selectedTree.masterId}`
+      : null,
+    fetcher.get,
   );
 
-  // ⭐️ triggerRefresh 감지하여 데이터 재조회
   useEffect(() => {
     if (triggerRefresh > 0) {
       mutate();
@@ -32,8 +32,17 @@ export default function Table() {
     { accessorKey: "commonGroup", header: "그룹" },
     { accessorKey: "code", header: "코드" },
     { accessorKey: "codeName", header: "코드명" },
-    { accessorKey: "remark", header: "비고" },
-    { accessorKey: "isActive", header: "미사용" },
+    {
+      accessorKey: "remark",
+      header: "비고",
+      cell: ({ getValue }: { getValue: () => string }) => getValue() || "-",
+    },
+    {
+      accessorKey: "isActive",
+      header: "사용여부",
+      cell: ({ getValue }: { getValue: () => number }) =>
+        getValue() === 1 ? "사용" : "미사용",
+    },
   ];
 
   const handleRowClick = (row: TreeDetailType) => {
@@ -41,15 +50,15 @@ export default function Table() {
   };
 
   return (
-      <div className="relative flex-1">
-        {isLoading && <Spinner />}
-        <MainTable
-            data={data || []}
-            onRowClick={handleRowClick}
-            selectedRowId={selectedRow?.id}
-            columns={columns}
-            pageSize={floor}
-        />
-      </div>
+    <div className="relative flex-1">
+      {isLoading && <Spinner />}
+      <MainTable
+        data={data || []}
+        onRowClick={handleRowClick}
+        selectedRowId={selectedRow?.id}
+        columns={columns}
+        pageSize={floor}
+      />
+    </div>
   );
 }

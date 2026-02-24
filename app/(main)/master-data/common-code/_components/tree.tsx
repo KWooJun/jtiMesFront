@@ -27,11 +27,11 @@ export default function Tree({ onSelectNode }: TreeProps) {
       height={height}
       onSelectNode={handleSelectNode}
       selectedNodeId={selectedTree?.id}
-      renderDetailExtra={(detail) =>
-        detail.isActive === 0 && (
-          <span className="text-xs text-red-500">미사용</span>
-        )
-      }
+      // renderDetailExtra={(detail) =>
+      //   detail.isActive === 0 && (
+      //     <span className="text-xs text-red-500">미사용</span>
+      //   )
+      // }
     />
   );
 }
