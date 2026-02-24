@@ -46,6 +46,8 @@ export function TransactionPageProvider({
   const onSearch = (filterData: any) => {
     console.log("필터 변경:", filterData);
     setClientFilters(filterData.client);
+    setSelectedMaterial(null);
+    setSelectedRow(null);
   };
 
   const value = {

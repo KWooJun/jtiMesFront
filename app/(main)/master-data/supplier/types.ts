@@ -16,7 +16,7 @@ export const managerSchema = z.object({
     .string()
     .regex(
       /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$|^$/,
-      "올바른 이메일 형식이 아닙니다",
+      "이메일",
     )
     .nullable()
     .optional(),
