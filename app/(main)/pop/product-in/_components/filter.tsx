@@ -1,7 +1,7 @@
 "use client";
 
 import { useProductInPage } from "../productInPageContext";
-import {useMemo} from "react";
+import { useMemo } from "react";
 import MyFilter from "@/components/ui/myFilter";
 
 export default function Filter() {
@@ -11,10 +11,9 @@ export default function Filter() {
             {
                 id: "storeDate",
                 label: "입고일",
-                type: "date",
+                type: "period",
                 filterType: "client",
             },
-
         ];
     }, [facetedValues]);
 

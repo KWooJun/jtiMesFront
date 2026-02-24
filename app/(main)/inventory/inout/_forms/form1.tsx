@@ -52,30 +52,6 @@ export default function Form1() {
 
     return (
         <FormTable onSubmit={handleSubmit(onSubmit)}>
-            {/* 선택된 내역 정보 표시 */}
-            <div className="mb-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div>
-                        <span className="font-semibold text-gray-700">자재명:</span>
-                        <span className="ml-2 text-blue-700">{selectedRow?.materialName || "없음"}</span>
-                    </div>
-                    <div>
-                        <span className="font-semibold text-gray-700">구분:</span>
-                        <span className={`ml-2 ${selectedRow?.division === 1 ? "text-blue-600" : "text-red-600"}`}>
-                            {selectedRow?.division === 1 ? "입고" : "출고"}
-                        </span>
-                    </div>
-                    <div>
-                        <span className="font-semibold text-gray-700">수량:</span>
-                        <span className="ml-2">{selectedRow?.quantity || 0} {selectedRow?.unit || ""}</span>
-                    </div>
-                    <div>
-                        <span className="font-semibold text-gray-700">담당자:</span>
-                        <span className="ml-2">{selectedRow?.manager || "-"}</span>
-                    </div>
-                </div>
-            </div>
-
             <FormRowController
                 control={control}
                 fields={[

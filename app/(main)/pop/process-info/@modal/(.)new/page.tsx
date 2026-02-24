@@ -49,8 +49,7 @@ export default function NewProcessInfoModal() {
         workDate: data.workDate,
       };
 
-      const result = await fetcher.post("/api/pop/process-info", submitData);
-      console.log("작업 등록 성공:", result);
+      const result = await fetcher.post(`/api/pop/process-info`, submitData);
       setSelectedDetailRow(result);
 
       await mutate(`/api/pop/process-info/${selectedProductId}`);

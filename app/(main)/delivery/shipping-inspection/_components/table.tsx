@@ -18,7 +18,19 @@ export default function Table() {
     { accessorKey: "projectId", header: "프로젝트 ID" },
     { accessorKey: "productName", header: "제품명" },
     { accessorKey: "customerName", header: "업체명" },
-    { accessorKey: "storeDate", header: "입고일" },
+    {
+      accessorKey: "storeDate",
+      header: "입고일",
+      filterFn: (row: any, columnId: string, value: any) => {
+        const cellValue = row.getValue(columnId);
+        if (!cellValue) return false;
+        const date = String(cellValue).slice(0, 10);
+        const { startDate, endDate } = value;
+        if (startDate && date < startDate) return false;
+        if (endDate && date > endDate) return false;
+        return true;
+      },
+    },
     { accessorKey: "testDate", header: "검사일" },
   ];
 

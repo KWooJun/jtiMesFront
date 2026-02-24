@@ -30,7 +30,14 @@ export function ProductOutPageProvider({
 
     const onSearch = (filterData: any) => {
         console.log("필터 변경:", filterData);
-        setClientFilters(filterData.client);
+        const clientData = { ...filterData.client };
+
+        if (clientData.period) {
+            clientData.deliveryDate = clientData.period;
+            delete clientData.period;
+        }
+
+        setClientFilters(clientData);
     };
 
     const value = {

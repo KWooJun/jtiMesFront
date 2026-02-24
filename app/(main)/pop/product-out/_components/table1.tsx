@@ -51,6 +51,15 @@ export default function Table1() {
             cell: ({ row }: any) => (
                 <span className="flex justify-center">{row.original.deliveryDate}</span>
             ),
+            filterFn: (row: any, columnId: string, value: any) => {
+                const cellValue = row.getValue(columnId);
+                if (!cellValue) return false;
+                const date = String(cellValue).slice(0, 10);
+                const { startDate, endDate } = value;
+                if (startDate && date < startDate) return false;
+                if (endDate && date > endDate) return false;
+                return true;
+            },
         },
     ];
 

@@ -10,7 +10,7 @@ export default function Filter() {
         return [
             {
                 id: "workDate",
-                label: "작업일시",
+                label: "작업일",
                 type: "date",
                 filterType: "client",
             },

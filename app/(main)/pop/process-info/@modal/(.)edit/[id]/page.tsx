@@ -31,11 +31,12 @@ export default function EditProcessInfoModal() {
 
     useEffect(() => {
         if (selectedDetailRow?.id) {
+            console.log("전체 데이터:", JSON.stringify(selectedDetailRow, null, 2));
             reset({
                 id: selectedDetailRow.id,
                 process: selectedDetailRow.process || "",
                 status: selectedDetailRow.status || "",
-                workDate: selectedDetailRow.workDate || "",
+                workDate: selectedDetailRow.workDate?.slice(0, 10) || "",
             });
         }
     }, [selectedDetailRow, reset]);
