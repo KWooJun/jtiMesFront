@@ -15,7 +15,7 @@ import { useAlert } from "@/hooks/useAlert";
 import FormDateInput from "@/components/ui/form/FormDateInput";
 import { FormAutocomplete } from "./FormAutocomplete";
 import { FormSelect } from "./FormSelect";
-import { mutate } from "swr";
+import { usePage } from "../context";
 import { useRouter } from "next/navigation";
 
 const STORE_DIVISION_OPTIONS = [
@@ -27,6 +27,7 @@ const STORE_DIVISION_OPTIONS = [
 
 export default function Form1() {
     const { showSuccess, showError } = useAlert();
+    const { refreshData } = usePage();
     const router = useRouter();
 
     const { control, handleSubmit } = useForm<ReceivingType>({
@@ -56,7 +57,7 @@ export default function Form1() {
 
             await fetcher.post(`/api/receiving/register`, submitData);
             showSuccess("입고정보가 성공적으로 등록되었습니다.");
-            mutate("/api/receiving/register");
+            refreshData(); // ← 데이터 새로고침
             router.back();
         } catch (error) {
             console.error("등록 에러:", error);
