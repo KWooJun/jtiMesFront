@@ -2,24 +2,25 @@
 
 import MyButton from "@/components/ui/myButton";
 import { useAlert } from "@/hooks/useAlert";
+import { fetcher } from "@/libs/fetcher";
 import Link from "next/link";
 import { useProductPage } from "../productPageContext";
 
 export default function Buttons() {
-  const { showError, showConfirm } = useAlert();
-  const { selectedRow, setSelectedRow } = useProductPage();
+  const { showError, showConfirm, showSuccess } = useAlert();
+  const { selectedRow, setSelectedRow, refreshData } = useProductPage();
 
   const handleDelete = async () => {
-    // try {
-    //   const confirm = await showConfirm(`삭제하시겠습니까?`);
-    //   if (!confirm.isConfirmed) return;
-    //   await fetcher.delete(`/api/master-data/customer?id=${selectedRow?.id}`);
-    //   await mutate("/api/master-data/customer");
-    //   setSelectedRow(null);
-    // } catch (error) {
-    //   console.error("고객사 삭제 오류:", error);
-    //   showError("고객사 삭제 실패");
-    // }
+    try {
+      const confirm = await showConfirm("삭제하시겠습니까?");
+      if (!confirm.isConfirmed) return;
+      await fetcher.delete(`/api/master-data/product/${selectedRow?.id}`);
+      showSuccess("제품이 삭제되었습니다.");
+      setSelectedRow(null);
+      refreshData();
+    } catch (error) {
+      showError(error instanceof Error ? error.message : "제품 삭제 실패");
+    }
   };
 
   return (

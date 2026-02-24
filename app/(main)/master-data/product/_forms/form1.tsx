@@ -13,14 +13,14 @@ import { useValidation } from "@/hooks/useValidation";
 import { fetcher } from "@/libs/fetcher";
 import { useAlert } from "@/hooks/useAlert";
 import useSWR from "swr";
-import { useProductPage } from "../productPageContext"; // ⭐️ context 있다면 추가
+import { useProductPage } from "../productPageContext";
 
 export default function Form1() {
   const { validate } = useValidation();
   const { showSuccess, showError } = useAlert();
-  // const { refreshData, closeModal } = useProductPage();  // ⭐️ 필요시 추가
+  const { refreshData, closeModal } = useProductPage();
 
-  // ⭐️ 업체명 목록 조회
+  // 업체명 목록 조회
   const { data: customerNames, isLoading: isLoadingCustomers } = useSWR<
     string[]
   >("/api/master-data/product/customer-name", fetcher.get);
@@ -33,9 +33,9 @@ export default function Form1() {
       manufacturingCompany: "",
       manufacturingDate: 0,
       serialNumber: "",
-      ratedCapacity: 0,
-      ratedVoltage: 0,
-      ratedBattle: 0,
+      ratedCapacity: undefined,
+      ratedVoltage: undefined,
+      ratedBattle: undefined,
       insulationGrade: "",
     },
   });
@@ -48,10 +48,9 @@ export default function Form1() {
       await fetcher.post("/api/master-data/product", data);
       showSuccess("제품이 성공적으로 등록되었습니다.");
       reset();
-      // refreshData();  // ⭐️ 필요시 추가
-      // closeModal?.();  // ⭐️ 필요시 추가
+      refreshData();
+      closeModal?.();
     } catch (error) {
-      console.error("제품 등록 오류:", error);
       showError(
         error instanceof Error ? error.message : "제품 등록에 실패했습니다.",
       );
@@ -144,17 +143,17 @@ export default function Form1() {
           {
             name: "ratedVoltage",
             label: "정격전압 [V]",
-            children: <FormNumberInput maxDigits={4} />,
+            children: <FormNumberInput />,
           },
           {
             name: "ratedBattle",
             label: "정격전류 [A]",
-            children: <FormNumberInput maxDigits={2} />,
+            children: <FormNumberInput />,
           },
           {
             name: "ratedCapacity",
             label: "정격용량 [kVA]",
-            children: <FormNumberInput maxDigits={3} />,
+            children: <FormNumberInput />,
           },
           {
             name: "insulationGrade",

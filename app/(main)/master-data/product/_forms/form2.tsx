@@ -34,9 +34,9 @@ export default function Form2() {
       manufacturingCompany: selectedRow?.manufacturingCompany || "",
       manufacturingDate: selectedRow?.manufacturingDate || 0,
       serialNumber: selectedRow?.serialNumber || "",
-      ratedCapacity: selectedRow?.ratedCapacity || 0,
-      ratedVoltage: selectedRow?.ratedVoltage || 0,
-      ratedBattle: selectedRow?.ratedBattle || 0,
+      ratedCapacity: selectedRow?.ratedCapacity ?? undefined,
+      ratedVoltage: selectedRow?.ratedVoltage ?? undefined,
+      ratedBattle: selectedRow?.ratedBattle ?? undefined,
       insulationGrade: selectedRow?.insulationGrade || "",
     },
   });
@@ -151,17 +151,17 @@ export default function Form2() {
           {
             name: "ratedVoltage",
             label: "정격전압 [V]",
-            children: <FormNumberInput maxDigits={4} />,
+            children: <FormNumberInput />,
           },
           {
             name: "ratedBattle",
             label: "정격전류 [A]",
-            children: <FormNumberInput maxDigits={2} />,
+            children: <FormNumberInput />,
           },
           {
             name: "ratedCapacity",
             label: "정격용량 [kVA]",
-            children: <FormNumberInput maxDigits={3} />,
+            children: <FormNumberInput />,
           },
           {
             name: "insulationGrade",
