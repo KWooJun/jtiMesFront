@@ -13,6 +13,9 @@ export default function Form2() {
     const { showSuccess, showError } = useAlert();
     const { selectedRow, refreshData, closeModal } = useInoutPage();
 
+    console.log("selectedRow:", JSON.stringify(selectedRow, null, 2));
+    console.log("remark:", selectedRow?.remark);
+
     const { control, handleSubmit } = useForm<RemarkType>({
         defaultValues: {
             id: selectedRow?.id || 0,

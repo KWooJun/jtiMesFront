@@ -11,7 +11,7 @@ import { useInoutPage } from "../context";
 export default function Form1() {
     const { validate } = useValidation();
     const { showSuccess, showError } = useAlert();
-    const { selectedRow, refreshData, closeModal } = useInoutPage();
+    const { selectedRow, setSelectedRow, refreshData, closeModal } = useInoutPage();
 
     const { control, handleSubmit, reset } = useForm<RemarkType>({
         defaultValues: {
@@ -37,6 +37,8 @@ export default function Form1() {
             await fetcher.put("/api/inventory/inout/remark", payload);
 
             showSuccess("비고가 성공적으로 등록되었습니다.");
+            // selectedRow의 remark도 갱신
+            setSelectedRow({ ...selectedRow, remark: data.remark });
             reset();
             refreshData();
             closeModal?.();
