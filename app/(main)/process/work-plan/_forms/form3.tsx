@@ -128,13 +128,6 @@ export default function Form3({ control, index }: Form3Props) {
                 {uploadedFile.originalName}
             </span>
                                         </div>
-                                        <button
-                                            type="button"
-                                            onClick={handleFileRemove}
-                                            className="text-sm text-red-500 hover:text-red-700 font-medium"
-                                        >
-                                            삭제
-                                        </button>
                                     </div>
                                 )}
                                 {isUploading && (
