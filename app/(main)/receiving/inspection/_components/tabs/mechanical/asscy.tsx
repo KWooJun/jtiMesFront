@@ -296,7 +296,7 @@ export default function Asscy() {
                             type="text"
                             value={divData.bearingNumber}
                             onChange={(e) => handleBearingNumberChange(division, e.target.value)}
-                            className="w-full px-2 py-1 text-xs focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 text-xs focus:outline-none bg-transparent border border-gray-300 rounded"
                             placeholder="베어링 번호"
                         />
                     </td>
@@ -309,48 +309,54 @@ export default function Asscy() {
                             step="0.01"
                             value={shaftResult.result || 0}
                             onChange={(e) => handleResultChange(division, 1, "result", e.target.value)}
-                            className="w-full px-2 py-1 text-xs focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 text-xs focus:outline-none bg-transparent border border-gray-300 rounded"
                             placeholder="측정값"
                         />
                     </td>
                     <td className="border border-gray-300 px-2 py-1">
-                        <MySelect
-                            value={shaftResult.testMethod || ""}
-                            onChange={(value) => {
-                                const actualValue = typeof value === 'object' && value?.target?.value
-                                    ? value.target.value
-                                    : value;
-                                handleResultChange(division, 1, "testMethod", actualValue);
-                            }}
-                            options={testMethodSelectOptions}
-                            placeholder="선택"
-                        />
+                        <div className="border border-gray-300 rounded">
+                            <MySelect
+                                value={shaftResult.testMethod || ""}
+                                onChange={(value) => {
+                                    const actualValue = typeof value === 'object' && value?.target?.value
+                                        ? value.target.value
+                                        : value;
+                                    handleResultChange(division, 1, "testMethod", actualValue);
+                                }}
+                                options={testMethodSelectOptions}
+                                placeholder="선택"
+                            />
+                        </div>
                     </td>
                     <td className="border border-gray-300 px-2 py-1">
-                        <MySelect
-                            value={shaftResult.allowableLimit || ""}
-                            onChange={(value) => {
-                                const actualValue = typeof value === 'object' && value?.target?.value
-                                    ? value.target.value
-                                    : value;
-                                handleResultChange(division, 1, "allowableLimit", actualValue);
-                            }}
-                            options={allowableLimitSelectOptions}
-                            placeholder="선택"
-                        />
+                        <div className="border border-gray-300 rounded">
+                            <MySelect
+                                value={shaftResult.allowableLimit || ""}
+                                onChange={(value) => {
+                                    const actualValue = typeof value === 'object' && value?.target?.value
+                                        ? value.target.value
+                                        : value;
+                                    handleResultChange(division, 1, "allowableLimit", actualValue);
+                                }}
+                                options={allowableLimitSelectOptions}
+                                placeholder="선택"
+                            />
+                        </div>
                     </td>
                     <td className="border border-gray-300 px-2 py-1">
-                        <MySelect
-                            value={shaftResult.testResult || ""}
-                            onChange={(value) => {
-                                const actualValue = typeof value === 'object' && value?.target?.value
-                                    ? value.target.value
-                                    : value;
-                                handleResultChange(division, 1, "testResult", actualValue);
-                            }}
-                            options={TEST_RESULT_OPTIONS}
-                            placeholder="선택"
-                        />
+                        <div className="border border-gray-300 rounded">
+                            <MySelect
+                                value={shaftResult.testResult || ""}
+                                onChange={(value) => {
+                                    const actualValue = typeof value === 'object' && value?.target?.value
+                                        ? value.target.value
+                                        : value;
+                                    handleResultChange(division, 1, "testResult", actualValue);
+                                }}
+                                options={TEST_RESULT_OPTIONS}
+                                placeholder="선택"
+                            />
+                        </div>
                     </td>
                 </tr>
 
@@ -365,48 +371,54 @@ export default function Asscy() {
                             step="0.01"
                             value={housingResult.result || 0}
                             onChange={(e) => handleResultChange(division, 2, "result", e.target.value)}
-                            className="w-full px-2 py-1 text-xs focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 text-xs focus:outline-none bg-transparent border border-gray-300 rounded"
                             placeholder="측정값"
                         />
                     </td>
                     <td className="border border-gray-300 px-2 py-1">
-                        <MySelect
-                            value={housingResult.testMethod || ""}
-                            onChange={(value) => {
-                                const actualValue = typeof value === 'object' && value?.target?.value
-                                    ? value.target.value
-                                    : value;
-                                handleResultChange(division, 2, "testMethod", actualValue);
-                            }}
-                            options={testMethodSelectOptions}
-                            placeholder="선택"
-                        />
+                        <div className="border border-gray-300 rounded">
+                            <MySelect
+                                value={housingResult.testMethod || ""}
+                                onChange={(value) => {
+                                    const actualValue = typeof value === 'object' && value?.target?.value
+                                        ? value.target.value
+                                        : value;
+                                    handleResultChange(division, 2, "testMethod", actualValue);
+                                }}
+                                options={testMethodSelectOptions}
+                                placeholder="선택"
+                            />
+                        </div>
                     </td>
                     <td className="border border-gray-300 px-2 py-1">
-                        <MySelect
-                            value={housingResult.allowableLimit || ""}
-                            onChange={(value) => {
-                                const actualValue = typeof value === 'object' && value?.target?.value
-                                    ? value.target.value
-                                    : value;
-                                handleResultChange(division, 2, "allowableLimit", actualValue);
-                            }}
-                            options={allowableLimitSelectOptions}
-                            placeholder="선택"
-                        />
+                        <div className="border border-gray-300 rounded">
+                            <MySelect
+                                value={housingResult.allowableLimit || ""}
+                                onChange={(value) => {
+                                    const actualValue = typeof value === 'object' && value?.target?.value
+                                        ? value.target.value
+                                        : value;
+                                    handleResultChange(division, 2, "allowableLimit", actualValue);
+                                }}
+                                options={allowableLimitSelectOptions}
+                                placeholder="선택"
+                            />
+                        </div>
                     </td>
                     <td className="border border-gray-300 px-2 py-1">
-                        <MySelect
-                            value={housingResult.testResult || ""}
-                            onChange={(value) => {
-                                const actualValue = typeof value === 'object' && value?.target?.value
-                                    ? value.target.value
-                                    : value;
-                                handleResultChange(division, 2, "testResult", actualValue);
-                            }}
-                            options={TEST_RESULT_OPTIONS}
-                            placeholder="선택"
-                        />
+                        <div className="border border-gray-300 rounded">
+                            <MySelect
+                                value={housingResult.testResult || ""}
+                                onChange={(value) => {
+                                    const actualValue = typeof value === 'object' && value?.target?.value
+                                        ? value.target.value
+                                        : value;
+                                    handleResultChange(division, 2, "testResult", actualValue);
+                                }}
+                                options={TEST_RESULT_OPTIONS}
+                                placeholder="선택"
+                            />
+                        </div>
                     </td>
                 </tr>
                 </tbody>

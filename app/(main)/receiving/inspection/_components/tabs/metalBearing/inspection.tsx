@@ -197,46 +197,46 @@ export default function Inspection() {
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium" rowSpan={3}>육안검사</td>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">A-A</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(1, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(1, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(1, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(1, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(1, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(1, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(1, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(1, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">B-B</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(1, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(1, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(1, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(1, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(1, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(1, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(1, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(1, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">C-C</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'C-C').resultIn ?? 0} onChange={(e) => handleChange(1, 'DE', 'C-C', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'C-C').resultIn ?? 0} onChange={(e) => handleChange(1, 'DE', 'C-C', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'C-C').resultOut ?? 0} onChange={(e) => handleChange(1, 'DE', 'C-C', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'DE', 'C-C').resultOut ?? 0} onChange={(e) => handleChange(1, 'DE', 'C-C', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'C-C').resultIn ?? 0} onChange={(e) => handleChange(1, 'NDE', 'C-C', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'C-C').resultIn ?? 0} onChange={(e) => handleChange(1, 'NDE', 'C-C', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'C-C').resultOut ?? 0} onChange={(e) => handleChange(1, 'NDE', 'C-C', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(1, 'NDE', 'C-C').resultOut ?? 0} onChange={(e) => handleChange(1, 'NDE', 'C-C', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         </tbody>
@@ -283,31 +283,31 @@ export default function Inspection() {
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">A-A</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(3, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(3, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(3, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(3, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(3, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(3, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(3, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(3, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">B-B</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(3, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(3, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(3, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(3, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(3, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(3, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(3, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(3, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(3, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         </tbody>
@@ -353,46 +353,46 @@ export default function Inspection() {
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">Brg O.D</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Brg O.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'DE', 'Brg O.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Brg O.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'DE', 'Brg O.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Brg O.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'DE', 'Brg O.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Brg O.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'DE', 'Brg O.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Brg O.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Brg O.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Brg O.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Brg O.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Brg O.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Brg O.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Brg O.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Brg O.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">Housing I.D</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Housing I.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'DE', 'Housing I.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Housing I.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'DE', 'Housing I.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Housing I.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'DE', 'Housing I.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', 'Housing I.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'DE', 'Housing I.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Housing I.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Housing I.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Housing I.D').resultIn ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Housing I.D', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Housing I.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Housing I.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', 'Housing I.D').resultOut ?? 0} onChange={(e) => handleChange(4, 'NDE', 'Housing I.D', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">공차</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', '공차').resultIn ?? 0} onChange={(e) => handleChange(4, 'DE', '공차', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', '공차').resultIn ?? 0} onChange={(e) => handleChange(4, 'DE', '공차', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', '공차').resultOut ?? 0} onChange={(e) => handleChange(4, 'DE', '공차', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'DE', '공차').resultOut ?? 0} onChange={(e) => handleChange(4, 'DE', '공차', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', '공차').resultIn ?? 0} onChange={(e) => handleChange(4, 'NDE', '공차', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', '공차').resultIn ?? 0} onChange={(e) => handleChange(4, 'NDE', '공차', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', '공차').resultOut ?? 0} onChange={(e) => handleChange(4, 'NDE', '공차', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(4, 'NDE', '공차').resultOut ?? 0} onChange={(e) => handleChange(4, 'NDE', '공차', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         </tbody>
@@ -442,31 +442,31 @@ export default function Inspection() {
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">A-A</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(2, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(2, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(2, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(2, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(2, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(2, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(2, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(2, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">B-B</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(2, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(2, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(2, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(2, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(2, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(2, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(2, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(2, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(2, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         </tbody>
@@ -513,31 +513,31 @@ export default function Inspection() {
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">A-A</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(5, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(5, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(5, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(5, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(5, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(5, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(5, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(5, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">B-B</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(5, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(5, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(5, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(5, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(5, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(5, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(5, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(5, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(5, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         </tbody>
@@ -584,31 +584,31 @@ export default function Inspection() {
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">A-A</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(6, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(6, 'DE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(6, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(6, 'DE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(6, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'A-A').resultIn ?? 0} onChange={(e) => handleChange(6, 'NDE', 'A-A', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(6, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'A-A').resultOut ?? 0} onChange={(e) => handleChange(6, 'NDE', 'A-A', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         <tr>
                             <td className="border border-gray-300 px-4 py-2 text-center font-medium">B-B</td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(6, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(6, 'DE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(6, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'DE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(6, 'DE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(6, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'B-B').resultIn ?? 0} onChange={(e) => handleChange(6, 'NDE', 'B-B', "resultIn", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                             <td className="border border-gray-300 px-2 py-2">
-                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(6, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border-0 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded" />
+                                <input type="number" step="0.01" value={getDataByOrderAndDivisionAndItem(6, 'NDE', 'B-B').resultOut ?? 0} onChange={(e) => handleChange(6, 'NDE', 'B-B', "resultOut", e.target.value)} className="w-full px-2 py-1 text-center border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
                             </td>
                         </tr>
                         </tbody>

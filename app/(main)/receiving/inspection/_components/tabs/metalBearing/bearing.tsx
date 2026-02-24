@@ -153,7 +153,7 @@ export default function Bearing() {
                             step="0.01"
                             value={row.angle90 ?? 0}
                             onChange={(e) => handleChange("angle90", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                         />
                     ),
                 },
@@ -166,7 +166,7 @@ export default function Bearing() {
                             step="0.01"
                             value={row.angle180 ?? 0}
                             onChange={(e) => handleChange("angle180", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                         />
                     ),
                 },
@@ -179,7 +179,7 @@ export default function Bearing() {
                             step="0.01"
                             value={row.angle270 ?? 0}
                             onChange={(e) => handleChange("angle270", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                         />
                     ),
                 },
@@ -189,7 +189,7 @@ export default function Bearing() {
             accessorKey: "testMethod",
             header: "시험방법",
             cell: (row: any) => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={row.testMethod || ""}
                         onChange={(value) => {
@@ -208,7 +208,7 @@ export default function Bearing() {
             accessorKey: "allowableLimit",
             header: "허용한도",
             cell: (row: any) => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={row.allowableLimit || ""}
                         onChange={(value) => {
@@ -227,7 +227,7 @@ export default function Bearing() {
             accessorKey: "testResult",
             header: "시험결과",
             cell: (row: any) => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={row.testResult || ""}
                         onChange={(value) => {

@@ -177,7 +177,7 @@ export default function Clearance() {
                                     step="0.01"
                                     value={divData.resultList[0]?.result ?? 0}
                                     onChange={(e) => handleChange(division, "result", e.target.value)}
-                                    className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                                    className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                                 />
                             ),
                         },
@@ -185,7 +185,7 @@ export default function Clearance() {
                             accessorKey: "testMethod",
                             header: "시험방법",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.testMethod || ""}
                                         onChange={(value) => {
@@ -204,7 +204,7 @@ export default function Clearance() {
                             accessorKey: "allowableLimit",
                             header: "허용한도",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.allowableLimit || ""}
                                         onChange={(value) => {
@@ -223,7 +223,7 @@ export default function Clearance() {
                             accessorKey: "testResult",
                             header: "시험결과",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.testResult || ""}
                                         onChange={(value) => {
@@ -259,7 +259,7 @@ export default function Clearance() {
                                     step="0.01"
                                     value={divData.resultList[0]?.result ?? 0}
                                     onChange={(e) => handleChange(division, "result", e.target.value)}
-                                    className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                                    className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                                 />
                             ),
                         },
@@ -267,7 +267,7 @@ export default function Clearance() {
                             accessorKey: "testMethod",
                             header: "시험방법",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.testMethod || ""}
                                         onChange={(value) => {
@@ -286,7 +286,7 @@ export default function Clearance() {
                             accessorKey: "allowableLimit",
                             header: "허용한도",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.allowableLimit || ""}
                                         onChange={(value) => {
@@ -305,7 +305,7 @@ export default function Clearance() {
                             accessorKey: "testResult",
                             header: "시험결과",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.testResult || ""}
                                         onChange={(value) => {
@@ -340,7 +340,7 @@ export default function Clearance() {
                                     type="text"
                                     value={divData.bearingNumber}
                                     onChange={(e) => handleBearingNumberChange(division, e.target.value)}
-                                    className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                                    className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                                     placeholder="측정값"
                                 />
                             ),
@@ -349,7 +349,7 @@ export default function Clearance() {
                             accessorKey: "testMethod",
                             header: "시험방법",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.testMethod || ""}
                                         onChange={(value) => {
@@ -368,7 +368,7 @@ export default function Clearance() {
                             accessorKey: "allowableLimit",
                             header: "허용한도",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.allowableLimit || ""}
                                         onChange={(value) => {
@@ -387,7 +387,7 @@ export default function Clearance() {
                             accessorKey: "testResult",
                             header: "시험결과",
                             cell: () => (
-                                <div className="w-full">
+                                <div className="w-full border border-gray-300 rounded">
                                     <MySelect
                                         value={divData.resultList[0]?.testResult || ""}
                                         onChange={(value) => {

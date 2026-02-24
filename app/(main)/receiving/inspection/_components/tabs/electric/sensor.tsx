@@ -130,15 +130,19 @@ export default function Sensor({ order }: { order: number }) {
       throw new Error("No selected row");
     }
 
+    const existingData = filteredData && filteredData.length > 0 ? filteredData[0] : null;
+
+    console.log("existingData:", existingData);
+    console.log("formData:", formData);
+
     const payload: any = {
-      multipleId: filteredData[0]?.id || 0,
       storeId: selectedRow.id,
-      testMethod: formData.testMethod,
-      allowableLimit: formData.allowableLimit,
-      testResult: formData.testResult,
+      testMethod: formData.testMethod || "", // 빈 문자열로 처리
+      allowableLimit: formData.allowableLimit || "", // 빈 문자열로 처리
+      testResult: formData.testResult || "", // 빈 문자열로 처리
       order: formData.order,
       resultList: formData.resultList.map((item: any) => {
-        const existingResult = filteredData[0]?.resultList?.find((r: any) => r.order === item.order);
+        const existingResult = existingData?.resultList?.find((r: any) => r.order === item.order);
 
         if (existingResult?.id) {
           return {
@@ -154,6 +158,13 @@ export default function Sensor({ order }: { order: number }) {
         }
       }),
     };
+
+    // existingData가 있고 id가 있을 때만 multipleId 추가
+    if (existingData?.id) {
+      payload.multipleId = existingData.id;
+    }
+
+    console.log("저장 payload:", payload);
 
     await fetcher.post("/api/receiving/inspection/electric/sensor", payload);
     await mutate();
@@ -199,7 +210,7 @@ export default function Sensor({ order }: { order: number }) {
                 step="0.01"
                 value={resultItem?.result ?? 0}
                 onChange={(e) => handleResultChange(i + 1, e.target.value)}
-                className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
             />
         );
       },
@@ -214,7 +225,7 @@ export default function Sensor({ order }: { order: number }) {
         accessorKey: "testMethod",
         header: "시험방법",
         cell: (row: any) => (
-            <div className="w-full">
+            <div className="w-full border border-gray-300 rounded">
               <MySelect
                   value={formData.testMethod}
                   onChange={(value) => {
@@ -233,7 +244,7 @@ export default function Sensor({ order }: { order: number }) {
         accessorKey: "allowableLimit",
         header: "허용한도",
         cell: (row: any) => (
-            <div className="w-full">
+            <div className="w-full border border-gray-300 rounded">
               <MySelect
                   value={formData.allowableLimit}
                   onChange={(value) => {
@@ -252,7 +263,7 @@ export default function Sensor({ order }: { order: number }) {
         accessorKey: "testResult",
         header: "시험결과",
         cell: (row: any) => (
-            <div className="w-full">
+            <div className="w-full border border-gray-300 rounded">
               <MySelect
                   value={formData.testResult}
                   onChange={(value) => {

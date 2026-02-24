@@ -151,7 +151,7 @@ export default function Electric() {
               step="0.01"
               value={row.result ?? 0}
               onChange={(e) => handleChange(row.order, "result", e.target.value)}
-              className="w-full px-2 py-1 focus:outline-none bg-transparent"
+              className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
           />
       ),
     },
@@ -159,7 +159,7 @@ export default function Electric() {
       accessorKey: "testMethod",
       header: "시험방법",
       cell: (row: any) => (
-          <div className="w-full">
+          <div className="w-full border border-gray-300 rounded">
             <MySelect
                 value={row.testMethod || ""}
                 onChange={(value) => {
@@ -178,7 +178,7 @@ export default function Electric() {
       accessorKey: "allowableLimit",
       header: "허용한도",
       cell: (row: any) => (
-          <div className="w-full">
+          <div className="w-full border border-gray-300 rounded">
             <MySelect
                 value={row.allowableLimit || ""}
                 onChange={(value) => {
@@ -197,7 +197,7 @@ export default function Electric() {
       accessorKey: "testResult",
       header: "시험결과",
       cell: (row: any) => (
-          <div className="w-full">
+          <div className="w-full border border-gray-300 rounded">
             <MySelect
                 value={row.testResult || ""}
                 onChange={(value) => {

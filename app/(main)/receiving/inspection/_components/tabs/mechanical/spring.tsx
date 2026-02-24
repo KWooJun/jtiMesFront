@@ -176,7 +176,7 @@ export default function Spring() {
                             step="0.0001"
                             value={formData.min90}
                             onChange={(e) => handleChange("min90", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         />
                     ),
                 },
@@ -189,7 +189,7 @@ export default function Spring() {
                             step="0.0001"
                             value={formData.max180}
                             onChange={(e) => handleChange("max180", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         />
                     ),
                 },
@@ -202,7 +202,7 @@ export default function Spring() {
                             step="0.0001"
                             value={formData.avg270}
                             onChange={(e) => handleChange("avg270", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         />
                     ),
                 },
@@ -212,7 +212,7 @@ export default function Spring() {
             accessorKey: "testMethod",
             header: "시험방법",
             cell: () => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.testMethod}
                         onChange={(value) => {
@@ -231,7 +231,7 @@ export default function Spring() {
             accessorKey: "allowableLimit",
             header: "허용한도",
             cell: () => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.allowableLimit}
                         onChange={(value) => {
@@ -250,7 +250,7 @@ export default function Spring() {
             accessorKey: "testResult",
             header: "시험결과",
             cell: () => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.testResult}
                         onChange={(value) => {
