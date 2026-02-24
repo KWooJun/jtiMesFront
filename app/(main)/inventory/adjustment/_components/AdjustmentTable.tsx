@@ -40,8 +40,16 @@ export default function AdjustmentTable() {
 
     const columns = [
         { accessorKey: "receiptDate", header: "조정일시" },
-        { accessorKey: "existingQuantity", header: "기존수량" },
-        { accessorKey: "quantity", header: "조정수량" },
+        {
+            accessorKey: "existingQuantity",
+            header: "기존수량",
+            cell: (info: any) => String(info.getValue() ?? "")
+        },
+        {
+            accessorKey: "quantity",
+            header: "조정수량",
+            cell: (info: any) => String(info.getValue() ?? "")
+        },
         { accessorKey: "manager", header: "담당자" },
         { accessorKey: "reason", header: "사유" },
     ];

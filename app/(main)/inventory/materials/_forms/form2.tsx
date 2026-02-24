@@ -8,6 +8,7 @@ import { MaterialSchema, MaterialType } from "../types";
 import { fetcher } from "@/libs/fetcher";
 import { usePage } from "../context";
 import useSWR from "swr";
+import { useEffect } from "react";
 
 export default function Form2() {
     const { validate } = useValidation();
@@ -20,16 +21,32 @@ export default function Form2() {
         fetcher.get
     );
 
-    const { control, handleSubmit, watch } = useForm<MaterialType>({
+    const { control, handleSubmit, watch, reset } = useForm<MaterialType>({
         defaultValues: {
-            id: selectedRow?.id || 0,
-            materialName: selectedRow?.materialName || "",
-            materialDivision: selectedRow?.materialDivision || "",
-            standard: selectedRow?.standard || "",
-            manufacturingCompany: selectedRow?.manufacturingCompany || "",
-            unit: selectedRow?.unit || "",
+            id: 0,
+            materialName: "",
+            materialDivision: "",
+            standard: "",
+            manufacturingCompany: "",
+            unit: "",
         },
     });
+
+    // ⭐️ selectedRow가 변경될 때 폼 데이터 리셋
+    useEffect(() => {
+        if (selectedRow) {
+            console.log('selectedRow:', selectedRow);
+            console.log('materialName:', selectedRow.materialName);
+            reset({
+                id: selectedRow.id || 0,
+                materialName: selectedRow.materialName || "",
+                materialDivision: selectedRow.materialDivision || "",
+                standard: selectedRow.standard || "",
+                manufacturingCompany: selectedRow.manufacturingCompany || "",
+                unit: selectedRow.unit || "",
+            });
+        }
+    }, [selectedRow, reset]);
 
     // ⭐️ 실시간 중복 체크 (자기 자신은 제외) - undefined 처리
     const materialName = watch("materialName");
@@ -39,7 +56,7 @@ export default function Form2() {
         (item) =>
             item.id !== selectedRow?.id &&
             item.materialName?.trim() === materialName?.trim() &&
-            item.standard?.trim() === standard?.trim()  // ⭐️ optional chaining
+            item.standard?.trim() === standard?.trim()
     );
 
     const onSubmit = async (data: MaterialType) => {
@@ -49,7 +66,7 @@ export default function Form2() {
                 (item) =>
                     item.id !== selectedRow?.id &&
                     item.materialName?.trim() === data.materialName?.trim() &&
-                    item.standard?.trim() === data.standard?.trim()  // ⭐️ optional chaining
+                    item.standard?.trim() === data.standard?.trim()
             );
 
             if (exists) {
@@ -81,17 +98,7 @@ export default function Form2() {
                     {
                         name: "materialName",
                         label: "자재명",
-                        children: (
-                            <div>
-                                <FormInput />
-                                {/* ⭐️ 중복 경고 메시지 */}
-                                {isDuplicate && materialName && standard && (
-                                    <p className="text-red-500 text-sm mt-1">
-                                        ⚠️ 동일한 자재명과 규격이 이미 존재합니다.
-                                    </p>
-                                )}
-                            </div>
-                        )
+                        children: <FormInput />,  // ⭐️ 단순하게
                     },
                     {
                         name: "materialDivision",
@@ -105,6 +112,18 @@ export default function Form2() {
                     },
                 ]}
             />
+
+            {/* ⭐️ 중복 경고를 별도 행으로 */}
+            {isDuplicate && materialName && standard && (
+                <tr>
+                    <td colSpan={6} className="p-2 bg-red-50">
+                        <p className="text-red-500 text-sm">
+                            ⚠️ 동일한 자재명과 규격이 이미 존재합니다.
+                        </p>
+                    </td>
+                </tr>
+            )}
+
             <FormRowController
                 control={control}
                 fields={[

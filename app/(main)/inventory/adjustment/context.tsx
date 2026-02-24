@@ -46,6 +46,12 @@ export function AdjustmentPageProvider({
   const onSearch = (filterData: any) => {
     console.log("필터 변경:", filterData);
     setClientFilters(filterData.client);
+
+    // ⭐️ 필터가 비어있으면(초기화되면) 선택 초기화
+    if (!filterData.client || Object.keys(filterData.client).length === 0) {
+      setSelectedMaterial(null);
+      setSelectedRow(null);
+    }
   };
 
   const value = {
