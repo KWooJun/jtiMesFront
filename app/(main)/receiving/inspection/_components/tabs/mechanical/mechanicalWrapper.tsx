@@ -6,10 +6,10 @@ import { useAlert } from "@/hooks/useAlert";
 import Asscy from "./asscy";
 import { usePage } from "../../../context";
 import { fetcher } from "@/libs/fetcher";
-import { mutate } from "swr";
 
 interface MechanicalContextType {
     registerSave: (id: string, saveFn: () => Promise<void>) => void;
+    registerMutate: (id: string, mutateFn: () => Promise<void>) => void;
 }
 
 const MechanicalContext = createContext<MechanicalContextType | null>(null);
@@ -26,11 +26,20 @@ export default function MechanicalWrapper({ children }: { children: React.ReactN
     const { showSuccess, showError, showConfirm } = useAlert();
     const { selectedRow } = usePage();
     const [saveFunctions, setSaveFunctions] = useState<Map<string, () => Promise<void>>>(new Map());
+    const [mutateFunctions, setMutateFunctions] = useState<Map<string, () => Promise<void>>>(new Map());
 
     const registerSave = useCallback((id: string, saveFn: () => Promise<void>) => {
         setSaveFunctions(prev => {
             const newMap = new Map(prev);
             newMap.set(id, saveFn);
+            return newMap;
+        });
+    }, []);
+
+    const registerMutate = useCallback((id: string, mutateFn: () => Promise<void>) => {
+        setMutateFunctions(prev => {
+            const newMap = new Map(prev);
+            newMap.set(id, mutateFn);
             return newMap;
         });
     }, []);
@@ -60,13 +69,9 @@ export default function MechanicalWrapper({ children }: { children: React.ReactN
 
             showSuccess("기계적 검사가 삭제되었습니다.");
 
-            // 모든 mechanical 관련 데이터 새로고침
-            await Promise.all([
-                mutate(`/api/receiving/inspection/mechanical?id=${selectedRow.id}`),
-                mutate(`/api/receiving/inspection/mechanical/brush?id=${selectedRow.id}`),
-                mutate(`/api/receiving/inspection/mechanical/ASSCYClearance?id=${selectedRow.id}`),
-                mutate(`/api/receiving/inspection/mechanical/clearance?id=${selectedRow.id}`),
-            ]);
+            // 등록된 모든 mutate 함수 호출
+            const promises = Array.from(mutateFunctions.values()).map(fn => fn());
+            await Promise.all(promises);
         } catch (error) {
             console.error("삭제 오류:", error);
             showError("기계적 검사 삭제에 실패했습니다.");
@@ -74,7 +79,7 @@ export default function MechanicalWrapper({ children }: { children: React.ReactN
     };
 
     return (
-        <MechanicalContext.Provider value={{ registerSave }}>
+        <MechanicalContext.Provider value={{ registerSave, registerMutate }}>
             <div className="space-y-4 min-h-[800px]">
                 <div className="flex justify-end gap-2 mb-2">
                     <MyButton variant="danger" onClick={handleDelete} disabled={!selectedRow?.id}>
