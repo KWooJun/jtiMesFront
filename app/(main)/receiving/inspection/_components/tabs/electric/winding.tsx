@@ -193,11 +193,25 @@ export default function Winding() {
         header: "권선저항",
         columns: formData.resultList.map((item: any, index: number) => ({
           accessorKey: `result_${item.order}`,
-          header: `권선 ${item.order}`,
+          header: () => (
+              <div className="border border-gray-300 rounded">
+                <MySelect
+                    value={formData.resultList[index].windingResistance}
+                    onChange={(value) => {
+                      const actualValue = typeof value === 'object' && value?.target?.value
+                          ? value.target.value
+                          : value;
+                      handleResultChange(item.order, "windingResistance", actualValue);
+                    }}
+                    options={WINDING_RESISTANCE_OPTIONS}
+                    placeholder="선택"
+                />
+              </div>
+          ),
           cell: (row: any) => {
             return (
                 <div className="space-y-2">
-                  <div className="w-full">
+                  <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.resultList[index].windingResistance}
                         onChange={(value) => {
@@ -216,10 +230,10 @@ export default function Winding() {
                         step="0.01"
                         value={formData.resultList[index].result || 0}
                         onChange={(e) => handleResultChange(item.order, "result", e.target.value)}
-                        className="flex-1 px-2 py-1 focus:outline-none bg-transparent"
+                        className="flex-1 px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         placeholder="측정값"
                     />
-                    <div style={{ width: '60px' }}>
+                    <div style={{ width: '60px' }} className="border border-gray-300 rounded">
                       <MySelect
                           value={formData.resultList[index].unit}
                           onChange={(value) => {
@@ -243,7 +257,7 @@ export default function Winding() {
         accessorKey: "testMethod",
         header: "시험방법",
         cell: (row: any) => (
-            <div className="w-full">
+            <div className="w-full border border-gray-300 rounded">
               <MySelect
                   value={formData.testMethod}
                   onChange={(value) => {
@@ -262,7 +276,7 @@ export default function Winding() {
         accessorKey: "allowableLimit",
         header: "허용한도",
         cell: (row: any) => (
-            <div className="w-full">
+            <div className="w-full border border-gray-300 rounded">
               <MySelect
                   value={formData.allowableLimit}
                   onChange={(value) => {
@@ -281,7 +295,7 @@ export default function Winding() {
         accessorKey: "testResult",
         header: "시험결과",
         cell: (row: any) => (
-            <div className="w-full">
+            <div className="w-full border border-gray-300 rounded">
               <MySelect
                   value={formData.testResult}
                   onChange={(value) => {

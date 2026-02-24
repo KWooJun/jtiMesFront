@@ -225,7 +225,7 @@ export default function Spacing() {
                                         step="0.01"
                                         value={resultItem?.result ?? 0}
                                         onChange={(e) => handleResultChange(divisionIndex, i + 1, "result", e.target.value)}
-                                        className="w-full px-1 py-1 focus:outline-none bg-transparent text-sm"
+                                        className="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:border-blue-500 text-sm"
                                     />
                                 );
                             },
@@ -235,7 +235,7 @@ export default function Spacing() {
                         accessorKey: "testMethod",
                         header: "시험방법",
                         cell: () => (
-                            <div className="w-full">
+                            <div className="w-full border border-gray-300 rounded">
                                 <MySelect
                                     value={divisionData.resultList[0]?.testMethod || ""}
                                     onChange={(value) => {
@@ -248,7 +248,7 @@ export default function Spacing() {
                                                 ...item,
                                                 resultList: item.resultList.map((r: SpacingResultItem) => ({
                                                     ...r,
-                                                    testMethod: String(actualValue) // String으로 명시적 변환
+                                                    testMethod: String(actualValue)
                                                 })),
                                             };
                                         }));
@@ -263,7 +263,7 @@ export default function Spacing() {
                         accessorKey: "allowableLimit",
                         header: "허용한도",
                         cell: () => (
-                            <div className="w-full">
+                            <div className="w-full border border-gray-300 rounded">
                                 <MySelect
                                     value={divisionData.resultList[0]?.allowableLimit || ""}
                                     onChange={(value) => {
@@ -276,7 +276,7 @@ export default function Spacing() {
                                                 ...item,
                                                 resultList: item.resultList.map((r: SpacingResultItem) => ({
                                                     ...r,
-                                                    allowableLimit: String(actualValue) // String으로 명시적 변환
+                                                    allowableLimit: String(actualValue)
                                                 })),
                                             };
                                         }));
@@ -291,7 +291,7 @@ export default function Spacing() {
                         accessorKey: "testResult",
                         header: "시험결과",
                         cell: () => (
-                            <div className="w-full">
+                            <div className="w-full border border-gray-300 rounded">
                                 <MySelect
                                     value={divisionData.resultList[0]?.testResult || ""}
                                     onChange={(value) => {
@@ -304,7 +304,7 @@ export default function Spacing() {
                                                 ...item,
                                                 resultList: item.resultList.map((r: SpacingResultItem) => ({
                                                     ...r,
-                                                    testResult: String(actualValue) // String으로 명시적 변환
+                                                    testResult: String(actualValue)
                                                 })),
                                             };
                                         }));

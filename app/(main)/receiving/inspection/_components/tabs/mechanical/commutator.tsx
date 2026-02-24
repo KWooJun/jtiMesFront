@@ -63,27 +63,35 @@ export default function Commutator() {
         fetcher.get,
     );
 
-    const [formData, setFormData] = useState<any>(DEFAULT_FORM_DATA);
-
-    useEffect(() => {
-        // order=0인 데이터 찾기 (Commutator)
+    // useMemo로 초기 formData 계산
+    const initialFormData = useMemo(() => {
         const commutatorData = data && data.length > 0
             ? data.find(d => d.order === 0)
             : null;
 
         if (commutatorData) {
-            setFormData({
+            return {
                 testMethod: commutatorData.testMethod || "",
                 allowableLimit: commutatorData.allowableLimit || "",
                 testResult: commutatorData.testResult || "",
                 min90: commutatorData.min90 || 0,
                 max180: commutatorData.max180 || 0,
                 avg270: commutatorData.avg270 || 0,
-            });
-        } else {
-            setFormData(DEFAULT_FORM_DATA);
+            };
         }
+        return DEFAULT_FORM_DATA;
     }, [data]);
+
+    const [formData, setFormData] = useState<any>(DEFAULT_FORM_DATA);
+
+    // data가 변경될 때만 formData 업데이트
+    useEffect(() => {
+        const newFormData = initialFormData;
+        // 실제로 변경된 경우에만 setState 호출
+        if (JSON.stringify(formData) !== JSON.stringify(newFormData)) {
+            setFormData(newFormData);
+        }
+    }, [initialFormData]); // formData를 의존성에서 제거
 
     useEffect(() => {
         if (selectedRow?.id) {
@@ -106,7 +114,7 @@ export default function Commutator() {
     const handleSave = useCallback(async () => {
         if (!selectedRow?.id) {
             showError("입고 정보를 먼저 선택해주세요.");
-            throw new Error("No selected row");
+            return; // throw 대신 return
         }
 
         // order=0인 데이터 찾기
@@ -116,9 +124,9 @@ export default function Commutator() {
 
         const payload: any = {
             storeId: selectedRow.id,
-            testMethod: formData.testMethod,
-            allowableLimit: formData.allowableLimit,
-            testResult: formData.testResult,
+            testMethod: formData.testMethod || "",
+            allowableLimit: formData.allowableLimit || "",
+            testResult: formData.testResult || "",
             min90: Number(formData.min90) || 0,
             max180: Number(formData.max180) || 0,
             avg270: Number(formData.avg270) || 0,
@@ -170,7 +178,7 @@ export default function Commutator() {
                             step="0.0001"
                             value={formData.min90}
                             onChange={(e) => handleChange("min90", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         />
                     ),
                 },
@@ -183,7 +191,7 @@ export default function Commutator() {
                             step="0.0001"
                             value={formData.max180}
                             onChange={(e) => handleChange("max180", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         />
                     ),
                 },
@@ -196,7 +204,7 @@ export default function Commutator() {
                             step="0.0001"
                             value={formData.avg270}
                             onChange={(e) => handleChange("avg270", e.target.value)}
-                            className="w-full px-2 py-1 focus:outline-none bg-transparent"
+                            className="w-full px-2 py-1 focus:outline-none bg-transparent border border-gray-300 rounded"
                         />
                     ),
                 },
@@ -206,7 +214,7 @@ export default function Commutator() {
             accessorKey: "testMethod",
             header: "시험방법",
             cell: () => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.testMethod}
                         onChange={(value) => {
@@ -225,7 +233,7 @@ export default function Commutator() {
             accessorKey: "allowableLimit",
             header: "허용한도",
             cell: () => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.allowableLimit}
                         onChange={(value) => {
@@ -244,7 +252,7 @@ export default function Commutator() {
             accessorKey: "testResult",
             header: "시험결과",
             cell: () => (
-                <div className="w-full">
+                <div className="w-full border border-gray-300 rounded">
                     <MySelect
                         value={formData.testResult}
                         onChange={(value) => {
