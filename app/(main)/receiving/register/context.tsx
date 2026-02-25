@@ -14,7 +14,9 @@ interface ContextType {
   setFacetedValues: Dispatch<SetStateAction<any>>;
   onSearch: (filterData: any) => void;
   refreshData: () => void;
+  refreshCharts: () => void; // ⭐️ 차트 새로고침 추가
   triggerRefresh: number;
+  chartTriggerRefresh: number; // ⭐️ 차트 전용 트리거 추가
   selectedRow: any;
   setSelectedRow: Dispatch<SetStateAction<any>>;
   mutateData: (() => void) | null;
@@ -28,6 +30,7 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
   const [clientFilters, setClientFilters] = useState({});
   const [facetedValues, setFacetedValues] = useState({});
   const [triggerRefresh, setTriggerRefresh] = useState(0);
+  const [chartTriggerRefresh, setChartTriggerRefresh] = useState(0); // ⭐️ 차트 트리거
   const [mutateData, setMutateData] = useState<(() => void) | null>(null);
 
   const refreshData = () => {
@@ -35,6 +38,11 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
     if (mutateData) {
       mutateData();
     }
+  };
+
+  // ⭐️ 차트만 새로고침하는 함수
+  const refreshCharts = () => {
+    setChartTriggerRefresh(prev => prev + 1);
   };
 
   const onSearch = (filterData: any) => {
@@ -53,7 +61,9 @@ export function ContextProvider({ children }: { children: React.ReactNode }) {
     clientFilters,
     facetedValues,
     refreshData,
+    refreshCharts, // ⭐️ 추가
     triggerRefresh,
+    chartTriggerRefresh, // ⭐️ 추가
     setFacetedValues,
     onSearch,
     selectedRow,

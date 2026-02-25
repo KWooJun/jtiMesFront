@@ -27,7 +27,7 @@ const STORE_DIVISION_OPTIONS = [
 
 export default function Form1() {
     const { showSuccess, showError } = useAlert();
-    const { refreshData } = usePage();
+    const { refreshData, refreshCharts } = usePage(); // ⭐️ refreshCharts 추가
     const router = useRouter();
 
     const { control, handleSubmit } = useForm<ReceivingType>({
@@ -57,7 +57,8 @@ export default function Form1() {
 
             await fetcher.post(`/api/receiving/register`, submitData);
             showSuccess("입고정보가 성공적으로 등록되었습니다.");
-            refreshData(); // ← 데이터 새로고침
+            refreshData(); // 테이블 새로고침
+            refreshCharts(); // ⭐️ 차트 새로고침
             router.back();
         } catch (error) {
             console.error("등록 에러:", error);
