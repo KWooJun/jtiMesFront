@@ -19,7 +19,7 @@ export default function Table() {
             accessorKey: "id",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -27,7 +27,7 @@ export default function Table() {
             accessorKey: "productId",
             header: "제품PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productId}</span>
+                <span className="flex justify-center">{row.original.productId || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -35,28 +35,28 @@ export default function Table() {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             ),
         },
         {
             accessorKey: "storeDate",
             header: "입고일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.storeDate}</span>
+                <span className="flex justify-center">{row.original.storeDate || "-"}</span>
             ),
             filterFn: (row: any, columnId: string, value: any) => {
                 const cellValue = row.getValue(columnId);
@@ -72,28 +72,28 @@ export default function Table() {
             accessorKey: "expectedDeliveryDate",
             header: "납품예정일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.expectedDeliveryDate} </span>
+                <span className="flex justify-center">{row.original.expectedDeliveryDate || "-"} </span>
             ),
         },
         {
             accessorKey: "dday",
             header: "진행일(D)",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.dday} </span>
+                <span className="flex justify-center">{row.original.dday || "-"} </span>
             ),
         },
         {
             accessorKey: "userName",
             header: "담당자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.userName} </span>
+                <span className="flex justify-center">{row.original.userName || "-"} </span>
             ),
         },
         {
             accessorKey: "status",
             header: "진행현황",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.status} </span>
+                <span className="flex justify-center">{row.original.status || "-"} </span>
             ),
         }
     ];

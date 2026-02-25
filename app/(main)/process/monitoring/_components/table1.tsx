@@ -19,42 +19,42 @@ export default function Table() {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             ),
         },
         {
             accessorKey: "companyName",
             header: "외주업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.companyName}</span>
+                <span className="flex justify-center">{row.original.companyName || "-"}</span>
             ),
         },
         {
             accessorKey: "status",
             header: "작업현황",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.status}</span>
+                <span className="flex justify-center">{row.original.status || "-"}</span>
             ),
         },
         {
             accessorKey: "completeDate",
             header: "작업완료일자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.completeDate} </span>
+                <span className="flex justify-center">{row.original.completeDate || "-"} </span>
             ),
         },
     ];

@@ -19,7 +19,7 @@ export default function Table() {
             accessorKey: "id",
             header: "SOP_PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -27,14 +27,14 @@ export default function Table() {
             accessorKey: "workName",
             header: "SOP 명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workName}</span>
+                <span className="flex justify-center">{row.original.workName || "-"}</span>
             ),
         },
         {
             accessorKey: "workContent",
             header: "SOP 내용",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workContent}</span>
+                <span className="flex justify-center">{row.original.workContent || "-"}</span>
             ),
         },
         {
@@ -103,21 +103,21 @@ export default function Table() {
             accessorKey: "revisionDate",
             header: "개정일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.revisionDate}</span>
+                <span className="flex justify-center">{row.original.revisionDate || "-"}</span>
             ),
         },
         {
             accessorKey: "status",
             header: "상태",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.status}</span>
+                <span className="flex justify-center">{row.original.status || "-"}</span>
             ),
         },
         {
             accessorKey: "remark",
             header: "비고",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.remark} </span>
+                <span className="flex justify-center">{row.original.remark || "-"} </span>
             ),
         }
     ];

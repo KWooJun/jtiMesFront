@@ -23,7 +23,7 @@ export default function Table() {
       header: "사용자 ID",
       cell: ({ row }: any) => (
         <span className="flex justify-center">
-          {row.original.userEmail?.split("@")[0]}
+          {row.original.userEmail?.split("@")[0] || "-"}
         </span>
       ),
     },
@@ -31,7 +31,7 @@ export default function Table() {
       accessorKey: "userName",
       header: "성명",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.userName}</span>
+        <span className="flex justify-center">{row.original.userName || "-"}</span>
       ),
     },
     {
