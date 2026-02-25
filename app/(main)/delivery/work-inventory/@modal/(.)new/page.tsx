@@ -15,7 +15,7 @@ import { workInventorySchema, WorkInventoryType } from "../../types";
 export default function NewWorkInventoryModal() {
   const router = useRouter();
   const { setSelectedRow } = useWorkInventoryPage();
-  const { showSuccess, showError } = useAlert();
+  const { showSuccess, showError, showWarning } = useAlert();
 
   const { control, handleSubmit, setValue } = useForm<WorkInventoryType>({
     resolver: zodResolver(workInventorySchema),
@@ -54,7 +54,7 @@ export default function NewWorkInventoryModal() {
         .filter(Boolean)
         .join(", ");
     if (messages) {
-      showError(`${messages}(을)를 확인해주세요`);
+      showWarning(`${messages}(을)를 확인해주세요`);
     }
   };
 
