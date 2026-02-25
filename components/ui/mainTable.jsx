@@ -126,7 +126,7 @@ export default function MainTable({
           root: container,
           threshold: 0.1,
           rootMargin: "100px",
-        }
+        },
       );
 
       observer.observe(triggerRowRef.current);
@@ -171,10 +171,10 @@ export default function MainTable({
     () =>
       Object.entries(filters || {})
         .filter(
-          ([_, value]) => value !== undefined && value !== null && value !== ""
+          ([_, value]) => value !== undefined && value !== null && value !== "",
         )
         .map(([key, value]) => ({ id: key, value })),
-    [filters]
+    [filters],
   );
 
   const hasFilters = Object.keys(filters || {}).length > 0;
@@ -198,7 +198,8 @@ export default function MainTable({
 
       if (startDate && !endDate) return cellDate >= new Date(startDate);
       if (!startDate && endDate) return cellDate <= new Date(endDate);
-      if (startDate && endDate) return cellDate >= new Date(startDate) && cellDate <= new Date(endDate);
+      if (startDate && endDate)
+        return cellDate >= new Date(startDate) && cellDate <= new Date(endDate);
       return true;
     },
   };
@@ -219,7 +220,7 @@ export default function MainTable({
                 facetedValues[column.accessorKey] = Array.from(values.keys())
                   .filter(
                     (value) =>
-                      value !== null && value !== undefined && value !== ""
+                      value !== null && value !== undefined && value !== "",
                   )
                   .sort();
               }
@@ -227,7 +228,7 @@ export default function MainTable({
           } catch (error) {
             console.error(
               `Error getting faceted values for ${column.accessorKey}:`,
-              error
+              error,
             );
           }
         }
@@ -250,9 +251,15 @@ export default function MainTable({
         maxSize:
           col.maxSize ||
           (col.meta?.maxWidth ? parseInt(col.meta.maxWidth) : 500),
+        // cell이 없으면 기본값으로 null/공백 → "-" 처리
+        cell:
+          col.cell ??
+          ((info) => {
+            const val = info.getValue();
+            return val == null || val === "" ? "-" : val;
+          }),
       };
 
-      // 그룹 컬럼의 자식 컬럼들도 재귀적으로 처리
       if (col.columns) {
         processed.columns = col.columns.map(processColumn);
       }
@@ -268,7 +275,7 @@ export default function MainTable({
     data: data || [],
     columns: columnsWithDefaults,
     filterFns,
-    autoResetPageIndex: false,  // 이 줄 추가
+    autoResetPageIndex: false, // 이 줄 추가
     state: {
       grouping,
       expanded: true,
@@ -347,7 +354,7 @@ export default function MainTable({
 
       return height;
     },
-    [rows, expandedRows, subDataKey, subSummaryFn]
+    [rows, expandedRows, subDataKey, subSummaryFn],
   );
 
   const rowVirtualizer = useVirtualizer({
