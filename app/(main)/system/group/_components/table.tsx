@@ -19,7 +19,7 @@ export default function Table() {
             accessorKey: "groupName",
             header: "그룹명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.groupName}</span>
+                <span className="flex justify-center">{row.original.groupName || "-"}</span>
             ),
         },
         {

@@ -19,7 +19,7 @@ export default function Table() {
             accessorKey: "id",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -27,7 +27,7 @@ export default function Table() {
             accessorKey: "productId",
             header: "제품PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productId}</span>
+                <span className="flex justify-center">{row.original.productId || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -35,56 +35,56 @@ export default function Table() {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "marking",
             header: "마킹상태",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.marking}</span>
+                <span className="flex justify-center">{row.original.marking || "-"}</span>
             ),
         },
         {
             accessorKey: "packaging",
             header: "포장상태",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.packaging}</span>
+                <span className="flex justify-center">{row.original.packaging || "-"}</span>
             ),
         },
         {
             accessorKey: "userName",
             header: "담당자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.userName} </span>
+                <span className="flex justify-center">{row.original.userName || "-"} </span>
             ),
         },
         {
             accessorKey: "result",
             header: "분석결과",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.result} </span>
+                <span className="flex justify-center">{row.original.result || "-"} </span>
             ),
         },
         {
             accessorKey: "createdAt",
             header: "등록일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.createdAt} </span>
+                <span className="flex justify-center">{row.original.createdAt || "-"} </span>
             ),
         },
         {
             accessorKey: "detailContent",
             header: "상세내용",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.detailContent} </span>
+                <span className="flex justify-center">{row.original.detailContent || "-"} </span>
             ),
         }
     ];

@@ -58,28 +58,28 @@ export default function Table() {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "workContent",
             header: "작업내용",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workContent}</span>
+                <span className="flex justify-center">{row.original.workContent || "-"}</span>
             ),
         },
         {
             accessorKey: "writerName",
             header: "작성자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.writerName}</span>
+                <span className="flex justify-center">{row.original.writerName || "-"}</span>
             ),
         },
         {
@@ -148,28 +148,28 @@ export default function Table() {
             accessorKey: "storeDate",
             header: "입고일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.storeDate} </span>
+                <span className="flex justify-center">{row.original.storeDate || "-"} </span>
             ),
         },
         {
             accessorKey: "expectedDeliveryDate",
             header: "납품예정일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.expectedDeliveryDate} </span>
+                <span className="flex justify-center">{row.original.expectedDeliveryDate || "-"} </span>
             ),
         },
         {
             accessorKey: "managerName",
             header: "담당자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.managerName} </span>
+                <span className="flex justify-center">{row.original.managerName || "-"} </span>
             ),
         },
         {
             accessorKey: "remark",
             header: "비고",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.remark} </span>
+                <span className="flex justify-center">{row.original.remark || "-"} </span>
             ),
         }
     ];

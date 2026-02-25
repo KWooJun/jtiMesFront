@@ -19,7 +19,7 @@ export default function Table1() {
             accessorKey: "id",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -27,14 +27,14 @@ export default function Table1() {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             ),
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
 
@@ -42,14 +42,14 @@ export default function Table1() {
             accessorKey: "userName",
             header: "담당자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.userName} </span>
+                <span className="flex justify-center">{row.original.userName || "-"} </span>
             ),
         },
         {
             accessorKey: "deliveryDate",
             header: "출고일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.deliveryDate}</span>
+                <span className="flex justify-center">{row.original.deliveryDate || "-"}</span>
             ),
             filterFn: (row: any, columnId: string, value: any) => {
                 const cellValue = row.getValue(columnId);

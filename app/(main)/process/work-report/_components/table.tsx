@@ -19,7 +19,7 @@ export default function Table() {
             accessorKey: "id",
             header: "작업번호",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -27,70 +27,70 @@ export default function Table() {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "workType",
             header: "작업유형",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workType}</span>
+                <span className="flex justify-center">{row.original.workType || "-"}</span>
             ),
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             ),
         },
         {
             accessorKey: "workContent",
             header: "작업내용",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workContent}</span>
+                <span className="flex justify-center">{row.original.workContent || "-"}</span>
             ),
         },
         {
             accessorKey: "state",
             header: "진행현황",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.state} </span>
+                <span className="flex justify-center">{row.original.state || "-"} </span>
             ),
         },
         {
             accessorKey: "workDate",
             header: "작업일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workDate} </span>
+                <span className="flex justify-center">{row.original.workDate || "-"} </span>
             ),
         },
         {
             accessorKey: "startTime",
             header: "시작시간",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.startTime} </span>
+                <span className="flex justify-center">{row.original.startTime || "-"} </span>
             ),
         },
         {
             accessorKey: "endTime",
             header: "종료시간",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.endTime} </span>
+                <span className="flex justify-center">{row.original.endTime || "-"} </span>
             ),
         },
         {
             accessorKey: "managerName",
             header: "담당자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.managerName} </span>
+                <span className="flex justify-center">{row.original.managerName || "-"} </span>
             ),
         }
     ];

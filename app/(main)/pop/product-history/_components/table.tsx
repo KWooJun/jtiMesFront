@@ -29,21 +29,21 @@ export default function Table() {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             )
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             )
         },
         {
             accessorKey: "createdAt",
             header: "최근수리일자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.createdAt}</span>
+                <span className="flex justify-center">{row.original.createdAt || "-"}</span>
             ),
         }
     ];
@@ -87,9 +87,9 @@ export default function Table() {
                             <tbody>
                             {historyData?.map((item: any, index: number) => (
                                 <tr key={item.id || index} className="border-b border-gray-300">
-                                    <td className="border border-gray-300 p-2 text-sm text-center">{item.customerName}</td>
-                                    <td className="border border-gray-300 p-2 text-sm text-center">{item.repairContent}</td>
-                                    <td className="border border-gray-300 p-2 text-sm text-center">{item.createdAt}</td>
+                                    <td className="border border-gray-300 p-2 text-sm text-center">{item.customerName || "-"}</td>
+                                    <td className="border border-gray-300 p-2 text-sm text-center">{item.repairContent || "-"}</td>
+                                    <td className="border border-gray-300 p-2 text-sm text-center">{item.createdAt || "-"}</td>
                                 </tr>
                             ))}
                             {(!historyData || historyData.length === 0) && (
