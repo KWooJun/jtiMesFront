@@ -23,7 +23,7 @@ export default function Table2() {
             accessorKey: "id",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -31,14 +31,14 @@ export default function Table2() {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "storeDate",
             header: "입고일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.storeDate}</span>
+                <span className="flex justify-center">{row.original.storeDate || "-"}</span>
             ),
             meta: { width: 100 }
         },
@@ -46,7 +46,7 @@ export default function Table2() {
             accessorKey: "deliveryDate",
             header: "출고일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.deliveryDate}</span>
+                <span className="flex justify-center">{row.original.deliveryDate || "-"}</span>
             ),
             meta: { width: 100 }
         },
@@ -54,7 +54,7 @@ export default function Table2() {
             accessorKey: "createdAt",
             header: "수리일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.createdAt}</span>
+                <span className="flex justify-center">{row.original.createdAt || "-"}</span>
             ),
             meta: { width: 100 }
         },
@@ -62,7 +62,7 @@ export default function Table2() {
             accessorKey: "repairContent",
             header: "수리내역",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.repairContent}</span>
+                <span className="flex justify-center">{row.original.repairContent || "-"}</span>
             ),
         },
         {

@@ -22,7 +22,7 @@ export default function Table2() {
             accessorKey: "id",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -30,7 +30,7 @@ export default function Table2() {
             accessorKey: "storeId",
             header: "입고 PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.storeId}</span>
+                <span className="flex justify-center">{row.original.storeId || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -38,35 +38,35 @@ export default function Table2() {
             accessorKey: "process",
             header: "공정",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.process}</span>
+                <span className="flex justify-center">{row.original.process || "-"}</span>
             ),
         },
         {
             accessorKey: "status",
             header: "진행현황",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.status}</span>
+                <span className="flex justify-center">{row.original.status || "-"}</span>
             ),
         },
         {
             accessorKey: "managerName",
             header: "담당자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.managerName}</span>
+                <span className="flex justify-center">{row.original.managerName || "-"}</span>
             ),
         },
         {
             accessorKey: "workDate",
             header: "작업일자",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.workDate}</span>
+                <span className="flex justify-center">{row.original.workDate || "-"}</span>
             ),
         },
         {
             accessorKey: "remark",
             header: "비고",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.remark}</span>
+                <span className="flex justify-center">{row.original.remark || "-"}</span>
             ),
         }
     ];

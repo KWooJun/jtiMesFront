@@ -20,7 +20,7 @@ export default function Table1() {
             accessorKey: "id",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id}</span>
+                <span className="flex justify-center">{row.original.id || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -28,28 +28,28 @@ export default function Table1() {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.projectId}</span>
+                <span className="flex justify-center">{row.original.projectId || "-"}</span>
             ),
         },
         {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({row}: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             ),
         },
         {
             accessorKey: "createdAts",
             header: "최근수리일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.createdAts}</span>
+                <span className="flex justify-center">{row.original.createdAts || "-"}</span>
             ),
         }
     ];

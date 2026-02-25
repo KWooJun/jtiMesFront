@@ -20,35 +20,35 @@ export default function Table() {
             accessorKey: "storeDate",
             header: "입고일",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.storeDate}</span>
+                <span className="flex justify-center">{row.original.storeDate || "-"}</span>
             )
         },
         {
             accessorKey: "customerName",
             header: "업체명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.customerName}</span>
+                <span className="flex justify-center">{row.original.customerName || "-"}</span>
             )
         },
         {
             accessorKey: "productName",
             header: "제품명",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.productName}</span>
+                <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
         {
             accessorKey: "status",
             header: "현재공정상태",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.status}</span>
+                <span className="flex justify-center">{row.original.status || "-"}</span>
             ),
         },
         {
             accessorKey: "remark",
             header: "비고",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.remark}</span>
+                <span className="flex justify-center">{row.original.remark || "-"}</span>
             ),
         }
     ];
