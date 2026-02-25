@@ -115,7 +115,11 @@ export default function MySidebar() {
                                     onClick={() => router.push("/")}
                                     className="hover:scale-105 transition cursor-pointer"
                                 >
-                                    <span className="font-bold text-white">제이티아이</span>
+                                    <img
+                                        src="/image/logo.png"
+                                        alt="제이티아이"
+                                        className="h-24 w-auto object-contain"
+                                    />
                                 </button>
                                 <div
                                     className="mt-2 w-12 h-px opacity-50"
