@@ -5,16 +5,15 @@ import {
   Pie,
   PieChart,
   PieLabelRenderProps,
-  PieSectorShapeProps,
-  Sector,
+  Cell,
   ResponsiveContainer,
   Legend,
   Tooltip,
-  Cell,
 } from "recharts";
 import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
-import Spinner from "@/components/ui/spinners";
+import { usePage } from "../context";
+import { useEffect } from "react";
 
 interface DivisionData {
   storeDivision: string;
@@ -62,13 +61,22 @@ const renderCustomizedLabel = ({
 };
 
 export default function DivisionPieChart({
-  beforeDate,
-  afterDate,
-}: DivisionPieChartProps) {
-  const { data, isLoading, error } = useSWR<DivisionData[]>(
-    `/api/receiving/register/division?beforeDate=${beforeDate}&afterDate=${afterDate}`,
-    fetcher.get,
+                                           beforeDate,
+                                           afterDate,
+                                         }: DivisionPieChartProps) {
+  const { chartTriggerRefresh } = usePage(); // ⭐️ chartTriggerRefresh 가져오기
+
+  const { data, isLoading, error, mutate } = useSWR<DivisionData[]>(
+      `/api/receiving/register/division?beforeDate=${beforeDate}&afterDate=${afterDate}`,
+      fetcher.get,
   );
+
+  // ⭐️ chartTriggerRefresh가 변경되면 차트 새로고침
+  useEffect(() => {
+    if (chartTriggerRefresh > 0) {
+      mutate();
+    }
+  }, [chartTriggerRefresh, mutate]);
 
   if (isLoading) return <div>로딩중...</div>;
 

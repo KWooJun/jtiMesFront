@@ -114,7 +114,11 @@ export default function Form2() {
             const submitData = {
                 ...data,
                 id: data.id ? Number(data.id) : undefined,
+                // ⭐️ 외주 목록이 비어있어도 빈 배열로 명시적으로 설정
+                outsourcingList: data.outsourcingList || [],
             };
+
+            console.log("제출 데이터:", submitData); // 디버깅용
 
             if (!validate(RepairPlanWithOutsourcingSchema, submitData)) return;
 

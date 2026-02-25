@@ -6,6 +6,7 @@ import useSWR from "swr";
 import { useRepairPlanPage } from "../context";
 import { RepairPlanListItemType } from "../types";
 import { useEffect, useMemo } from "react";
+import { Row } from "@tanstack/react-table";
 
 export default function RepairPlanTable() {
     const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = useRepairPlanPage();
@@ -58,12 +59,18 @@ export default function RepairPlanTable() {
         }
     }, [data, selectedRow, setSelectedRow]);
 
-    // 테이블 표시용 데이터 가공
+    // 테이블 표시용 데이터 가공 - null/undefined를 "-"로 변환
     const tableData = useMemo(() => {
         if (!data) return [];
 
         return data.map(row => ({
             ...row,
+            projectId: row.projectId || "-",
+            productName: row.productName || "-",
+            userName: row.userName || "-",
+            problem: row.problem || "-",
+            designContent: row.designContent || "-",
+            testDueDate: row.testDueDate || "-",
             hasOutsourcing: row.hasOutsourcing === 1 ? "O" : "X",
             storeDate: row.storeDate || "-",
             expectedDeliveryDate: row.expectedDeliveryDate || "-",
@@ -114,13 +121,17 @@ export default function RepairPlanTable() {
             maxSize: 180
         },
         {
-            accessorKey: "storeDate", // 실제 입고일 컬럼명
+            accessorKey: "storeDate",
             header: "입고일",
-            filterFn: (row, columnId, filterValue) => {
+            size: 100,
+            minSize: 100,
+            maxSize: 180,
+            filterFn: (row: Row<any>, columnId: string, filterValue: any) => {
                 if (filterValue && typeof filterValue === "object" && ("startDate" in filterValue || "endDate" in filterValue)) {
                     const cellValue = row.getValue(columnId);
-                    if (!cellValue) return false;
-                    const cellDate = new Date(cellValue);
+                    // "-" 값은 필터에서 제외
+                    if (!cellValue || cellValue === "-") return false;
+                    const cellDate = new Date(cellValue as string);
                     const { startDate, endDate } = filterValue;
                     if (startDate && !endDate) return cellDate >= new Date(startDate);
                     if (!startDate && endDate) return cellDate <= new Date(endDate);

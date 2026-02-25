@@ -14,7 +14,8 @@ import {
 } from "recharts";
 import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
-import Spinner from "@/components/ui/spinners";
+import { useEffect } from "react";
+import { usePage } from "../context";
 
 interface DivisionData {
   storeDivision: string;
@@ -37,12 +38,20 @@ const COLORS = [
 ];
 
 export default function DivisionBarChart({
-  beforeDate,
-  afterDate,
-}: DivisionBarChartProps) {
-  const url = `/api/receiving/register/division?beforeDate=${beforeDate}&afterDate=${afterDate}`;
+                                           beforeDate,
+                                           afterDate,
+                                         }: DivisionBarChartProps) {
+  const { chartTriggerRefresh } = usePage(); // ⭐️ chartTriggerRefresh 가져오기
 
-  const { data, isLoading, error } = useSWR<DivisionData[]>(url, fetcher.get);
+  const url = `/api/receiving/register/division?beforeDate=${beforeDate}&afterDate=${afterDate}`;
+  const { data, isLoading, error, mutate } = useSWR<DivisionData[]>(url, fetcher.get);
+
+  // ⭐️ chartTriggerRefresh가 변경되면 차트 새로고침
+  useEffect(() => {
+    if (chartTriggerRefresh > 0) {
+      mutate();
+    }
+  }, [chartTriggerRefresh, mutate]);
 
   if (isLoading) return <div>로딩중...</div>;
 
