@@ -15,7 +15,7 @@ import { qualityAnalysisSchema, QualityAnalysisType } from "../../types";
 export default function NewQualityAnalysisModal() {
   const router = useRouter();
   const { setSelectedRow } = useQualityAnalysisPage();
-  const { showSuccess, showError } = useAlert();
+  const { showSuccess, showError, showWarning } = useAlert();
 
   const { control, handleSubmit, setValue } = useForm<QualityAnalysisType>({
     resolver: zodResolver(qualityAnalysisSchema),
@@ -57,7 +57,7 @@ export default function NewQualityAnalysisModal() {
         .filter(Boolean)
         .join(", ");
     if (messages) {
-      showError(`${messages}(을)를 확인해주세요`);
+      showWarning(`${messages}(을)를 확인해주세요`);
     }
   };
 

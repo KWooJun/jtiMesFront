@@ -17,7 +17,7 @@ import { repairHistorySchema, RepairHistoryType } from "../../../types";
 export default function EditRepairHistoryModal() {
     const router = useRouter();
     const { selectedDetailRow, setSelectedDetailRow, selectedStoreId } = useRepairHistoryPage();
-    const { showSuccess, showError } = useAlert();
+    const { showSuccess, showError, showWarning } = useAlert();
     const pendingFilesRef = useRef<Map<number, File>>(new Map());
 
     if (!selectedDetailRow) {
@@ -139,7 +139,7 @@ export default function EditRepairHistoryModal() {
             .filter(Boolean)
             .join(", ");
         if (messages) {
-            showError(`${messages}(을)를 확인해주세요`);
+            showWarning(`${messages}(을)를 확인해주세요`);
         }
     };
 

@@ -17,7 +17,7 @@ import { repairHistorySchema, RepairHistoryType } from "../../types";
 export default function NewRepairHistoryModal() {
   const router = useRouter();
   const { selectedStoreId } = useRepairHistoryPage();
-  const { showSuccess, showError } = useAlert();
+  const { showSuccess, showError, showWarning } = useAlert();
   const pendingFilesRef = useRef<Map<number, File>>(new Map());
 
   const { control, handleSubmit } = useForm<RepairHistoryType>({
@@ -109,7 +109,7 @@ export default function NewRepairHistoryModal() {
         .filter(Boolean)
         .join(", ");
     if (messages) {
-      showError(`${messages}(을)를 확인해주세요`);
+      showWarning(`${messages}(을)를 확인해주세요`);
     }
   };
 
