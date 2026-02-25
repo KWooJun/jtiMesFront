@@ -64,19 +64,25 @@ export default function Form1() {
                     reset({
                         id: selectedRow.id,
                         productName: selectedRow.productName,
-                        problem: selectedRow.problem,
-                        designContent: selectedRow.designContent,
-                        testDueDate: selectedRow.testDueDate,
-                        outsourcingList: outsourcingList || [],
+                        problem: selectedRow.problem || "",
+                        designContent: selectedRow.designContent || "",
+                        testDueDate: selectedRow.testDueDate || "",
+                        outsourcingList: (outsourcingList || []).map(item => ({
+                            ...item,
+                            companyName: item.companyName || "",
+                            expectedDeliveryDate: item.expectedDeliveryDate || "",
+                            reason: item.reason || "",
+                            storeDate: item.storeDate || "",
+                        })),
                     });
                 } catch (error) {
                     console.error("외주 목록 조회 오류:", error);
                     reset({
                         id: selectedRow.id,
                         productName: selectedRow.productName,
-                        problem: selectedRow.problem,
-                        designContent: selectedRow.designContent,
-                        testDueDate: selectedRow.testDueDate,
+                        problem: selectedRow.problem || "",
+                        designContent: selectedRow.designContent || "",
+                        testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: [],
                     });
                 }
@@ -218,9 +224,9 @@ export default function Form1() {
                         <tr className="bg-blue-100">
                             <th className="border border-gray-300 px-4 py-2" style={{width: '30px'}}>No</th>
                             <th className="border border-gray-300 px-4 py-2" style={{width: '100px'}}>업체명</th>
-                            <th className="border border-gray-300 px-4 py-2" style={{width: '100px'}}>납품예정일</th>
-                            <th className="border border-gray-300 px-4 py-2" style={{width: '100px'}}>입고일</th>
                             <th className="border border-gray-300 px-4 py-2" style={{width: '450px'}}>외주사유</th>
+                            <th className="border border-gray-300 px-4 py-2" style={{width: '100px'}}>입고일</th>
+                            <th className="border border-gray-300 px-4 py-2" style={{width: '100px'}}>납품예정일</th>
                             <th className="border border-gray-300 px-4 py-2" style={{width: '100px'}}>삭제</th>
                         </tr>
                         </thead>
@@ -244,37 +250,10 @@ export default function Form1() {
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
+                                                    value={field.value || ""}
                                                     type="text"
                                                     placeholder="업체명"
                                                     style={{width: '100%', minWidth: '100px', height: '45px', fontSize: '16px'}}
-                                                    className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
-                                                />
-                                            )}
-                                        />
-                                    </td>
-                                    <td className="border border-gray-300 px-2 py-2">
-                                        <Controller
-                                            name={`outsourcingList.${index}.expectedDeliveryDate`}
-                                            control={control}
-                                            render={({ field }) => (
-                                                <input
-                                                    {...field}
-                                                    type="date"
-                                                    style={{width: '100%', minWidth: '200px', height: '45px', fontSize: '16px'}}
-                                                    className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
-                                                />
-                                            )}
-                                        />
-                                    </td>
-                                    <td className="border border-gray-300 px-2 py-2">
-                                        <Controller
-                                            name={`outsourcingList.${index}.storeDate`}
-                                            control={control}
-                                            render={({ field }) => (
-                                                <input
-                                                    {...field}
-                                                    type="date"
-                                                    style={{width: '100%', minWidth: '200px', height: '45px', fontSize: '16px'}}
                                                     className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                                                 />
                                             )}
@@ -287,9 +266,41 @@ export default function Form1() {
                                             render={({ field }) => (
                                                 <input
                                                     {...field}
+                                                    value={field.value || ""}
                                                     type="text"
                                                     placeholder="외주사유"
                                                     style={{width: '100%', minWidth: '350px', height: '45px', fontSize: '16px'}}
+                                                    className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                                                />
+                                            )}
+                                        />
+
+                                    </td>
+                                    <td className="border border-gray-300 px-2 py-2">
+                                        <Controller
+                                            name={`outsourcingList.${index}.storeDate`}
+                                            control={control}
+                                            render={({ field }) => (
+                                                <input
+                                                    {...field}
+                                                    value={field.value || ""}
+                                                    type="date"
+                                                    style={{width: '100%', minWidth: '200px', height: '45px', fontSize: '16px'}}
+                                                    className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+                                                />
+                                            )}
+                                        />
+                                    </td>
+                                    <td className="border border-gray-300 px-2 py-2">
+                                        <Controller
+                                            name={`outsourcingList.${index}.expectedDeliveryDate`}
+                                            control={control}
+                                            render={({ field }) => (
+                                                <input
+                                                    {...field}
+                                                    value={field.value || ""}
+                                                    type="date"
+                                                    style={{width: '100%', minWidth: '200px', height: '45px', fontSize: '16px'}}
                                                     className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                                                 />
                                             )}
