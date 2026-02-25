@@ -11,7 +11,7 @@ interface FormProps {
     setValue: UseFormSetValue<any>;
 }
 
-export default function Form1({ control, setValue }: FormProps) {
+export default function Form2({ control, setValue }: FormProps) {
     const { data: users, isLoading: userLoading } = useSWR('/api/system/user', fetcher.get);
     const { data: products, isLoading: productLoading } = useSWR('/api/master-data/product', fetcher.get);
     const { data: workContents, isLoading: workContentLoading } = useSWR('/api/master-data/common-code/workContent', fetcher.get);

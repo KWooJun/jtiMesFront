@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,20 +18,17 @@ export default function EditSopModal() {
     const router = useRouter();
     const { selectedRow, setSelectedRow } = useSopPage();
     const { showSuccess, showError } = useAlert();
+    const pendingFilesRef = useRef<Map<number, File>>(new Map());
 
-    const fileNameList = Array.isArray(selectedRow.fileNameList)
-        ? selectedRow.fileNameList
-        : [];
-    const fileIdList = Array.isArray(selectedRow.fileIdList)
-        ? selectedRow.fileIdList
-        : [];
+    const fileNameList = Array.isArray(selectedRow.fileNameList) ? selectedRow.fileNameList : [];
+    const fileIdList = Array.isArray(selectedRow.fileIdList) ? selectedRow.fileIdList : [];
 
-    const initialFiles = fileNameList.map((name, idx) => ({
+    const initialFiles = fileNameList.map((name: string, idx: number) => ({
         fileId: fileIdList[idx] || null,
         fileName: name,
     }));
 
-    const { control, handleSubmit, getValues } = useForm<SopType>({
+    const { control, handleSubmit } = useForm<SopType>({
         resolver: zodResolver(sopSchema),
         defaultValues: {
             id: selectedRow.id || 0,
@@ -60,36 +58,55 @@ export default function EditSopModal() {
         });
     };
 
-    const handleRemoveFile = async (index: number) => {
-        const currentFiles = getValues("files") || [];
-        const fileId = currentFiles[index]?.fileId;
-        if (fileId) {
-            try {
-                await fetcher.delete(`/api/process/sop-file/${fileId}`);
-                showSuccess("파일이 삭제되었습니다.");
-            } catch (error) {
-                console.error("파일 삭제 오류:", error);
-                showError("파일 삭제에 실패했습니다.");
-                return;
-            }
-        }
+    const handleRemoveFile = (index: number) => {
+        pendingFilesRef.current.delete(index);
         remove(index);
+    };
+
+    const uploadFile = async (file: File): Promise<number> => {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch("/api/process/sop-file", {
+            method: "POST",
+            body: formData,
+        });
+
+        if (!response.ok) throw new Error("파일 업로드 실패");
+        const result = await response.json();
+        return result.id;
     };
 
     const onSubmit = async (data: SopType) => {
         try {
-            const currentFiles = getValues("files") || [];
-            const validFileIds = currentFiles
-                .map((file: any) => file.fileId)
-                .filter(Boolean);
+            // 1. 새 파일들 업로드하여 ID 수집
+            const newFileIds: number[] = [];
+            for (const [, file] of pendingFilesRef.current) {
+                const id = await uploadFile(file);
+                newFileIds.push(id);
+            }
+
+            // 2. 유지할 기존 파일 ID
+            const keepFileIds = data.files
+                ?.filter(f => f.fileId)
+                .map(f => f.fileId) || [];
+
+            // 3. 전체 파일 ID = 기존 유지 + 새로 업로드
+            const allFileIds = [...keepFileIds, ...newFileIds];
 
             const submitData = {
-                ...data,
-                fileIds: validFileIds,
-                files: undefined,
+                id: data.id,
+                workName: data.workName,
+                workContent: data.workContent,
+                version: data.version,
+                revisionDate: data.revisionDate,
+                status: data.status,
+                remark: data.remark,
+                fileIds: allFileIds,
+                keepFileIds,
             };
 
-            console.log("submitData:", submitData);
+            console.log("전송 데이터:", JSON.stringify(submitData, null, 2));
 
             const result = await fetcher.post("/api/process/sop", submitData);
             console.log("표준운영절차 수정 성공:", result);
@@ -141,7 +158,16 @@ export default function EditSopModal() {
                                 삭제
                             </MyButton>
                         </div>
-                        <Form3 control={control} index={index} />
+                        <Form3
+                            control={control}
+                            index={index}
+                            onFileSelect={(file) => {
+                                pendingFilesRef.current.set(index, file);
+                            }}
+                            onFileRemove={() => {
+                                pendingFilesRef.current.delete(index);
+                            }}
+                        />
                     </div>
                 ))}
 
