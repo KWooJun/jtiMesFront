@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
 import MyModal from "@/components/ui/myModal";
@@ -18,16 +19,12 @@ export default function EditWorkPlanModal() {
     const { selectedRow, setSelectedRow } = useWorkPlanPage();
     const { showSuccess, showError } = useAlert();
     const { validate } = useValidation();
+    const pendingFilesRef = useRef<Map<number, File>>(new Map());
 
-    // 기존 파일 정보 파싱
-    const fileNameList = Array.isArray(selectedRow.fileNameList)
-        ? selectedRow.fileNameList
-        : [];
-    const fileIdList = Array.isArray(selectedRow.fileIdList)
-        ? selectedRow.fileIdList
-        : [];
+    const fileNameList = Array.isArray(selectedRow.fileNameList) ? selectedRow.fileNameList : [];
+    const fileIdList = Array.isArray(selectedRow.fileIdList) ? selectedRow.fileIdList : [];
 
-    const initialFiles = fileNameList.map((name, idx) => ({
+    const initialFiles = fileNameList.map((name: string, idx: number) => ({
         fileId: fileIdList[idx] || null,
         fileName: name,
     }));
@@ -60,39 +57,55 @@ export default function EditWorkPlanModal() {
         });
     };
 
-    const handleRemoveFile = async (index: number) => {
-        const fileId = fields[index].fileId;
-        // 기존 파일이면 서버에서 삭제
-        if (fileId) {
-            try {
-                await fetcher.delete(`/api/process/work-plan-file/${fileId}`);
-                showSuccess("파일이 삭제되었습니다.");
-            } catch (error) {
-                console.error("파일 삭제 오류:", error);
-                showError("파일 삭제에 실패했습니다.");
-                return; // 삭제 실패 시 배열에서 제거하지 않음
-            }
-        }
-
-        // 배열에서 제거
+    const handleRemoveFile = (index: number) => {
+        pendingFilesRef.current.delete(index);
         remove(index);
+    };
+
+    const uploadFile = async (file: File): Promise<number> => {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch("/api/process/work-plan-file", {
+            method: "POST",
+            body: formData,
+        });
+
+        if (!response.ok) throw new Error("파일 업로드 실패");
+        const result = await response.json();
+        return result.id;
     };
 
     const onSubmit = async (data: WorkPlanType) => {
         try {
-            if (!validate(workPlanSchema, data)) {
-                return;
+            if (!validate(workPlanSchema, data)) return;
+
+            // 1. 새 파일들 업로드하여 ID 수집
+            const newFileIds: number[] = [];
+            for (const [, file] of pendingFilesRef.current) {
+                const id = await uploadFile(file);
+                newFileIds.push(id);
             }
 
-            const fileIds = data.files
-                ?.filter(file => file.fileId)
-                .map(file => file.fileId) || [];
+            // 2. 유지할 기존 파일 ID
+            const keepFileIds = data.files
+                ?.filter(f => f.fileId)
+                .map(f => f.fileId) || [];
+
+            // 3. 전체 파일 ID = 기존 유지 + 새로 업로드
+            const allFileIds = [...keepFileIds, ...newFileIds];
 
             const submitData = {
-                ...data,
-                fileIds,
-                files: undefined,
+                id: data.id,
+                productId: data.productId,
+                workContent: data.workContent,
+                managerId: data.managerId,
+                remark: data.remark,
+                fileIds: allFileIds,
+                keepFileIds,
             };
+
+            console.log("전송 데이터:", JSON.stringify(submitData, null, 2));
 
             const result = await fetcher.post("/api/process/work-plan", submitData);
             console.log("작업계획 수정 성공:", result);
@@ -113,8 +126,12 @@ export default function EditWorkPlanModal() {
 
     return (
         <MyModal isOpen={true} onClose={handleClose} title="작업계획 수정">
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <Form2 control={control} setValue={setValue}/>
+            <form onSubmit={handleSubmit(onSubmit, (errors) => {
+                console.log("=== 폼 검증 에러 ===", errors);
+                const firstError = Object.values(errors)[0] as any;
+                if (firstError?.message) showError(firstError.message);
+            })}>
+                <Form2 control={control} setValue={setValue} />
 
                 <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
                     <span className="text-sm font-semibold">파일 정보</span>
@@ -134,7 +151,16 @@ export default function EditWorkPlanModal() {
                                 삭제
                             </MyButton>
                         </div>
-                        <Form3 control={control} index={index} />
+                        <Form3
+                            control={control}
+                            index={index}
+                            onFileSelect={(file) => {
+                                pendingFilesRef.current.set(index, file);
+                            }}
+                            onFileRemove={() => {
+                                pendingFilesRef.current.delete(index);
+                            }}
+                        />
                     </div>
                 ))}
 

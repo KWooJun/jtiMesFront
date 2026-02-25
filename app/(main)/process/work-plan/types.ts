@@ -1,8 +1,9 @@
 import z from "zod";
 
 const fileSchema = z.object({
-    fileId: z.number().optional(),
+    fileId: z.number().nullable().optional(),
     fileName: z.string().optional(),
+    file: z.any().optional(),
 });
 
 export const workPlanSchema = z.object({

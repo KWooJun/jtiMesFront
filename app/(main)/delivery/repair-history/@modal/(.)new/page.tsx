@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,6 +18,7 @@ export default function NewRepairHistoryModal() {
   const router = useRouter();
   const { selectedStoreId } = useRepairHistoryPage();
   const { showSuccess, showError } = useAlert();
+  const pendingFilesRef = useRef<Map<number, File>>(new Map());
 
   const { control, handleSubmit } = useForm<RepairHistoryType>({
     resolver: zodResolver(repairHistorySchema),
@@ -24,12 +26,7 @@ export default function NewRepairHistoryModal() {
       repairHistoryId: 0,
       repairContent: "",
       createdAt: "",
-      files: [
-        {
-          fileId: undefined,
-          fileName: "",
-        },
-      ],
+      files: [],
     },
   });
 
@@ -44,24 +41,28 @@ export default function NewRepairHistoryModal() {
 
   const handleAddFile = () => {
     append({
-      fileId: undefined,
+      fileId: null,
       fileName: "",
     });
   };
 
-  const handleRemoveFile = async (index: number) => {
-    const fileId = fields[index].fileId;
-    if (fileId) {
-      try {
-        await fetcher.delete(`/api/delivery/repair-history-file/${fileId}`);
-        showSuccess("파일이 삭제되었습니다.");
-      } catch (error) {
-        console.error("파일 삭제 오류:", error);
-        showError("파일 삭제에 실패했습니다.");
-        return;
-      }
-    }
+  const handleRemoveFile = (index: number) => {
+    pendingFilesRef.current.delete(index);
     remove(index);
+  };
+
+  const uploadFile = async (file: File): Promise<number> => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/api/delivery/repair-history-file", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!response.ok) throw new Error("파일 업로드 실패");
+    const result = await response.json();
+    return result.id;
   };
 
   const onSubmit = async (data: RepairHistoryType) => {
@@ -71,14 +72,22 @@ export default function NewRepairHistoryModal() {
         return;
       }
 
-      const validFiles = data.files?.filter((file) => file.fileId) || [];
+      // 1. 새 파일들 업로드하여 ID 수집
+      const fileIds: number[] = [];
+      for (const [, file] of pendingFilesRef.current) {
+        const id = await uploadFile(file);
+        fileIds.push(id);
+      }
 
+      // 2. 데이터 저장
       const submitData = {
         repairHistoryId: selectedStoreId,
         repairContent: data.repairContent,
         createdAt: data.createdAt,
-        fileIds: validFiles.map((file) => file.fileId),
+        fileIds,
       };
+
+      console.log("전송 데이터:", JSON.stringify(submitData, null, 2));
 
       const result = await fetcher.post("/api/delivery/repair-history", submitData);
       console.log("제품수리이력 등록 성공:", result);
@@ -127,13 +136,22 @@ export default function NewRepairHistoryModal() {
                     삭제
                   </MyButton>
                 </div>
-                <Form3 control={control} index={index} />
+                <Form3
+                    control={control}
+                    index={index}
+                    onFileSelect={(file) => {
+                      pendingFilesRef.current.set(index, file);
+                    }}
+                    onFileRemove={() => {
+                      pendingFilesRef.current.delete(index);
+                    }}
+                />
               </div>
           ))}
 
           <span className="flex justify-end mt-4">
-          <MyButton type="submit">저장</MyButton>
-        </span>
+                    <MyButton type="submit">저장</MyButton>
+                </span>
         </form>
       </MyModal>
   );

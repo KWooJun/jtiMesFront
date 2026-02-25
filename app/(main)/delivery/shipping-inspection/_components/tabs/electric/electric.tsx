@@ -18,7 +18,7 @@ import MyButton from "@/components/ui/myButton";
 
 export default function Electric() {
     const { selectedRow } = useInspectionPage();
-    const { showSuccess, showError } = useAlert();
+    const { showSuccess, showError, showConfirm } = useAlert();
 
     const windRef = useRef<WindRef>(null);
     const insulationRef = useRef<InsulationRef>(null);
@@ -69,9 +69,12 @@ export default function Electric() {
         }
 
         try {
+            const confirm = await showConfirm("전기적 검사 결과를 삭제하시겠습니까?");
+            if (!confirm.isConfirmed) return;
+
             await fetcher.delete(`/api/delivery/delivery-inspection/electro/${selectedRow?.id}`);
             showSuccess("전기적 검사 결과가 삭제되었습니다.");
-            await mutate();  // 현재 SWR 키로 다시 fetch
+            await mutate();
         } catch (error) {
             console.error("삭제 에러:", error);
             showError("검사 결과 삭제에 실패했습니다.");

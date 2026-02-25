@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,12 +18,13 @@ export default function NewWorkPlanModal() {
   const router = useRouter();
   const { setSelectedRow } = useWorkPlanPage();
   const { showSuccess, showError } = useAlert();
+  const pendingFilesRef = useRef<Map<number, File>>(new Map());
 
-  const { control, handleSubmit, setValue, formState: { errors } } = useForm<WorkPlanType>({
+  const { control, handleSubmit, setValue } = useForm<WorkPlanType>({
     resolver: zodResolver(workPlanSchema),
     defaultValues: {
       projectId: "",
-      productId: "",      // 추가
+      productId: "",
       productName: "",
       workContent: "",
       managerId: 0,
@@ -42,27 +44,53 @@ export default function NewWorkPlanModal() {
 
   const handleAddFile = () => {
     append({
-      fileId: undefined,
+      fileId: null,
       fileName: "",
     });
   };
 
+  const handleRemoveFile = (index: number) => {
+    pendingFilesRef.current.delete(index);
+    remove(index);
+  };
+
+  const uploadFile = async (file: File): Promise<number> => {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/api/process/work-plan-file", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!response.ok) throw new Error("파일 업로드 실패");
+    const result = await response.json();
+    return result.id;
+  };
+
   const onSubmit = async (data: WorkPlanType) => {
     try {
-      const fileIds = data.files
-          ?.filter(file => file.fileId)
-          .map(file => file.fileId) || [];
+      // 1. 새 파일들 업로드하여 ID 수집
+      const fileIds: number[] = [];
+      for (const [, file] of pendingFilesRef.current) {
+        const id = await uploadFile(file);
+        fileIds.push(id);
+      }
 
+      // 2. 기존 fetcher.post로 데이터 저장
       const submitData = {
-        ...data,
+        productId: data.productId,
+        workContent: data.workContent,
+        managerId: data.managerId,
+        remark: data.remark,
         fileIds,
-        files: undefined,
       };
+
+      console.log("전송 데이터:", JSON.stringify(submitData, null, 2));
 
       const result = await fetcher.post("/api/process/work-plan", submitData);
       console.log("작업계획 등록 성공:", result);
 
-      // mutate 후 최신 데이터에서 해당 row를 찾아서 setSelectedRow
       const freshList = await mutate("/api/process/work-plan");
       const freshRow = freshList?.find((item: any) => item.id === result.id);
       setSelectedRow(freshRow || result);
@@ -77,8 +105,8 @@ export default function NewWorkPlanModal() {
     }
   };
 
-  // zodResolver 검증 실패 시 에러 메시지 표시
   const onError = (formErrors: any) => {
+    console.log("=== 폼 검증 에러 ===", formErrors);
     const firstError = Object.values(formErrors)[0] as any;
     if (firstError?.message) {
       showError(firstError.message);
@@ -103,18 +131,27 @@ export default function NewWorkPlanModal() {
                   <MyButton
                       type="button"
                       variant="danger"
-                      onClick={() => remove(index)}
+                      onClick={() => handleRemoveFile(index)}
                   >
                     삭제
                   </MyButton>
                 </div>
-                <Form3 control={control} index={index} />
+                <Form3
+                    control={control}
+                    index={index}
+                    onFileSelect={(file) => {
+                      pendingFilesRef.current.set(index, file);
+                    }}
+                    onFileRemove={() => {
+                      pendingFilesRef.current.delete(index);
+                    }}
+                />
               </div>
           ))}
 
           <span className="flex justify-end mt-4">
-          <MyButton type="submit">저장</MyButton>
-        </span>
+                    <MyButton type="submit">저장</MyButton>
+                </span>
         </form>
       </MyModal>
   );
