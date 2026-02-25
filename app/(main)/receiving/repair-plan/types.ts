@@ -1,15 +1,15 @@
 import z from "zod";
 
-// 외주 스키마
+// 외주 스키마 - 업체명과 입고일 필수로 변경
 export const OutsourcingSchema = z.object({
   id: z.preprocess(
       (val) => (val === 0 || val === "" || val == null ? undefined : Number(val)),
       z.number().positive().optional()
   ),
-  companyName: z.string().nullable().optional(),
+  companyName: z.string().min(1, { message: "업체명을 입력해주세요" }), // 필수
   expectedDeliveryDate: z.string().nullable().optional(),
   reason: z.string().nullable().optional(),
-  storeDate: z.string().nullable().optional(),
+  storeDate: z.string().min(1, { message: "입고일을 선택해주세요" }), // 필수
 });
 
 // 수리설계 등록용 스키마
