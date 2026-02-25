@@ -149,7 +149,7 @@ export default function Visual() {
         },
         {
           accessorKey: "order1",
-          header: "고정볼트 상태 및 아이마킹\nPole bolt & Base bolt (Eye marking)",
+          header: "고정볼트 상태 및 아이마킹\nPole bolt & Base bolt\n(Eye marking)",
           cell: (row: any) => (
               <MySelect
                   value={row?.order1 || ""}
@@ -304,7 +304,9 @@ export default function Visual() {
             전체 삭제
           </MyButton>
         </div>
-        <SimpleTable columns={columns} data={transformedData} />
+        <div className="overflow-x-auto">
+          <SimpleTable columns={columns} data={transformedData} />
+        </div>
       </div>
   );
 }
