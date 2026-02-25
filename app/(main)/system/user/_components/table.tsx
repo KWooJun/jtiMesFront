@@ -12,15 +12,17 @@ export default function Table() {
     `/api/system/user/user`,
     fetcher.get,
   );
+
   const { selectedRow, setSelectedRow, clientFilters, setFacetedValues } =
     useUserPage();
+
   const columns = [
     {
       accessorKey: "email",
       header: "ID",
       cell: ({ row }: any) => (
         <span className="flex justify-center">
-          {row.original.email?.split("@")[0]}
+          {row.original.email?.split("@")[0] || "-"}
         </span>
       ),
     },
@@ -28,14 +30,16 @@ export default function Table() {
       accessorKey: "userName",
       header: "성명",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.userName}</span>
+        <span className="flex justify-center">
+          {row.original.userName || "-"}
+        </span>
       ),
     },
     {
       accessorKey: "phone",
       header: "연락처",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.phone}</span>
+        <span className="flex justify-center">{row.original.phone || "-"}</span>
       ),
     },
     {
@@ -43,7 +47,7 @@ export default function Table() {
       header: "주민등록번호",
       cell: ({ row }: any) => (
         <span className="flex justify-center">
-          {row.original.socialSecurityNumber}
+          {row.original.socialSecurityNumber || "-"}
         </span>
       ),
     },
@@ -51,7 +55,9 @@ export default function Table() {
       accessorKey: "hireDate",
       header: "입사일",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.hireDate}</span>
+        <span className="flex justify-center">
+          {row.original.hireDate || "-"}
+        </span>
       ),
     },
     {
