@@ -82,10 +82,10 @@ export default function MechanicalWrapper({ children }: { children: React.ReactN
         <MechanicalContext.Provider value={{ registerSave, registerMutate }}>
             <div className="space-y-4 min-h-[800px]">
                 <div className="flex justify-end gap-2 mb-2">
+                    <MyButton onClick={handleSaveAll}>전체 저장</MyButton>
                     <MyButton variant="danger" onClick={handleDelete} disabled={!selectedRow?.id}>
                         삭제
                     </MyButton>
-                    <MyButton onClick={handleSaveAll}>전체 저장</MyButton>
                 </div>
                 {children}
                 <Asscy />
