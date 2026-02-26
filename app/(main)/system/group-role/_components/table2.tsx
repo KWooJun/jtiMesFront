@@ -107,6 +107,7 @@ export default function Table2() {
 
       await fetcher.post("/api/system/group-role", payload);
       await mutate(`/api/system/group-role/${selectedGroup.id}`);
+      await mutate("/api/system/user-role"); // 추가
       showSuccess("그룹권한이 저장되었습니다.");
     } catch (error) {
       console.error("그룹권한 저장 오류:", error);
