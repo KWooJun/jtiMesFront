@@ -44,9 +44,10 @@ export default function EditRepairHistoryModal() {
 
     const { control, handleSubmit } = useForm<RepairHistoryType>({
         resolver: zodResolver(repairHistorySchema),
+        // defaultValues
         defaultValues: {
             id: selectedDetailRow.id || 0,
-            repairHistoryId: selectedDetailRow.repairHistoryId || 0,
+            repairHistoryId: selectedDetailRow.historyId || 0,  // historyId로 변경
             repairContent: selectedDetailRow.repairContent || "",
             createdAt: selectedDetailRow.createdAt || "",
             files: initialFiles.length > 0 ? initialFiles : [],
@@ -119,6 +120,7 @@ export default function EditRepairHistoryModal() {
             const result = await fetcher.post("/api/delivery/repair-history/", submitData);
             console.log("수리이력 수정 성공:", result);
 
+            // mutate 경로
             const freshList = await mutate(`/api/delivery/repair-history/${selectedStoreId}`);
             const freshRow = freshList?.find((item: any) => item.id === result.id);
             setSelectedDetailRow(freshRow || result);

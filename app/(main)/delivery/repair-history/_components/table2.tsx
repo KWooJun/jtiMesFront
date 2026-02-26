@@ -28,6 +28,14 @@ export default function Table2() {
             meta: { hidden: true }
         },
         {
+            accessorKey: "historyId",
+            header: "PK",
+            cell: ({ row }: any) => (
+                <span className="flex justify-center">{row.original.historyId || "-"}</span>
+            ),
+            meta: { hidden: true }
+        },
+        {
             accessorKey: "projectId",
             header: "프로젝트 ID",
             cell: ({ row }: any) => (
@@ -118,9 +126,12 @@ export default function Table2() {
     };
 
     if (!selectedStoreId) {
-        return (
-            <div className="relative flex-1 flex items-center justify-center">
-                <p className="text-gray-500">옆 테이블에서 항목을 선택해주세요.</p>
+        return(
+            <div
+                className="flex items-center justify-center"
+                style={{ height: "100%", minHeight: "400px" }}
+            >
+                <span className="text-gray-500">옆 테이블에서 항목을 선택해주세요.</span>
             </div>
         );
     }

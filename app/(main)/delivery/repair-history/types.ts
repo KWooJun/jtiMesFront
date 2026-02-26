@@ -20,6 +20,7 @@ export const repairHistorySchema = z.object({
     repairContent: z.string({ required_error: "수리내역" })
         .min(1, "수리내역"),
     files: z.array(fileSchema).optional(),
+    historyId: z.number().optional(),
 });
 
 export type RepairHistoryType = z.infer<typeof repairHistorySchema>;
