@@ -17,7 +17,7 @@ export default function Table() {
     unit: "일/EA",
     baseline: 17.1,
     target: 15.0,
-    current: data || 0,
+    current: Number(data) || 0,
     weight: 1,
     remark: "단축률 12% 이상",
   };
