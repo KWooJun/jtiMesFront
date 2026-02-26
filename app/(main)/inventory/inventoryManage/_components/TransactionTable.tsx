@@ -32,7 +32,7 @@ export default function TransactionTable() {
       cell: ({ row }: any) => (
           <span
               className={
-                row.original.division === 1 ? "text-red-500" : "text-blue-500"
+                row.original.division === 1 ? "text-red-500" : "text-blue-600"
               }
           >
           {row.original.division === 1 ? "입고" : "출고"}
