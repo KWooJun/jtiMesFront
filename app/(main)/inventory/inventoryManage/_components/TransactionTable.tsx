@@ -9,13 +9,13 @@ import { useEffect } from "react";
 
 export default function TransactionTable() {
   const { selectedRow, setSelectedRow, selectedMaterial, triggerRefresh } =
-    useTransactionPage();
+      useTransactionPage();
 
   const { data, isLoading, mutate } = useSWR<MaterialTransactionType[]>(
-    selectedMaterial?.id
-      ? `/api/inventory/inventoryManage?materialId=${selectedMaterial.id}`
-      : null,
-    fetcher.get,
+      selectedMaterial?.id
+          ? `/api/inventory/inventoryManage?materialId=${selectedMaterial.id}`
+          : null,
+      fetcher.get,
   );
 
   useEffect(() => {
@@ -30,11 +30,11 @@ export default function TransactionTable() {
       accessorKey: "division",
       header: "구분",
       cell: ({ row }: any) => (
-        <span
-          className={
-            row.original.division === 1 ? "text-red-500" : "text-blue-500"
-          }
-        >
+          <span
+              className={
+                row.original.division === 1 ? "text-red-500" : "text-blue-500"
+              }
+          >
           {row.original.division === 1 ? "입고" : "출고"}
         </span>
       ),
@@ -46,23 +46,23 @@ export default function TransactionTable() {
 
   if (!selectedMaterial) {
     return (
-      <div className="flex items-center justify-center h-64 text-gray-500">
-        자재를 선택하세요
-      </div>
+        <div className="flex items-center justify-center h-64 text-gray-500">
+          자재를 선택하세요
+        </div>
     );
   }
 
   return (
-    <div>
-      <h3 className="text-lg font-semibold mb-2">
-        수불 내역 - {selectedMaterial.materialName}
-      </h3>
-      <MainTable
-        data={data || []}
-        columns={columns}
-        onRowClick={(row: any) => setSelectedRow(row)}
-        selectedRowId={selectedRow?.id}
-      />
-    </div>
+      <div>
+        <h3 className="text-lg font-semibold mb-2">
+          수불 내역 - {selectedMaterial.materialName}
+        </h3>
+        <MainTable
+            data={data || []}
+            columns={columns}
+            onRowClick={(row: any) => setSelectedRow(row)}
+            selectedRowId={selectedRow?.id}
+        />
+      </div>
   );
 }
