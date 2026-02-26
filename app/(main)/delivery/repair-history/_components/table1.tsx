@@ -17,10 +17,10 @@ export default function Table1() {
 
     const columns = [
         {
-            accessorKey: "id",
+            accessorKey: "productId",
             header: "PK",
             cell: ({ row }: any) => (
-                <span className="flex justify-center">{row.original.id || "-"}</span>
+                <span className="flex justify-center">{row.original.productId || "-"}</span>
             ),
             meta: { hidden: true }
         },
@@ -55,9 +55,9 @@ export default function Table1() {
     ];
 
     const handleRowClick = (row: RepairHistoryType) => {
-        console.log("Table1 클릭:", row.id);
+        console.log("Table1 클릭:", row.productId);
         setSelectedRow(row);
-        setSelectedStoreId(row.id);
+        setSelectedStoreId(row.productId);  // id → productId
     };
 
     return (

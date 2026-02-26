@@ -81,7 +81,8 @@ export default function NewRepairHistoryModal() {
 
       // 2. 데이터 저장
       const submitData = {
-        repairHistoryId: selectedStoreId,
+        repairHistoryId: 0,
+        productId: selectedStoreId,  // productId 추가
         repairContent: data.repairContent,
         createdAt: data.createdAt,
         fileIds,

@@ -18,11 +18,10 @@ export default function ActionButtons() {
 
             await fetcher.delete(`/api/delivery/repair-history/${selectedDetailRow?.id}`);
 
-            // selectedRow.id 사용
-            if (selectedRow?.id) {
-                await mutate(`/api/delivery/repair-history/${selectedRow.id}`);
+            // productId로 mutate
+            if (selectedRow?.productId) {
+                await mutate(`/api/delivery/repair-history/${selectedRow.productId}`);
             }
-            await mutate("/api/delivery/repair-history");
 
             setSelectedDetailRow(null);
             showSuccess("제품수리이력이 성공적으로 삭제되었습니다.");
