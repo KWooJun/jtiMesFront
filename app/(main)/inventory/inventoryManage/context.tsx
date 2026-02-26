@@ -7,6 +7,7 @@ import {
   Dispatch,
   SetStateAction,
 } from "react";
+import { MaterialTransactionType } from "./types";
 
 interface TransactionPageContextType {
   selectedRow: any;
@@ -21,6 +22,7 @@ interface TransactionPageContextType {
   facetedValues: any;
   setFacetedValues: Dispatch<SetStateAction<any>>;
   onSearch: (filterData: any) => void;
+  isLatestTransaction: (transaction: MaterialTransactionType, allTransactions: MaterialTransactionType[]) => boolean;
 }
 
 const TransactionPageContext = createContext<TransactionPageContextType | null>(
@@ -50,6 +52,25 @@ export function TransactionPageProvider({
     setSelectedRow(null);
   };
 
+  // 최신 내역인지 확인하는 함수
+  const isLatestTransaction = (
+      transaction: MaterialTransactionType,
+      allTransactions: MaterialTransactionType[]
+  ): boolean => {
+    if (!allTransactions || allTransactions.length === 0) return false;
+    if (!transaction?.id) return false;
+
+    // receiptDate 기준으로 정렬하여 가장 최신 항목 찾기
+    const sortedData = [...allTransactions].sort((a, b) => {
+      const dateA = new Date(a.receiptDate || 0).getTime();
+      const dateB = new Date(b.receiptDate || 0).getTime();
+      return dateB - dateA; // 최신순
+    });
+
+    // 가장 최신 항목의 id와 비교
+    return sortedData[0]?.id === transaction.id;
+  };
+
   const value = {
     selectedRow,
     setSelectedRow,
@@ -63,6 +84,7 @@ export function TransactionPageProvider({
     facetedValues,
     setFacetedValues,
     onSearch,
+    isLatestTransaction,
   };
 
   return (

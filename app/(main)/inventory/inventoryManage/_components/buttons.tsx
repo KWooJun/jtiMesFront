@@ -5,15 +5,41 @@ import Link from "next/link";
 import { useTransactionPage } from "../context";
 import { useAlert } from "@/hooks/useAlert";
 import { fetcher } from "@/libs/fetcher";
+import useSWR from "swr";
+import { MaterialTransactionType } from "../types";
 
 export default function Buttons() {
     const { showSuccess, showError, showConfirm } = useAlert();
-    const { selectedMaterial, selectedRow, setSelectedRow, refreshData } = useTransactionPage();
+    const {
+        selectedMaterial,
+        selectedRow,
+        setSelectedRow,
+        refreshData,
+        isLatestTransaction
+    } = useTransactionPage();
+
+    // 현재 선택된 자재의 수불 내역 가져오기
+    const { data: transactions } = useSWR<MaterialTransactionType[]>(
+        selectedMaterial?.id
+            ? `/api/inventory/inventoryManage?materialId=${selectedMaterial.id}`
+            : null,
+        fetcher.get,
+    );
+
+    // 삭제 가능 여부 확인
+    const canDelete = selectedRow && transactions
+        ? isLatestTransaction(selectedRow, transactions)
+        : false;
 
     const handleDelete = async () => {
         try {
             if (!selectedRow?.id) {
                 showError("삭제할 수불 내역을 선택하세요.");
+                return;
+            }
+
+            if (!canDelete) {
+                showError("최신 수불 내역만 삭제할 수 있습니다.");
                 return;
             }
 
@@ -45,7 +71,7 @@ export default function Buttons() {
             </Link>
             <MyButton
                 variant="danger"
-                disabled={!selectedRow || !selectedMaterial}
+                disabled={!selectedRow || !selectedMaterial || !canDelete}
                 onClick={handleDelete}
             >
                 삭제
