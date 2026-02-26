@@ -84,8 +84,8 @@ export default function Form2({ control, setValue }: FormProps) {
                             >
                                 <option value="">작업내용을 선택하세요</option>
                                 {workContents?.map((item: any) => (
-                                    <option key={item.id} value={item.codeName}>
-                                        {item.codeName}
+                                    <option key={item.id} value={item.code}>
+                                        {item.code}
                                     </option>
                                 ))}
                             </select>
