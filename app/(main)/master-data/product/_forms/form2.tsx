@@ -1,6 +1,7 @@
 "use client";
 
 import { useForm, Controller } from "react-hook-form";
+import { useEffect } from "react";
 import {
   FormTable,
   FormRowController,
@@ -18,14 +19,15 @@ import useSWR from "swr";
 export default function Form2() {
   const { validate } = useValidation();
   const { showSuccess, showError } = useAlert();
-  const { selectedRow, refreshData, closeModal } = useProductPage();
+  const { selectedRow, setSelectedRow, refreshData, closeModal } =
+    useProductPage();
 
-  // ⭐️ 업체명 목록 조회
+  // 업체명 목록 조회
   const { data: customerNames, isLoading: isLoadingCustomers } = useSWR<
     string[]
   >("/api/master-data/product/customer-name", fetcher.get);
 
-  const { control, handleSubmit } = useForm<ProductType>({
+  const { control, handleSubmit, reset } = useForm<ProductType>({
     defaultValues: {
       id: selectedRow?.id || 0,
       productName: selectedRow?.productName || "",
@@ -41,6 +43,24 @@ export default function Form2() {
     },
   });
 
+  useEffect(() => {
+    if (selectedRow) {
+      reset({
+        id: selectedRow?.id || 0,
+        productName: selectedRow?.productName || "",
+        customerName: selectedRow?.customerName || "",
+        departmentName: selectedRow?.departmentName || "",
+        manufacturingCompany: selectedRow?.manufacturingCompany || "",
+        manufacturingDate: selectedRow?.manufacturingDate || 0,
+        serialNumber: selectedRow?.serialNumber || "",
+        ratedCapacity: selectedRow?.ratedCapacity ?? undefined,
+        ratedVoltage: selectedRow?.ratedVoltage ?? undefined,
+        ratedBattle: selectedRow?.ratedBattle ?? undefined,
+        insulationGrade: selectedRow?.insulationGrade || "",
+      });
+    }
+  }, [selectedRow, reset]);
+
   const onSubmit = async (data: ProductType) => {
     try {
       if (!validate(productSchema, data)) {
@@ -48,6 +68,7 @@ export default function Form2() {
       }
       await fetcher.post("/api/master-data/product", data);
       showSuccess("제품이 성공적으로 수정되었습니다.");
+      setSelectedRow({ ...selectedRow, ...data });
       refreshData();
       closeModal?.();
     } catch (error) {
