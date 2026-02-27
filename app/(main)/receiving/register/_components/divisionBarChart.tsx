@@ -29,9 +29,9 @@ interface DivisionBarChartProps {
 
 // 막대별 색상 정의
 const COLORS = [
-  "#0088FE",
-  "#00C49F",
   "#FFBB28",
+  "#00C49F",
+  "#0088FE",
   "#FF8042",
   "#8884d8",
   "#82ca9d",
