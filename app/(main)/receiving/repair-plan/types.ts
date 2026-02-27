@@ -23,6 +23,7 @@ export const RepairPlanWithOutsourcingSchema = z.object({
   designContent: z.string().nullable().optional(),
   testDueDate: z.string().nullable().optional(),
   outsourcingList: z.array(OutsourcingSchema).optional(),
+  workContent: z.string().nullable().optional(),
 });
 
 // 수리설계 조회용 스키마
