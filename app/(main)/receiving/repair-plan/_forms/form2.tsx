@@ -10,6 +10,7 @@ import { useAlert } from "@/hooks/useAlert";
 import { useRepairPlanPage } from "../context";
 import MyButton from "@/components/ui/myButton";
 import { useEffect, useState } from "react";
+import useSWR from "swr";
 
 export default function Form2() {
     const { validate } = useValidation();
@@ -17,6 +18,11 @@ export default function Form2() {
     const { refreshData, closeModal, selectedRow, setSelectedRow } = useRepairPlanPage();
     const [productNames, setProductNames] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+
+    const { data: workContents, isLoading: workContentLoading } = useSWR(
+        "/api/master-data/common-code/workContent",
+        fetcher.get
+    );
 
     const { control, handleSubmit, reset, watch } = useForm<RepairPlanWithOutsourcingType>({
         defaultValues: {
@@ -63,7 +69,6 @@ export default function Form2() {
     // 수정 모드일 때만 데이터 설정
     useEffect(() => {
         if (selectedRow && selectedRow.id) {
-            // 외주 목록 가져오기
             const fetchOutsourcing = async () => {
                 try {
                     const outsourcingList = await fetcher.get<OutsourcingType[]>(
@@ -73,7 +78,7 @@ export default function Form2() {
                         id: selectedRow.id,
                         productName: selectedRow.productName,
                         problem: selectedRow.problem || "",
-                        designContent: selectedRow.designContent || "",
+                        workContent: selectedRow.designContent || "",  // ← 여기
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: (outsourcingList || []).map(item => ({
                             ...item,
@@ -89,7 +94,7 @@ export default function Form2() {
                         id: selectedRow.id,
                         productName: selectedRow.productName,
                         problem: selectedRow.problem || "",
-                        designContent: selectedRow.designContent || "",
+                        workContent: selectedRow.designContent || "",  // ← 여기
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: [],
                     });
@@ -97,12 +102,11 @@ export default function Form2() {
             };
             fetchOutsourcing();
         } else {
-            // 등록 모드: 폼 초기화
             reset({
                 id: undefined,
                 productName: "",
                 problem: "",
-                designContent: "",
+                workContent: "",
                 testDueDate: "",
                 outsourcingList: [],
             });
@@ -111,20 +115,20 @@ export default function Form2() {
 
     const onSubmit = async (data: RepairPlanWithOutsourcingType) => {
         try {
+            const { workContent, ...rest } = data;
             const submitData = {
-                ...data,
+                ...rest,
                 id: data.id ? Number(data.id) : undefined,
-                // ⭐️ 외주 목록이 비어있어도 빈 배열로 명시적으로 설정
+                designContent: workContent,
                 outsourcingList: data.outsourcingList || [],
             };
 
-            console.log("제출 데이터:", submitData); // 디버깅용
+            console.log("제출 데이터:", submitData);
 
             if (!validate(RepairPlanWithOutsourcingSchema, submitData)) return;
 
             const isEdit = !!submitData.id;
 
-            // UPSERT: 등록/수정 모두 POST
             await fetcher.post("/api/receiving/repair-plan", submitData);
 
             showSuccess(isEdit ? "수리설계가 성공적으로 수정되었습니다." : "수리설계가 성공적으로 등록되었습니다.");
@@ -143,7 +147,6 @@ export default function Form2() {
         }
     };
 
-    // 수리설계 테이블 입력 필드 스타일
     const inputStyle = {
         height: '45px',
         fontSize: '16px',
@@ -153,7 +156,6 @@ export default function Form2() {
 
     return (
         <div className="space-y-8">
-            {/* 기본 정보 - FormTable */}
             <FormTable noForm>
                 <FormRowController
                     control={control}
@@ -201,15 +203,36 @@ export default function Form2() {
                             children: <FormInput placeholder="문제점을 입력하세요" style={inputStyle} />
                         },
                         {
-                            name: "designContent",
-                            label: "설계내용",
-                            children: <FormInput placeholder="설계 내용을 입력하세요" style={inputStyle} />
+                            name: "workContent",
+                            label: "작업내용",
+                            children: (
+                                <Controller
+                                    name="workContent"
+                                    control={control}
+                                    render={({ field }) => (
+                                        <select
+                                            {...field}
+                                            disabled={workContentLoading}
+                                            style={inputStyle}
+                                            className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded w-full"
+                                        >
+                                            <option value="">
+                                                {workContentLoading ? "로딩중..." : "작업내용을 선택하세요"}
+                                            </option>
+                                            {workContents?.map((item: any) => (
+                                                <option key={item.id} value={item.code}>
+                                                    {item.code}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    )}
+                                />
+                            ),
                         },
                     ]}
                 />
             </FormTable>
 
-            {/* 외주 목록 - 독립적인 테이블 */}
             <div className="mt-6">
                 <div className="flex justify-between items-center mb-4">
                     <h3 className="text-lg font-semibold">외주 목록</h3>
@@ -334,7 +357,6 @@ export default function Form2() {
                 </div>
             </div>
 
-            {/* 제출 버튼 - 저장만 */}
             <div className="flex justify-end">
                 <MyButton type="button" onClick={handleSubmit(onSubmit)}>
                     저장

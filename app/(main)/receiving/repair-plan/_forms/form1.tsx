@@ -10,6 +10,7 @@ import { useAlert } from "@/hooks/useAlert";
 import { useRepairPlanPage } from "../context";
 import MyButton from "@/components/ui/myButton";
 import { useEffect, useState } from "react";
+import useSWR from "swr";
 
 export default function Form1() {
     const { validate } = useValidation();
@@ -18,12 +19,17 @@ export default function Form1() {
     const [productNames, setProductNames] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(false);
 
+    const { data: workContents, isLoading: workContentLoading } = useSWR(
+        "/api/master-data/common-code/workContent",
+        fetcher.get
+    );
+
     const { control, handleSubmit, reset, watch } = useForm<RepairPlanWithOutsourcingType>({
         defaultValues: {
             id: undefined,
             productName: "",
             problem: "",
-            designContent: "",
+            workContent: "",
             testDueDate: "",
             outsourcingList: [],
         },
@@ -65,7 +71,7 @@ export default function Form1() {
                         id: selectedRow.id,
                         productName: selectedRow.productName,
                         problem: selectedRow.problem || "",
-                        designContent: selectedRow.designContent || "",
+                        workContent: selectedRow.workContent || "",
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: (outsourcingList || []).map(item => ({
                             ...item,
@@ -81,7 +87,7 @@ export default function Form1() {
                         id: selectedRow.id,
                         productName: selectedRow.productName,
                         problem: selectedRow.problem || "",
-                        designContent: selectedRow.designContent || "",
+                        workContent: selectedRow.workContent || "",
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: [],
                     });
@@ -94,7 +100,7 @@ export default function Form1() {
                 id: undefined,
                 productName: "",
                 problem: "",
-                designContent: "",
+                workContent: "",
                 testDueDate: "",
                 outsourcingList: [],
             });
@@ -103,9 +109,11 @@ export default function Form1() {
 
     const onSubmit = async (data: RepairPlanWithOutsourcingType) => {
         try {
+            const { workContent, ...rest } = data;
             const submitData = {
-                ...data,
+                ...rest,
                 id: data.id ? Number(data.id) : undefined,
+                designContent: workContent,
             };
 
             if (!validate(RepairPlanWithOutsourcingSchema, submitData)) return;
@@ -189,9 +197,31 @@ export default function Form1() {
                             children: <FormInput placeholder="문제점을 입력하세요" style={inputStyle} />
                         },
                         {
-                            name: "designContent",
-                            label: "설계내용",
-                            children: <FormInput placeholder="설계 내용을 입력하세요" style={inputStyle} />
+                            name: "workContent",
+                            label: "작업내용",
+                            children: (
+                                <Controller
+                                    name="workContent"
+                                    control={control}
+                                    render={({ field }) => (
+                                        <select
+                                            {...field}
+                                            disabled={workContentLoading}
+                                            style={inputStyle}
+                                            className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded w-full"
+                                        >
+                                            <option value="">
+                                                {workContentLoading ? "로딩중..." : "작업내용을 선택하세요"}
+                                            </option>
+                                            {workContents?.map((item: any) => (
+                                                <option key={item.id} value={item.code}>
+                                                    {item.code}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    )}
+                                />
+                            ),
                         },
                     ]}
                 />
