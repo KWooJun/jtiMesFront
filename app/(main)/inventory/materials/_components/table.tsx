@@ -6,19 +6,20 @@ import useSWR from "swr";
 import { usePage } from "../context";
 import { MaterialType } from "../types";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+  const router = useRouter();
   const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } =
-    usePage(); // ← triggerRefresh 추가
+      usePage();
 
-  const { data, isLoading, mutate } = useSWR<MaterialType[]>( // ← mutate 추가
-    "/api/inventory/materials",
-    fetcher.get,
+  const { data, isLoading, mutate } = useSWR<MaterialType[]>(
+      "/api/inventory/materials",
+      fetcher.get,
   );
 
-  // triggerRefresh가 변경되면 데이터 재조회
   useEffect(() => {
-    mutate(); // ← SWR 캐시 갱신
+    mutate();
   }, [triggerRefresh, mutate]);
 
   const columns = [
@@ -53,9 +54,9 @@ export default function Table() {
       cell: ({ row }: any) => row.original.createdAt || "-",
       filterFn: (row, columnId, filterValue) => {
         if (
-          filterValue &&
-          typeof filterValue === "object" &&
-          ("startDate" in filterValue || "endDate" in filterValue)
+            filterValue &&
+            typeof filterValue === "object" &&
+            ("startDate" in filterValue || "endDate" in filterValue)
         ) {
           const cellValue = row.getValue(columnId);
           if (!cellValue) return false;
@@ -65,7 +66,7 @@ export default function Table() {
           if (!startDate && endDate) return cellDate <= new Date(endDate);
           if (startDate && endDate)
             return (
-              cellDate >= new Date(startDate) && cellDate <= new Date(endDate)
+                cellDate >= new Date(startDate) && cellDate <= new Date(endDate)
             );
           return true;
         }
@@ -74,15 +75,22 @@ export default function Table() {
     },
   ];
 
+  const handleRowDoubleClick = (row: MaterialType) => {
+    if (row.id) {
+      router.push(`/inventory/materials/edit/${row.id}`);
+    }
+  };
+
   console.log("data", data);
   return (
-    <MainTable
-      data={data || []}
-      filters={clientFilters}
-      columns={columns}
-      onRowClick={(row: any) => setSelectedRow(row)}
-      selectedRowId={selectedRow?.id}
-      fitDataRows
-    />
+      <MainTable
+          data={data || []}
+          filters={clientFilters}
+          columns={columns}
+          onRowClick={(row: any) => setSelectedRow(row)}
+          onRowDoubleClick={handleRowDoubleClick}
+          selectedRowId={selectedRow?.id}
+          fitDataRows
+      />
   );
 }

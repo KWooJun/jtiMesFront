@@ -6,8 +6,10 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useRepairHistoryPage } from "../repairHistoryPageContext";
 import { RepairHistoryType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table2() {
+    const router = useRouter();
     const { selectedStoreId, selectedDetailRow, setSelectedDetailRow, clientFilters, setFacetedValues } =
         useRepairHistoryPage();
 
@@ -125,6 +127,12 @@ export default function Table2() {
         setSelectedDetailRow(row);
     };
 
+    const handleRowDoubleClick = (row: RepairHistoryType) => {
+        if (row.id) {
+            router.push(`/delivery/repair-history/edit/${row.id}`);
+        }
+    };
+
     if (!selectedStoreId) {
         return (
             <div
@@ -143,6 +151,7 @@ export default function Table2() {
                 columns={columns}
                 data={data || []}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedDetailRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

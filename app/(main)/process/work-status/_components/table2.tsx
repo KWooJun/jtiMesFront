@@ -6,12 +6,13 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useWorkStatusPage } from "../workStatusPageContext";
 import { WorkStatusType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table2() {
+    const router = useRouter();
     const { selectedStoreId, selectedDetailRow, setSelectedDetailRow, clientFilters, setFacetedValues } =
         useWorkStatusPage();
 
-    // selectedStoreId를 사용 (변경되지 않음)
     const { data, error, isLoading } = useSWR<WorkStatusType[]>(
         selectedStoreId ? `/api/process/work-status/${selectedStoreId}` : null,
         fetcher.get,
@@ -72,7 +73,13 @@ export default function Table2() {
     ];
 
     const handleRowClick = (row: WorkStatusType) => {
-        setSelectedDetailRow(row); // Table2의 선택 행만 변경
+        setSelectedDetailRow(row);
+    };
+
+    const handleRowDoubleClick = (row: WorkStatusType) => {
+        if (row.id) {
+            router.push(`/process/work-status/edit/${row.id}`);
+        }
     };
 
     if (!selectedStoreId) {
@@ -90,6 +97,7 @@ export default function Table2() {
                 columns={columns}
                 data={data || []}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedDetailRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

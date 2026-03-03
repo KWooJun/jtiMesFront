@@ -8,16 +8,18 @@ import { useCommonCodePage } from "../commonCodePageContext";
 import { useEffect } from "react";
 import { TreeDetailType } from "../types";
 import { useHeight } from "@/hooks/useHeight";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+  const router = useRouter();
   const { selectedTree, selectedRow, setSelectedRow, triggerRefresh } =
-    useCommonCodePage(); // ⭐️ triggerRefresh 추가
+      useCommonCodePage();
 
   const { data, isLoading, mutate } = useSWR<TreeDetailType[]>(
-    selectedTree
-      ? `/api/master-data/common-code?categoryId=${selectedTree.masterId}`
-      : null,
-    fetcher.get,
+      selectedTree
+          ? `/api/master-data/common-code?categoryId=${selectedTree.masterId}`
+          : null,
+      fetcher.get,
   );
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function Table() {
       accessorKey: "isActive",
       header: "사용여부",
       cell: ({ getValue }: { getValue: () => number }) =>
-        getValue() === 1 ? "사용" : "미사용",
+          getValue() === 1 ? "사용" : "미사용",
     },
   ];
 
@@ -49,17 +51,24 @@ export default function Table() {
     setSelectedRow(row);
   };
 
+  const handleRowDoubleClick = (row: TreeDetailType) => {
+    if (row.id) {
+      router.push(`/master-data/common-code/edit/${row.id}`);
+    }
+  };
+
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        columns={columns}
-        pageSize={floor}
-        fitDataRows
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            data={data || []}
+            onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
+            selectedRowId={selectedRow?.id}
+            columns={columns}
+            pageSize={floor}
+            fitDataRows
+        />
+      </div>
   );
 }

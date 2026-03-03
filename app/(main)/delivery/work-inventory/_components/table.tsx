@@ -6,8 +6,10 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useWorkInventoryPage } from "../workInventoryPageContext";
 import { WorkInventoryType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+    const router = useRouter();
     const { data, error, isLoading } = useSWR<WorkInventoryType[]>(
         `/api/delivery/work-inventory`,
         fetcher.get,
@@ -102,6 +104,12 @@ export default function Table() {
         setSelectedRow(row);
     };
 
+    const handleRowDoubleClick = (row: WorkInventoryType) => {
+        if (row.id) {
+            router.push(`/delivery/work-inventory/edit/${row.id}`);
+        }
+    };
+
     return (
         <div className="relative flex-1">
             {isLoading && <Spinner />}
@@ -109,6 +117,7 @@ export default function Table() {
                 columns={columns}
                 data={data || []}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

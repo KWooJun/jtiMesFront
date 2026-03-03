@@ -6,16 +6,18 @@ import useSWR from "swr";
 import { useAdjustmentPage } from "../context";
 import { MaterialAdjustmentType } from "../types";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function AdjustmentTable() {
+  const router = useRouter();
   const { selectedRow, setSelectedRow, selectedMaterial, triggerRefresh } =
-    useAdjustmentPage();
+      useAdjustmentPage();
 
   const { data, isLoading, mutate } = useSWR<MaterialAdjustmentType[]>(
-    selectedMaterial?.id
-      ? `/api/inventory/adjustments?materialId=${selectedMaterial.id}`
-      : null,
-    fetcher.get,
+      selectedMaterial?.id
+          ? `/api/inventory/adjustments?materialId=${selectedMaterial.id}`
+          : null,
+      fetcher.get,
   );
 
   useEffect(() => {
@@ -24,12 +26,10 @@ export default function AdjustmentTable() {
     }
   }, [triggerRefresh, selectedMaterial, mutate]);
 
-  // 자재가 변경되면 선택된 행 초기화
   useEffect(() => {
     setSelectedRow(null);
   }, [selectedMaterial, setSelectedRow]);
 
-  // 선택된 행이 목록에 없으면 초기화
   useEffect(() => {
     if (selectedRow && data) {
       const exists = data.some((item) => item.id === selectedRow.id);
@@ -55,26 +55,33 @@ export default function AdjustmentTable() {
     { accessorKey: "reason", header: "조정 사유" },
   ];
 
+  const handleRowDoubleClick = (row: MaterialAdjustmentType) => {
+    if (row.id) {
+      router.push(`/inventory/adjustment/edit/${row.id}`);
+    }
+  };
+
   if (!selectedMaterial) {
     return (
-      <div className="flex items-center justify-center h-64 text-gray-500">
-        자재를 선택하세요
-      </div>
+        <div className="flex items-center justify-center h-64 text-gray-500">
+          자재를 선택하세요
+        </div>
     );
   }
 
   return (
-    <div>
-      <h3 className="text-lg font-semibold mb-2">
-        실사재고 조정 이력 - {selectedMaterial.materialName}
-      </h3>
-      <MainTable
-        data={data || []}
-        columns={columns}
-        onRowClick={(row: any) => setSelectedRow(row)}
-        selectedRowId={selectedRow?.id}
-        fitDataRows
-      />
-    </div>
+      <div>
+        <h3 className="text-lg font-semibold mb-2">
+          실사재고 조정 이력 - {selectedMaterial.materialName}
+        </h3>
+        <MainTable
+            data={data || []}
+            columns={columns}
+            onRowClick={(row: any) => setSelectedRow(row)}
+            onRowDoubleClick={handleRowDoubleClick}
+            selectedRowId={selectedRow?.id}
+            fitDataRows
+        />
+      </div>
   );
 }

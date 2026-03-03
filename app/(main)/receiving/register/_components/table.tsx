@@ -7,8 +7,10 @@ import Spinner from "@/components/ui/spinners";
 import MainTable from "@/components/ui/mainTable";
 import { usePage } from "../context";
 import { useMemo } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+  const router = useRouter();
   const { selectedRow, setSelectedRow, clientFilters, triggerRefresh } = usePage();
 
   const { data: rawData, isLoading } = useSWR<ReceivingType[]>(
@@ -16,7 +18,6 @@ export default function Table() {
       () => fetcher.get("/api/receiving/register"),
   );
 
-  // 테이블 표시용 데이터 가공 - null/undefined를 "-"로 변환
   const tableData = useMemo(() => {
     if (!rawData) return [];
 
@@ -127,6 +128,12 @@ export default function Table() {
     setSelectedRow(row);
   };
 
+  const handleRowDoubleClick = (row: ReceivingType) => {
+    if (row.id) {
+      router.push(`/receiving/register/edit/${row.id}`);
+    }
+  };
+
   return (
       <div className="relative flex-1">
         {isLoading && <Spinner />}
@@ -136,6 +143,7 @@ export default function Table() {
             pageSize={13}
             columns={columns}
             onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
             selectedRowId={selectedRow?.id}
             fitDataRows
         />

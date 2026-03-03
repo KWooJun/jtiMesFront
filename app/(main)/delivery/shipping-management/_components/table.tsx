@@ -6,8 +6,10 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useProductOutPage } from "../productOutPageContext";
 import { ProductOutType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+    const router = useRouter();
     const { data, error, isLoading } = useSWR<ProductOutType[]>(
         `/api/delivery/product-out`,
         fetcher.get,
@@ -102,6 +104,12 @@ export default function Table() {
         setSelectedRow(row);
     };
 
+    const handleRowDoubleClick = (row: ProductOutType) => {
+        if (row.id) {
+            router.push(`/delivery/shipping-management/edit/${row.id}`);
+        }
+    };
+
     return (
         <div className="relative flex-1">
             {isLoading && <Spinner />}
@@ -110,6 +118,7 @@ export default function Table() {
                 data={data || []}
                 pageSize={25}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

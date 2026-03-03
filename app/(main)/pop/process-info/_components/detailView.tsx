@@ -10,8 +10,10 @@ import { useProcessInfoPage } from "../processInfoPageContext";
 import { ProcessDetailType } from "../types";
 import { useAlert } from "@/hooks/useAlert";
 import { mutate } from "swr";
+import { useRouter } from "next/navigation";
 
 export default function DetailView() {
+    const router = useRouter();
     const {
         selectedRow,
         selectedProductId,
@@ -68,6 +70,12 @@ export default function DetailView() {
         setSelectedDetailRow(row);
     };
 
+    const handleRowDoubleClick = (row: ProcessDetailType) => {
+        if (row.id) {
+            router.push(`/pop/process-info/edit/${row.id}`);
+        }
+    };
+
     const handleBack = () => {
         setSelectedProductId(null);
         setSelectedDetailRow({});
@@ -94,7 +102,6 @@ export default function DetailView() {
 
     return (
         <div className="flex flex-col flex-1">
-            {/* 상단 정보 */}
             <div className="mb-4 p-3 bg-blue-50 rounded flex justify-between items-center">
                 <div>
                     <span className="text-sm text-blue-700">
@@ -106,7 +113,6 @@ export default function DetailView() {
                 </MyButton>
             </div>
 
-            {/* 버튼 영역 */}
             <span className="flex justify-end gap-2 mb-2">
                 <Link href="/pop/process-info/new">
                     <MyButton>등록</MyButton>
@@ -125,13 +131,13 @@ export default function DetailView() {
                 </MyButton>
             </span>
 
-            {/* 작업 목록 테이블 */}
             <div className="relative flex-1">
                 {isLoading && <Spinner />}
                 <MainTable
                     columns={columns}
                     data={data || []}
                     onRowClick={handleRowClick}
+                    onRowDoubleClick={handleRowDoubleClick}
                     selectedRowId={selectedDetailRow?.id}
                 />
             </div>
