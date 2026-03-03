@@ -58,6 +58,7 @@ export default function Table() {
         selectedRowId={selectedRow?.id}
         columns={columns}
         pageSize={floor}
+        fitDataRows
       />
     </div>
   );

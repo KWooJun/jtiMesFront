@@ -76,6 +76,7 @@ export default function Table1() {
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}
+                fitDataRows
             />
         </div>
     );

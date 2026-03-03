@@ -49,6 +49,7 @@ import { getEmptyRowColumnCount } from "./table/tableUtils";
  * @param {MainTableProps} props
  */
 export default function MainTable({
+    fitDataRows = false,
   data = [],
   columns = [],
   onRowClick,
@@ -393,9 +394,12 @@ export default function MainTable({
   return (
     <>
       <div
-        ref={tableContainerRef}
-        className="w-full overflow-x-auto overflow-y-auto text-gray-800 rounded-lg rounded-tr-sm drop-shadow-sm transition-all duration-300 ease-in-out"
-        style={{ maxHeight: `${32.5 + 25 * pageSize + 1}px` }}
+          ref={tableContainerRef}
+          className="w-full overflow-x-auto overflow-y-auto text-gray-800 rounded-lg rounded-tr-sm drop-shadow-sm transition-all duration-300 ease-in-out"
+          style={{ maxHeight: fitDataRows
+                ? undefined
+                : `${32.5 + 25 * pageSize + 1}px`
+          }}
       >
         <table
           className="border-separate border-spacing-0 z-20"
@@ -409,7 +413,7 @@ export default function MainTable({
             selectedRowId={selectedRowId}
             onRowClick={onRowClick}
             emptyRowColumnCount={emptyRowColumnCount}
-            pageSize={pageSize}
+            pageSize={fitDataRows ? (data.length || 0) : pageSize}
             showSummary={showSummary}
             summaryCalculations={summaryCalculations}
             showGroupSummary={showGroupSummary}

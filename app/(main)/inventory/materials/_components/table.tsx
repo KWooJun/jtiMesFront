@@ -82,6 +82,7 @@ export default function Table() {
       columns={columns}
       onRowClick={(row: any) => setSelectedRow(row)}
       selectedRowId={selectedRow?.id}
+      fitDataRows
     />
   );
 }

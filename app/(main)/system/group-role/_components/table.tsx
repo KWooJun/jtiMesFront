@@ -38,6 +38,7 @@ export default function Table() {
                 selectedRowId={selectedGroup?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}
+                fitDataRows
             />
         </div>
     );

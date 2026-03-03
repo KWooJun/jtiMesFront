@@ -145,6 +145,7 @@ export default function Table() {
         filters={clientFilters}
         onFacetedValues={setFacetedValues}
         pageSize={floor}
+        fitDataRows
       />
       <div className="absolute right-2 text-xs mt-1">단위 : kWh</div>
     </div>
