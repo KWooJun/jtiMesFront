@@ -20,7 +20,7 @@ export default function Page() {
   }, [setCloseModal]);
 
   return (
-      <MyModal isOpen={true} onClose={handleClose} title="수정">
+      <MyModal isOpen={true} onClose={handleClose} title="입출고 수정">
         <Form2 />
       </MyModal>
   );

@@ -18,10 +18,28 @@ export const MaterialReceiptSchema = z.object({
 
 export type MaterialReceiptType = z.infer<typeof MaterialReceiptSchema>;
 
-// 비고 등록/수정 스키마
-export const RemarkSchema = z.object({
-  id: z.number().positive({ message: "ID가 필요합니다" }),
-  remark: z.string().min(1, { message: "비고를 입력해주세요" }),
+// 자재명 목록 스키마
+export const MaterialNameSchema = z.object({
+  id: z.number().positive(),
+  materialName: z.string(),
 });
 
-export type RemarkType = z.infer<typeof RemarkSchema>;
+export type MaterialNameType = z.infer<typeof MaterialNameSchema>;
+
+// 입출고 등록 스키마
+export const InoutCreateSchema = z.object({
+  materialId: z.number().positive({ message: "자재를 선택해주세요" }),
+  quantity: z.number().positive({ message: "수량은 0보다 커야 합니다" }),
+  reason: z.string().min(1, { message: "사유를 입력해주세요" }),
+  division: z.number().min(1).max(2, { message: "구분을 선택해주세요" }), // 1: 입고, 2: 출고
+});
+
+export type InoutCreateType = z.infer<typeof InoutCreateSchema>;
+
+// 입출고 수정 스키마 (사유만 수정 가능)
+export const InoutUpdateSchema = z.object({
+  id: z.number().positive({ message: "ID가 필요합니다" }),
+  reason: z.string().min(1, { message: "사유를 입력해주세요" }),
+});
+
+export type InoutUpdateType = z.infer<typeof InoutUpdateSchema>;
