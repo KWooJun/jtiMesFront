@@ -9,11 +9,11 @@ import { useEffect } from "react";
 
 export default function Table() {
   const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } =
-    useInoutPage();
+      useInoutPage();
 
   const { data, error, isLoading, mutate } = useSWR<MaterialReceiptType[]>(
-    "/api/inventory/inout",
-    fetcher.get,
+      "/api/inventory/inout",
+      fetcher.get,
   );
 
   useEffect(() => {
@@ -39,11 +39,11 @@ export default function Table() {
       accessorKey: "division",
       header: "구분",
       cell: ({ row }: any) => (
-        <span
-          className={
-            row.original.division === 1 ? "text-red-500" : "text-blue-600"
-          }
-        >
+          <span
+              className={
+                row.original.division === 1 ? "text-red-500" : "text-blue-600"
+              }
+          >
           {row.original.division === 1 ? "입고" : "출고"}
         </span>
       ),
@@ -55,7 +55,6 @@ export default function Table() {
       accessorKey: "receiptDate",
       header: "등록일시",
       filterFn: (row: any, columnId: string, value: any) => {
-        // 타입 추가
         const cellValue = row.getValue(columnId);
         if (!cellValue) return false;
         const date = String(cellValue).slice(0, 10); // "2025-02-13T12:30:00" → "2025-02-13"
@@ -70,7 +69,7 @@ export default function Table() {
 
   if (error) {
     return (
-      <div className="text-red-500">데이터 로드 실패: {error.message}</div>
+        <div className="text-red-500">데이터 로드 실패: {error.message}</div>
     );
   }
 
@@ -79,15 +78,15 @@ export default function Table() {
   }
 
   return (
-    <div>
-      <h3 className="text-lg font-semibold mb-2">자재 입고/불출 내역</h3>
-      <MainTable
-        data={data || []}
-        filters={clientFilters}
-        columns={columns}
-        onRowClick={(row: any) => setSelectedRow(row)}
-        selectedRowId={selectedRow?.id}
-      />
-    </div>
+      <div>
+        <h3 className="text-lg font-semibold mb-2">자재 입고/불출 내역</h3>
+        <MainTable
+            data={data || []}
+            filters={clientFilters}
+            columns={columns}
+            onRowClick={(row: any) => setSelectedRow(row)}
+            selectedRowId={selectedRow?.id}
+        />
+      </div>
   );
 }

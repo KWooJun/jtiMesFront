@@ -18,6 +18,7 @@ export default function Form1() {
     const { refreshData, closeModal, selectedRow, setSelectedRow } = useRepairPlanPage();
     const [productNames, setProductNames] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [problemList, setProblemList] = useState<string[]>([]);
 
     const { data: workContents, isLoading: workContentLoading } = useSWR(
         "/api/master-data/common-code/workContent",
@@ -40,6 +41,9 @@ export default function Form1() {
         name: "outsourcingList",
     });
 
+    const selectedProductName = watch("productName");
+    const isEditMode = !!watch("id");
+
     // 제품명 목록 가져오기
     useEffect(() => {
         const fetchProductNames = async () => {
@@ -58,10 +62,45 @@ export default function Form1() {
         fetchProductNames();
     }, [showError]);
 
+    // 제품명 선택시 storeId -> 문제점 가져오기
+    useEffect(() => {
+        const fetchProblem = async () => {
+            if (!selectedProductName || isEditMode) {
+                if (!isEditMode) {
+                    setProblemList([]);
+                }
+                return;
+            }
+
+            try {
+                // 1. storeId 가져오기
+                const storeId = await fetcher.get<number>(
+                    `/api/receiving/repair-plan/store-id?productName=${encodeURIComponent(selectedProductName)}`
+                );
+
+                if (!storeId) {
+                    setProblemList([]);
+                    return;
+                }
+
+                // 2. 문제점 가져오기
+                const problemArray = await fetcher.get<string[]>(
+                    `/api/receiving/repair-plan/measure?storeId=${storeId}`
+                );
+
+                setProblemList(problemArray || []);
+            } catch (error) {
+                console.error("문제점 조회 오류:", error);
+                setProblemList([]);
+            }
+        };
+
+        fetchProblem();
+    }, [selectedProductName, isEditMode]);
+
     // 수정 모드일 때만 데이터 설정
     useEffect(() => {
         if (selectedRow && selectedRow.id) {
-            // 외주 목록 가져오기
             const fetchOutsourcing = async () => {
                 try {
                     const outsourcingList = await fetcher.get<OutsourcingType[]>(
@@ -81,6 +120,9 @@ export default function Form1() {
                             storeDate: item.storeDate || "",
                         })),
                     });
+                    // 수정 모드에서는 기존 문제점을 배열로 변환
+                    const problems = selectedRow.problem ? selectedRow.problem.split(", ") : [];
+                    setProblemList(problems);
                 } catch (error) {
                     console.error("외주 목록 조회 오류:", error);
                     reset({
@@ -91,11 +133,12 @@ export default function Form1() {
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: [],
                     });
+                    const problems = selectedRow.problem ? selectedRow.problem.split(", ") : [];
+                    setProblemList(problems);
                 }
             };
             fetchOutsourcing();
         } else {
-            // 등록 모드: 폼 초기화
             reset({
                 id: undefined,
                 productName: "",
@@ -104,6 +147,7 @@ export default function Form1() {
                 testDueDate: "",
                 outsourcingList: [],
             });
+            setProblemList([]);
         }
     }, [selectedRow, reset]);
 
@@ -114,19 +158,20 @@ export default function Form1() {
                 ...rest,
                 id: data.id ? Number(data.id) : undefined,
                 designContent: workContent,
+                problem: problemList.join(", "), // 배열을 문자열로 변환
             };
 
             if (!validate(RepairPlanWithOutsourcingSchema, submitData)) return;
 
             const isEdit = !!submitData.id;
 
-            // UPSERT: 등록/수정 모두 POST
             await fetcher.post("/api/receiving/repair-plan", submitData);
 
             showSuccess(isEdit ? "수리설계가 성공적으로 수정되었습니다." : "수리설계가 성공적으로 등록되었습니다.");
 
             reset();
             setSelectedRow(null);
+            setProblemList([]);
             refreshData();
             closeModal?.();
         } catch (error) {
@@ -144,8 +189,6 @@ export default function Form1() {
         height: '45px',
         fontSize: '16px',
     };
-
-    const isEditMode = !!watch("id");
 
     return (
         <div className="space-y-8">
@@ -192,11 +235,6 @@ export default function Form1() {
                     control={control}
                     fields={[
                         {
-                            name: "problem",
-                            label: "문제점",
-                            children: <FormInput placeholder="문제점을 입력하세요" style={inputStyle} />
-                        },
-                        {
                             name: "workContent",
                             label: "작업내용",
                             children: (
@@ -206,6 +244,7 @@ export default function Form1() {
                                     render={({ field }) => (
                                         <select
                                             {...field}
+                                            value={field.value || ""}
                                             disabled={workContentLoading}
                                             style={inputStyle}
                                             className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded w-full"
@@ -213,7 +252,7 @@ export default function Form1() {
                                             <option value="">
                                                 {workContentLoading ? "로딩중..." : "작업내용을 선택하세요"}
                                             </option>
-                                            {workContents?.map((item: any) => (
+                                            {Array.isArray(workContents) && workContents.map((item: any) => (
                                                 <option key={item.id} value={item.code}>
                                                     {item.code}
                                                 </option>
@@ -226,6 +265,42 @@ export default function Form1() {
                     ]}
                 />
             </FormTable>
+
+            {/* 문제점 테이블 */}
+            <div className="mt-6">
+                <h3 className="text-lg font-semibold mb-4">문제점</h3>
+                <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300">
+                        <thead>
+                        <tr className="bg-blue-100">
+                            <th className="border border-gray-300 px-4 py-2">문제점</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {problemList.length === 0 ? (
+                            <tr>
+                                <td className="border border-gray-300 px-4 py-8 text-center text-gray-500">
+                                    제품명을 선택하면 문제점이 표시됩니다
+                                </td>
+                            </tr>
+                        ) : (
+                            problemList.map((problem, index) => (
+                                <tr key={index}>
+                                    <td className="border border-gray-300 px-4 py-2">
+                                        <div
+                                            style={{...inputStyle, minHeight: '45px', height: 'auto'}}
+                                            className="px-3 py-2 bg-gray-50 rounded flex items-center text-gray-700"
+                                        >
+                                            {problem}
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
             {/* 외주 목록 - 독립적인 테이블 */}
             <div className="mt-6">
@@ -304,7 +379,6 @@ export default function Form1() {
                                                 />
                                             )}
                                         />
-
                                     </td>
                                     <td className="border border-gray-300 px-2 py-2">
                                         <Controller

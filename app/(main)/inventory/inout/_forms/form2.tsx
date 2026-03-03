@@ -3,7 +3,7 @@
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
 import { FormTable, FormRowController, FormInput } from "@/components/ui/form";
-import { RemarkSchema, RemarkType } from "../types";
+import { InoutUpdateSchema, InoutUpdateType } from "../types";
 import { useValidation } from "@/hooks/useValidation";
 import { fetcher } from "@/libs/fetcher";
 import { useAlert } from "@/hooks/useAlert";
@@ -12,24 +12,23 @@ import { useInoutPage } from "../context";
 export default function Form2() {
   const { validate } = useValidation();
   const { showSuccess, showError } = useAlert();
-  const { selectedRow, setSelectedRow, refreshData, closeModal } =
-    useInoutPage();
+  const { selectedRow, refreshData, closeModal } = useInoutPage();
 
-  const { control, handleSubmit, reset } = useForm<RemarkType>({
+  const { control, handleSubmit, reset } = useForm<InoutUpdateType>({
     defaultValues: {
       id: selectedRow?.id || 0,
-      remark: selectedRow?.remark || "",
+      reason: selectedRow?.reason || "",
     },
   });
 
   useEffect(() => {
     reset({
       id: selectedRow?.id || 0,
-      remark: selectedRow?.remark || "",
+      reason: selectedRow?.reason || "",
     });
   }, [selectedRow, reset]);
 
-  const onSubmit = async (data: RemarkType) => {
+  const onSubmit = async (data: InoutUpdateType) => {
     try {
       if (!selectedRow?.id) {
         showError("수정할 내역을 선택하세요.");
@@ -38,36 +37,35 @@ export default function Form2() {
 
       const payload = {
         id: selectedRow.id,
-        remark: data.remark,
+        reason: data.reason,
       };
 
-      if (!validate(RemarkSchema, payload)) return;
+      if (!validate(InoutUpdateSchema, payload)) return;
 
-      await fetcher.put("/api/inventory/inout/remark", payload);
+      await fetcher.put("/api/inventory/inout", payload);
 
-      showSuccess("비고가 성공적으로 수정되었습니다.");
-      setSelectedRow({ ...selectedRow, remark: data.remark });
+      showSuccess("사유가 성공적으로 수정되었습니다.");
       refreshData();
       closeModal?.();
     } catch (error) {
       showError(
-        error instanceof Error ? error.message : "비고 수정에 실패했습니다.",
+          error instanceof Error ? error.message : "사유 수정에 실패했습니다.",
       );
     }
   };
 
   return (
-    <FormTable onSubmit={handleSubmit(onSubmit)}>
-      <FormRowController
-        control={control}
-        fields={[
-          {
-            name: "remark",
-            label: "비고",
-            children: <FormInput placeholder="비고를 입력하세요" />,
-          },
-        ]}
-      />
-    </FormTable>
+      <FormTable onSubmit={handleSubmit(onSubmit)}>
+        <FormRowController
+            control={control}
+            fields={[
+              {
+                name: "reason",
+                label: "사유",
+                children: <FormInput placeholder="사유를 입력하세요" />,
+              },
+            ]}
+        />
+      </FormTable>
   );
 }

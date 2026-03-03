@@ -18,6 +18,7 @@ export default function Form2() {
     const { refreshData, closeModal, selectedRow, setSelectedRow } = useRepairPlanPage();
     const [productNames, setProductNames] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [problemList, setProblemList] = useState<string[]>([]);
 
     const { data: workContents, isLoading: workContentLoading } = useSWR(
         "/api/master-data/common-code/workContent",
@@ -29,7 +30,7 @@ export default function Form2() {
             id: undefined,
             productName: "",
             problem: "",
-            designContent: "",
+            workContent: "",
             testDueDate: "",
             outsourcingList: [],
         },
@@ -40,18 +41,18 @@ export default function Form2() {
         name: "outsourcingList",
     });
 
+    const selectedProductName = watch("productName");
+    const isEditMode = !!watch("id");
+
     // 제품명 목록 가져오기
     useEffect(() => {
         const fetchProductNames = async () => {
             try {
                 setIsLoading(true);
                 const response = await fetcher.get<string[]>("/api/receiving/repair-plan/product-name");
-
-                // ⭐️ 중복 제거 + 정렬
                 const uniqueNames = [...new Set(response)].sort();
                 setProductNames(uniqueNames);
 
-                // 디버깅용
                 if (response.length !== uniqueNames.length) {
                     console.warn(`⚠️ 제품명 중복 ${response.length - uniqueNames.length}건 제거됨`);
                 }
@@ -66,6 +67,42 @@ export default function Form2() {
         fetchProductNames();
     }, [showError]);
 
+    // 제품명 선택시 storeId -> 문제점 가져오기
+    useEffect(() => {
+        const fetchProblem = async () => {
+            if (!selectedProductName || isEditMode) {
+                if (!isEditMode) {
+                    setProblemList([]);
+                }
+                return;
+            }
+
+            try {
+                // 1. storeId 가져오기
+                const storeId = await fetcher.get<number>(
+                    `/api/receiving/repair-plan/store-id?productName=${encodeURIComponent(selectedProductName)}`
+                );
+
+                if (!storeId) {
+                    setProblemList([]);
+                    return;
+                }
+
+                // 2. 문제점 가져오기
+                const problemArray = await fetcher.get<string[]>(
+                    `/api/receiving/repair-plan/measure?storeId=${storeId}`
+                );
+
+                setProblemList(problemArray || []);
+            } catch (error) {
+                console.error("문제점 조회 오류:", error);
+                setProblemList([]);
+            }
+        };
+
+        fetchProblem();
+    }, [selectedProductName, isEditMode]);
+
     // 수정 모드일 때만 데이터 설정
     useEffect(() => {
         if (selectedRow && selectedRow.id) {
@@ -78,7 +115,7 @@ export default function Form2() {
                         id: selectedRow.id,
                         productName: selectedRow.productName,
                         problem: selectedRow.problem || "",
-                        workContent: selectedRow.designContent || "",  // ← 여기
+                        workContent: selectedRow.designContent || "",
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: (outsourcingList || []).map(item => ({
                             ...item,
@@ -88,16 +125,21 @@ export default function Form2() {
                             storeDate: item.storeDate || "",
                         })),
                     });
+                    // 수정 모드에서는 기존 문제점을 배열로 변환
+                    const problems = selectedRow.problem ? selectedRow.problem.split(", ") : [];
+                    setProblemList(problems);
                 } catch (error) {
                     console.error("외주 목록 조회 오류:", error);
                     reset({
                         id: selectedRow.id,
                         productName: selectedRow.productName,
                         problem: selectedRow.problem || "",
-                        workContent: selectedRow.designContent || "",  // ← 여기
+                        workContent: selectedRow.designContent || "",
                         testDueDate: selectedRow.testDueDate || "",
                         outsourcingList: [],
                     });
+                    const problems = selectedRow.problem ? selectedRow.problem.split(", ") : [];
+                    setProblemList(problems);
                 }
             };
             fetchOutsourcing();
@@ -110,6 +152,7 @@ export default function Form2() {
                 testDueDate: "",
                 outsourcingList: [],
             });
+            setProblemList([]);
         }
     }, [selectedRow, reset]);
 
@@ -120,6 +163,7 @@ export default function Form2() {
                 ...rest,
                 id: data.id ? Number(data.id) : undefined,
                 designContent: workContent,
+                problem: problemList.join(", "), // 배열을 문자열로 변환
                 outsourcingList: data.outsourcingList || [],
             };
 
@@ -135,6 +179,7 @@ export default function Form2() {
 
             reset();
             setSelectedRow(null);
+            setProblemList([]);
             refreshData();
             closeModal?.();
         } catch (error) {
@@ -152,10 +197,9 @@ export default function Form2() {
         fontSize: '16px',
     };
 
-    const isEditMode = !!watch("id");
-
     return (
         <div className="space-y-8">
+            {/* 기본 정보 - FormTable */}
             <FormTable noForm>
                 <FormRowController
                     control={control}
@@ -170,6 +214,7 @@ export default function Form2() {
                                     render={({ field }) => (
                                         <select
                                             {...field}
+                                            value={field.value || ""}
                                             disabled={isLoading || isEditMode}
                                             style={inputStyle}
                                             className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded w-full"
@@ -198,11 +243,6 @@ export default function Form2() {
                     control={control}
                     fields={[
                         {
-                            name: "problem",
-                            label: "문제점",
-                            children: <FormInput placeholder="문제점을 입력하세요" style={inputStyle} />
-                        },
-                        {
                             name: "workContent",
                             label: "작업내용",
                             children: (
@@ -212,6 +252,7 @@ export default function Form2() {
                                     render={({ field }) => (
                                         <select
                                             {...field}
+                                            value={field.value || ""}
                                             disabled={workContentLoading}
                                             style={inputStyle}
                                             className="px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded w-full"
@@ -219,7 +260,7 @@ export default function Form2() {
                                             <option value="">
                                                 {workContentLoading ? "로딩중..." : "작업내용을 선택하세요"}
                                             </option>
-                                            {workContents?.map((item: any) => (
+                                            {Array.isArray(workContents) && workContents.map((item: any) => (
                                                 <option key={item.id} value={item.code}>
                                                     {item.code}
                                                 </option>
@@ -233,6 +274,43 @@ export default function Form2() {
                 />
             </FormTable>
 
+            {/* 문제점 테이블 */}
+            <div className="mt-6">
+                <h3 className="text-lg font-semibold mb-4">문제점</h3>
+                <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300">
+                        <thead>
+                        <tr className="bg-blue-100">
+                            <th className="border border-gray-300 px-4 py-2">문제점</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {problemList.length === 0 ? (
+                            <tr>
+                                <td className="border border-gray-300 px-4 py-8 text-center text-gray-500">
+                                    제품명을 선택하면 문제점이 표시됩니다
+                                </td>
+                            </tr>
+                        ) : (
+                            problemList.map((problem, index) => (
+                                <tr key={index}>
+                                    <td className="border border-gray-300 px-4 py-2">
+                                        <div
+                                            style={{...inputStyle, minHeight: '45px', height: 'auto'}}
+                                            className="px-3 py-2 bg-gray-50 rounded flex items-center text-gray-700"
+                                        >
+                                            {problem}
+                                        </div>
+                                    </td>
+                                </tr>
+                            ))
+                        )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* 외주 목록 - 독립적인 테이블 */}
             <div className="mt-6">
                 <div className="flex justify-between items-center mb-4">
                     <h3 className="text-lg font-semibold">외주 목록</h3>
@@ -357,6 +435,7 @@ export default function Form2() {
                 </div>
             </div>
 
+            {/* 제출 버튼 - 저장만 */}
             <div className="flex justify-end">
                 <MyButton type="button" onClick={handleSubmit(onSubmit)}>
                     저장
