@@ -31,7 +31,16 @@ export default function EditCustomerModal() {
       fax: "",
       address: "",
       is_active: 1,
-      managers: [],
+      managers: [
+        {
+          name: "",
+          position: "",
+          department_name: "",
+          phone_number: "",
+          email: "",
+          role: "",
+        }
+      ], // ⭐️ 기본값에 빈 객체 하나 추가
     },
   });
 
@@ -45,8 +54,17 @@ export default function EditCustomerModal() {
       try {
         setIsLoading(true);
         const data = (await fetcher.get(
-          `/api/master-data/customer?id=${id}`
+            `/api/master-data/customer?id=${id}`
         )) as CustomerType;
+
+        const managers = data.managers?.map((manager) => ({
+          name: manager.name || "",
+          position: manager.position || "",
+          department_name: manager.department_name || "",
+          phone_number: manager.phone_number || "",
+          email: manager.email || "",
+          role: manager.role || "",
+        })) || [];
 
         reset({
           customer_name: data.customer_name || "",
@@ -57,14 +75,16 @@ export default function EditCustomerModal() {
           fax: data.fax || "",
           address: data.address || "",
           is_active: data.is_active,
-          managers: data.managers?.map((manager) => ({
-            name: manager.name || "",
-            position: manager.position || "",
-            department_name: manager.department_name || "",
-            phone_number: manager.phone_number || "",
-            email: manager.email || "",
-            role: manager.role || "",
-          })) || [],
+          managers: managers.length > 0 ? managers : [
+            {
+              name: "",
+              position: "",
+              department_name: "",
+              phone_number: "",
+              email: "",
+              role: "",
+            }
+          ], // ⭐️ 담당자가 없으면 빈 객체 하나 추가
         });
       } catch (error) {
         console.error("고객사 정보 조회 오류:", error);
@@ -77,7 +97,7 @@ export default function EditCustomerModal() {
     if (id) {
       loadCustomerData();
     }
-  }, [id, reset]);
+  }, [id, reset, showError]);
 
   const handleClose = () => {
     router.back();
@@ -115,39 +135,39 @@ export default function EditCustomerModal() {
     } catch (error) {
       console.error("고객사 수정 오류:", error);
       showError(
-        error instanceof Error ? error.message : "고객사 수정에 실패했습니다."
+          error instanceof Error ? error.message : "고객사 수정에 실패했습니다."
       );
     }
   };
 
   return (
-    <MyModal isOpen={true} onClose={handleClose} title="고객사 수정">
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Form control={control} />
-        <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
-          <span className="text-sm font-semibold">담당자 정보</span>
-          <MyButton type="button" variant="success" onClick={handleAddRow}>
-            추가
-          </MyButton>
-        </div>
-        {fields.map((field, index) => (
-          <div key={field.id} className="relative mt-4">
-            <div className="flex justify-end items-center mb-2">
-              <MyButton
-                type="button"
-                variant="danger"
-                onClick={() => remove(index)}
-              >
-                삭제
-              </MyButton>
-            </div>
-            <Form2 control={control} index={index} />
+      <MyModal isOpen={true} onClose={handleClose} title="고객사 수정">
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Form control={control} />
+          <div className="flex justify-between mt-4 border-t border-gray-300 pt-2">
+            <span className="text-sm font-semibold">담당자 정보</span>
+            <MyButton type="button" variant="success" onClick={handleAddRow}>
+              추가
+            </MyButton>
           </div>
-        ))}
-        <span className="flex justify-end mt-4">
+          {fields.map((field, index) => (
+              <div key={field.id} className="relative mt-4">
+                <div className="flex justify-end items-center mb-2">
+                  <MyButton
+                      type="button"
+                      variant="danger"
+                      onClick={() => remove(index)}
+                  >
+                    삭제
+                  </MyButton>
+                </div>
+                <Form2 control={control} index={index} />
+              </div>
+          ))}
+          <span className="flex justify-end mt-4">
           <MyButton type="submit">저장</MyButton>
         </span>
-      </form>
-    </MyModal>
+        </form>
+      </MyModal>
   );
 }
