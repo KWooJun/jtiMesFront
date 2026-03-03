@@ -94,6 +94,7 @@ export default function Table2() {
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}
                 pageSize={15}
+                fitDataRows
             />
         </div>
     );

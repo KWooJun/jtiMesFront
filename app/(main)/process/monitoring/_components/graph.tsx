@@ -43,11 +43,13 @@ export default function Graph() {
     if (!status || !filtered?.length) return <div className="flex-1 text-gray-500 text-center">데이터가 없습니다.</div>;
 
     const chartData = [
-        { name: "작업 전", value: status.beforeWork, color: "#6EE7E7" },
-        { name: "작업 중", value: status.inProgress, color: "#4BBAD6" },
-        { name: "작업 중지", value: status.paused, color: "#5E97B8" },
-        { name: "작업 완료", value: status.completed, color: "#5A78B3" },
+        { name: "작업 전", value: status.beforeWork, color: "#F59E0B" },      // 주황
+        { name: "작업 중", value: status.inProgress, color: "#3B82F6" },      // 파랑
+        { name: "작업 중지", value: status.paused, color: "#EF4444" },        // 빨강
+        { name: "작업 완료", value: status.completed, color: "#10B981" },     // 초록
     ];
+
+    const maxValue = Math.max(...chartData.map((item) => item.value || 0));
 
     return (
         <div className="flex-1 min-w-[320px] flex flex-col gap-2">
@@ -75,10 +77,13 @@ export default function Graph() {
                         axisLine={false}
                         tickLine={false}
                     />
+
                     <YAxis
                         tick={{ fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
+                        allowDecimals={false}
+                        domain={[0, maxValue + 5]}
                     />
                     <Tooltip
                         cursor={{ fill: "rgba(0,0,0,0.05)" }}

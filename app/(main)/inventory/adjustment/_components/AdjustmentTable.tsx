@@ -73,6 +73,7 @@ export default function AdjustmentTable() {
         columns={columns}
         onRowClick={(row: any) => setSelectedRow(row)}
         selectedRowId={selectedRow?.id}
+        fitDataRows
       />
     </div>
   );

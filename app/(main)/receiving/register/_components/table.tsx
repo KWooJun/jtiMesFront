@@ -137,6 +137,7 @@ export default function Table() {
             columns={columns}
             onRowClick={handleRowClick}
             selectedRowId={selectedRow?.id}
+            fitDataRows
         />
       </div>
   );

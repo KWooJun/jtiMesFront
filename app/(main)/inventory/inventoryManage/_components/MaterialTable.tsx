@@ -36,6 +36,7 @@ export default function MaterialTable() {
                 columns={columns}
                 onRowClick={(row: any) => setSelectedMaterial(row)}
                 selectedRowId={selectedMaterial?.id}
+                fitDataRows
             />
         </div>
     );

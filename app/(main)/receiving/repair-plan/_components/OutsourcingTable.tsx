@@ -86,7 +86,7 @@ export default function OutsourcingTable() {
       <h3 className="text-lg font-semibold mb-2">
         외주 목록 ({tableData?.length || 0}건)
       </h3>
-      <MainTable data={tableData} columns={columns} />
+      <MainTable data={tableData} columns={columns} fitDataRows />
     </div>
   );
 }

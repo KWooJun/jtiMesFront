@@ -39,6 +39,7 @@ export default function Table2() {
         columns={columns}
         className="flex-1"
         pageSize={floor}
+        fitDataRows
       />
     </div>
   );
