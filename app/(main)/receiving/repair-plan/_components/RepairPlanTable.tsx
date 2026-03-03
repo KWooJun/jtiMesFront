@@ -5,11 +5,14 @@ import { fetcher } from "@/libs/fetcher";
 import useSWR from "swr";
 import { useRepairPlanPage } from "../context";
 import { RepairPlanListItemType } from "../types";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Row } from "@tanstack/react-table";
+import MyButton from "@/components/ui/myButton";
 
 export default function RepairPlanTable() {
     const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = useRepairPlanPage();
+    const [problemModalOpen, setProblemModalOpen] = useState(false);
+    const [selectedProblem, setSelectedProblem] = useState<string>("");
 
     const { data: rawData, isLoading, mutate } = useSWR<RepairPlanListItemType[]>(
         "/api/receiving/repair-plan",
@@ -59,6 +62,12 @@ export default function RepairPlanTable() {
         }
     }, [data, selectedRow, setSelectedRow]);
 
+    // 문제점 상세보기 핸들러
+    const handleProblemDetail = (problem: string) => {
+        setSelectedProblem(problem);
+        setProblemModalOpen(true);
+    };
+
     // 테이블 표시용 데이터 가공 - null/undefined를 "-"로 변환
     const tableData = useMemo(() => {
         if (!data) return [];
@@ -102,9 +111,31 @@ export default function RepairPlanTable() {
         {
             accessorKey: "problem",
             header: "문제점",
-            size: 200,
-            minSize: 150,
-            maxSize: 400
+            size: 120,
+            minSize: 100,
+            maxSize: 150,
+            cell: ({ row }: { row: Row<any> }) => {
+                const problem = row.getValue("problem") as string;
+
+                return (
+                    <div className="flex items-center justify-center">
+                        {problem !== "-" ? (
+                            <MyButton
+                                type="button"
+                                variant="secondary"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleProblemDetail(problem);
+                                }}
+                            >
+                                상세보기
+                            </MyButton>
+                        ) : (
+                            <span>-</span>
+                        )}
+                    </div>
+                );
+            }
         },
         {
             accessorKey: "designContent",
@@ -167,6 +198,58 @@ export default function RepairPlanTable() {
                 onRowClick={(row: any) => setSelectedRow(row)}
                 selectedRowId={selectedRow?.id}
             />
+
+            {/* 문제점 상세보기 모달 */}
+            {problemModalOpen && (
+                <div
+                    className="fixed inset-0 flex items-center justify-center z-50"
+                    style={{ backgroundColor: 'rgba(0, 0, 0, 0.15)' }}
+                    onClick={() => setProblemModalOpen(false)}
+                >
+                    <div
+                        className="bg-white rounded-lg shadow-xl p-6 max-w-2xl w-full mx-4 max-h-[80vh] overflow-auto"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex justify-between items-center mb-4">
+                            <h3 className="text-lg font-semibold">문제점 상세</h3>
+                            <button
+                                onClick={() => setProblemModalOpen(false)}
+                                className="text-gray-500 hover:text-gray-700 text-2xl leading-none"
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <div className="border border-gray-300 rounded">
+                            <table className="w-full border-collapse">
+                                <thead>
+                                <tr className="bg-blue-100">
+                                    <th className="border border-gray-300 px-4 py-2 text-left">문제점</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {selectedProblem.split(", ").map((problem, index) => (
+                                    <tr key={index}>
+                                        <td className="border border-gray-300 px-4 py-3">
+                                            {problem}
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div className="flex justify-end mt-4">
+                            <MyButton
+                                type="button"
+                                onClick={() => setProblemModalOpen(false)}
+                            >
+                                닫기
+                            </MyButton>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
