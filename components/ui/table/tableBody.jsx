@@ -6,6 +6,7 @@ export const TableBody = ({
                             isAdd,
                             selectedRowId,
                             onRowClick,
+                            onRowDoubleClick,
                             emptyRowColumnCount,
                             pageSize,
                             showSummary = false,
@@ -128,24 +129,29 @@ export const TableBody = ({
 
             return (
                 <Fragment key={row.id}>
-                  <tr
-                      ref={isTriggerRow ? triggerRowRef : null}
-                      className={`border-b border-gray-200 ${
-                          !isSelected ? "group hover:bg-gray-50" : ""
-                      } transition-colors h-6.25
-                ${onRowClick ? "cursor-pointer" : ""}
-                ${isSelected ? "bg-orange-100" : ""}
-                ${row.depth > 0 ? "bg-gray-25" : ""}
-              `}
-                      onClick={
-                        onRowClick
-                            ? () => {
-                              console.log("행선택", row.original);
-                              onRowClick(row.original);
-                            }
-                            : undefined
-                      }
-                  >
+                    <tr
+                        ref={isTriggerRow ? triggerRowRef : null}
+                        className={`border-b border-gray-200 ${
+                            !isSelected ? "group hover:bg-gray-50" : ""
+                        } transition-colors h-6.25
+        ${onRowClick || onRowDoubleClick ? "cursor-pointer" : ""}
+        ${isSelected ? "bg-orange-100" : ""}
+        ${row.depth > 0 ? "bg-gray-25" : ""}
+    `}
+                        onClick={
+                            onRowClick
+                                ? () => {
+                                    console.log("행선택", row.original);
+                                    onRowClick(row.original);
+                                }
+                                : undefined
+                        }
+                        onDoubleClick={
+                            onRowDoubleClick
+                                ? () => onRowDoubleClick(row.original)
+                                : undefined
+                        }
+                    >
                     {row
                         .getVisibleCells()
                         .filter((cell) => {

@@ -6,8 +6,10 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useProductOutPage } from "../productOutPageContext";
 import { ProductInOutType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table1() {
+    const router = useRouter();
     const { data, error, isLoading } = useSWR<ProductInOutType[]>(
         `/api/pop/product-inout/out`,
         fetcher.get,
@@ -37,7 +39,6 @@ export default function Table1() {
                 <span className="flex justify-center">{row.original.productName || "-"}</span>
             ),
         },
-
         {
             accessorKey: "userName",
             header: "담당자",
@@ -67,6 +68,12 @@ export default function Table1() {
         setSelectedRow(row);
     };
 
+    const handleRowDoubleClick = (row: ProductInOutType) => {
+        if (row.id) {
+            router.push(`/pop/product-inout/out/edit/${row.id}`);
+        }
+    };
+
     return (
         <div className="relative flex-1">
             {isLoading && <Spinner />}
@@ -74,6 +81,7 @@ export default function Table1() {
                 columns={columns}
                 data={data || []}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

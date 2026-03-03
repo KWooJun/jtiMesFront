@@ -7,22 +7,21 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useProductPage } from "../productPageContext";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
-// 문자열 포함 검색
 const includesStringFilter = (
-  row: any,
-  columnId: string,
-  filterValue: string,
+    row: any,
+    columnId: string,
+    filterValue: string,
 ) => {
   if (!filterValue) return true;
   const cellValue = row.getValue(columnId);
   if (cellValue == null || cellValue === "") return false;
   return String(cellValue)
-    .toLowerCase()
-    .includes(String(filterValue).toLowerCase());
+      .toLowerCase()
+      .includes(String(filterValue).toLowerCase());
 };
 
-// 정확 일치 (공백 데이터 제외)
 const exactNumberFilter = (row: any, columnId: string, filterValue: string) => {
   if (!filterValue) return true;
   const cellValue = row.getValue(columnId);
@@ -31,6 +30,7 @@ const exactNumberFilter = (row: any, columnId: string, filterValue: string) => {
 };
 
 export default function Table() {
+  const router = useRouter();
   const {
     selectedRow,
     setSelectedRow,
@@ -40,8 +40,8 @@ export default function Table() {
   } = useProductPage();
 
   const { data, error, isLoading, mutate } = useSWR<ProductType[]>(
-    "/api/master-data/product",
-    fetcher.get,
+      "/api/master-data/product",
+      fetcher.get,
   );
 
   useEffect(() => {
@@ -54,13 +54,19 @@ export default function Table() {
     setSelectedRow(row);
   };
 
+  const handleRowDoubleClick = (row: ProductType) => {
+    if (row.id) {
+      router.push(`/master-data/product/edit/${row.id}`);
+    }
+  };
+
   const columns = [
     {
       accessorKey: "productName",
       header: "제품명",
       filterFn: includesStringFilter,
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.productName}</span>
+          <span className="flex justify-start">{row.original.productName}</span>
       ),
     },
     {
@@ -68,7 +74,7 @@ export default function Table() {
       header: "업체명",
       filterFn: includesStringFilter,
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.customerName}</span>
+          <span className="flex justify-start">{row.original.customerName}</span>
       ),
     },
     {
@@ -90,7 +96,7 @@ export default function Table() {
       accessorKey: "serialNumber",
       header: "일련번호",
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.serialNumber}</span>
+          <span className="flex justify-start">{row.original.serialNumber}</span>
       ),
       meta: { width: "120px" },
     },
@@ -98,7 +104,7 @@ export default function Table() {
       accessorKey: "ratedVoltage",
       header: "정격전압",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.ratedVoltage.toLocaleString()} [V]
         </span>
       ),
@@ -108,7 +114,7 @@ export default function Table() {
       accessorKey: "ratedBattle",
       header: "정격전류",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.ratedBattle.toLocaleString()} [A]
         </span>
       ),
@@ -119,7 +125,7 @@ export default function Table() {
       header: "정격용량",
       filterFn: exactNumberFilter,
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.ratedCapacity.toLocaleString()} [kVA]
         </span>
       ),
@@ -133,17 +139,18 @@ export default function Table() {
   ];
 
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        columns={columns}
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        filters={clientFilters}
-        onFacetedValues={setFacetedValues}
-        fitDataRows
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            columns={columns}
+            data={data || []}
+            onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
+            selectedRowId={selectedRow?.id}
+            filters={clientFilters}
+            onFacetedValues={setFacetedValues}
+            fitDataRows
+        />
+      </div>
   );
 }

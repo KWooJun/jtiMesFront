@@ -6,8 +6,10 @@ import useSWR from "swr";
 import { useInoutPage } from "../context";
 import { MaterialReceiptType } from "../types";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+  const router = useRouter();
   const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } =
       useInoutPage();
 
@@ -57,7 +59,7 @@ export default function Table() {
       filterFn: (row: any, columnId: string, value: any) => {
         const cellValue = row.getValue(columnId);
         if (!cellValue) return false;
-        const date = String(cellValue).slice(0, 10); // "2025-02-13T12:30:00" → "2025-02-13"
+        const date = String(cellValue).slice(0, 10);
         const { startDate, endDate } = value;
         if (startDate && date < startDate) return false;
         if (endDate && date > endDate) return false;
@@ -66,6 +68,12 @@ export default function Table() {
     },
     { accessorKey: "remark", header: "비고" },
   ];
+
+  const handleRowDoubleClick = (row: MaterialReceiptType) => {
+    if (row.id) {
+      router.push(`/inventory/inout/edit/${row.id}`);
+    }
+  };
 
   if (error) {
     return (
@@ -85,6 +93,7 @@ export default function Table() {
             filters={clientFilters}
             columns={columns}
             onRowClick={(row: any) => setSelectedRow(row)}
+            onRowDoubleClick={handleRowDoubleClick}
             selectedRowId={selectedRow?.id}
             fitDataRows
         />

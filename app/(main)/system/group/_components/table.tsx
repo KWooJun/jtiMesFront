@@ -6,8 +6,10 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useGroupPage } from "../groupPageContext";
 import { GroupType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+    const router = useRouter();
     const { data, error, isLoading } = useSWR<GroupType[]>(
         `/api/system/group`,
         fetcher.get,
@@ -37,6 +39,12 @@ export default function Table() {
         setSelectedRow(row);
     };
 
+    const handleRowDoubleClick = (row: GroupType) => {
+        if (row.id) {
+            router.push(`/system/group/edit/${row.id}`);
+        }
+    };
+
     return (
         <div className="relative flex-1">
             {isLoading && <Spinner />}
@@ -44,6 +52,7 @@ export default function Table() {
                 columns={columns}
                 data={data || []}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

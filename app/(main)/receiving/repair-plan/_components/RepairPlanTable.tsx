@@ -8,8 +8,10 @@ import { RepairPlanListItemType } from "../types";
 import { useEffect, useMemo, useState } from "react";
 import { Row } from "@tanstack/react-table";
 import MyButton from "@/components/ui/myButton";
+import { useRouter } from "next/navigation";
 
 export default function RepairPlanTable() {
+    const router = useRouter();
     const { selectedRow, setSelectedRow, triggerRefresh, clientFilters } = useRepairPlanPage();
     const [problemModalOpen, setProblemModalOpen] = useState(false);
     const [selectedProblem, setSelectedProblem] = useState<string>("");
@@ -21,7 +23,6 @@ export default function RepairPlanTable() {
 
     console.log("rawData:", rawData);
 
-    // ⭐️ 중복 제거
     const data = useMemo(() => {
         if (!rawData) return undefined;
 
@@ -34,7 +35,6 @@ export default function RepairPlanTable() {
 
         const uniqueData = Array.from(uniqueMap.values());
 
-        // 중복이 있었다면 콘솔에 경고
         if (rawData.length !== uniqueData.length) {
             console.warn(`⚠️ 중복 데이터 ${rawData.length - uniqueData.length}건 제거됨`);
             console.log("중복된 ID:",
@@ -62,13 +62,11 @@ export default function RepairPlanTable() {
         }
     }, [data, selectedRow, setSelectedRow]);
 
-    // 문제점 상세보기 핸들러
     const handleProblemDetail = (problem: string) => {
         setSelectedProblem(problem);
         setProblemModalOpen(true);
     };
 
-    // 테이블 표시용 데이터 가공 - null/undefined를 "-"로 변환
     const tableData = useMemo(() => {
         if (!data) return [];
 
@@ -85,6 +83,12 @@ export default function RepairPlanTable() {
             expectedDeliveryDate: row.expectedDeliveryDate || "-",
         }));
     }, [data]);
+
+    const handleRowDoubleClick = (row: any) => {
+        if (row.id) {
+            router.push(`/receiving/repair-plan/edit/${row.id}`);
+        }
+    };
 
     const columns = [
         {
@@ -160,7 +164,6 @@ export default function RepairPlanTable() {
             filterFn: (row: Row<any>, columnId: string, filterValue: any) => {
                 if (filterValue && typeof filterValue === "object" && ("startDate" in filterValue || "endDate" in filterValue)) {
                     const cellValue = row.getValue(columnId);
-                    // "-" 값은 필터에서 제외
                     if (!cellValue || cellValue === "-") return false;
                     const cellDate = new Date(cellValue as string);
                     const { startDate, endDate } = filterValue;
@@ -196,11 +199,11 @@ export default function RepairPlanTable() {
                 filters={clientFilters}
                 columns={columns}
                 onRowClick={(row: any) => setSelectedRow(row)}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 fitDataRows
             />
 
-            {/* 문제점 상세보기 모달 */}
             {problemModalOpen && (
                 <div
                     className="fixed inset-0 flex items-center justify-center z-50"

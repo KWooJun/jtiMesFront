@@ -6,8 +6,18 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useQualityAnalysisPage } from "../qualityAnalysisPageContext";
 import { QualityAnalysisType } from "../types";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
 
 export default function Table() {
+    const router = useRouter();
+
+    const handleRowDoubleClick = (row: QualityAnalysisType) => {
+        if (row.id) {
+            router.push(`/delivery/quality-analysis/edit/${row.id}`);
+        }
+    };
+
     const { data, error, isLoading } = useSWR<QualityAnalysisType[]>(
         `/api/delivery/qualityAnalysis`,
         fetcher.get,
@@ -100,6 +110,7 @@ export default function Table() {
                 columns={columns}
                 data={data || []}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}

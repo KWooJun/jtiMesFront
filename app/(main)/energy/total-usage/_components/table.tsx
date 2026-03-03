@@ -8,8 +8,10 @@ import { useTotalUsagePage } from "../totalUsagePageContext";
 import { ElectroResType } from "../../types";
 import { useMemo } from "react";
 import { useHeight } from "@/hooks/useHeight";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+  const router = useRouter();
   const { floor } = useHeight(210);
   const {
     selectedRow,
@@ -19,9 +21,7 @@ export default function Table() {
     setFacetedValues,
   } = useTotalUsagePage();
 
-  // serverFilters를 쿼리스트링으로 변환
   const queryString = useMemo(() => {
-    // console.log("serverFilters:", serverFilters); // 디버깅용
     const params = new URLSearchParams();
 
     if (serverFilters.startDate && serverFilters.startDate.trim() !== "") {
@@ -33,21 +33,20 @@ export default function Table() {
     }
 
     if (
-      serverFilters.facilityName &&
-      serverFilters.facilityName.trim() !== ""
+        serverFilters.facilityName &&
+        serverFilters.facilityName.trim() !== ""
     ) {
       params.append("facilityName", serverFilters.facilityName);
     }
 
-    // console.log("Generated query string:", params.toString()); // 디버깅용
     return params.toString();
   }, [serverFilters]);
 
   const apiUrl = queryString ? `/api/energy?${queryString}` : `/api/energy`;
 
   const { data, error, isLoading } = useSWR<ElectroResType[]>(
-    apiUrl,
-    fetcher.get,
+      apiUrl,
+      fetcher.get,
   );
 
   const columns = [
@@ -55,7 +54,7 @@ export default function Table() {
       accessorKey: "id",
       header: "PK",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.id}</span>
+          <span className="flex justify-center">{row.original.id}</span>
       ),
       meta: { hidden: true },
     },
@@ -63,7 +62,7 @@ export default function Table() {
       accessorKey: "createdAt",
       header: "날짜",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.createdAt || "-"}
         </span>
       ),
@@ -73,7 +72,7 @@ export default function Table() {
       accessorKey: "facilityName",
       header: "설비명",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.facilityName || "-"}
         </span>
       ),
@@ -83,7 +82,7 @@ export default function Table() {
       accessorKey: "powerPredict",
       header: "AI 예측 전력사용량",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.powerPredict?.toLocaleString() || "-"}
         </span>
       ),
@@ -93,7 +92,7 @@ export default function Table() {
       accessorKey: "powerUsage",
       header: "전력사용량",
       cell: ({ row }: any) => (
-        <span className="flex justify-end">
+          <span className="flex justify-end">
           {row.original.powerUsage?.toLocaleString() || "-"}
         </span>
       ),
@@ -109,13 +108,13 @@ export default function Table() {
         }
         const isPositive = diff > 0;
         return (
-          <span
-            className={`flex justify-end font-semibold ${
-              isPositive ? "text-red-600" : "text-gray-600"
-            }`}
-          >
+            <span
+                className={`flex justify-end font-semibold ${
+                    isPositive ? "text-red-600" : "text-gray-600"
+                }`}
+            >
             {isPositive ? "+" : ""}
-            {diff.toLocaleString()}
+              {diff.toLocaleString()}
           </span>
         );
       },
@@ -125,7 +124,7 @@ export default function Table() {
       accessorKey: "remark",
       header: "비고",
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.remark || "-"}</span>
+          <span className="flex justify-start">{row.original.remark || "-"}</span>
       ),
     },
   ];
@@ -134,20 +133,27 @@ export default function Table() {
     setSelectedRow(row);
   };
 
+  const handleRowDoubleClick = (row: ElectroResType) => {
+    if (row.id) {
+      router.push(`/energy/total-usage/edit/${row.id}`);
+    }
+  };
+
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        columns={columns}
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        filters={clientFilters}
-        onFacetedValues={setFacetedValues}
-        pageSize={floor}
-        fitDataRows
-      />
-      <div className="absolute right-2 text-xs mt-1">단위 : kWh</div>
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            columns={columns}
+            data={data || []}
+            onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
+            selectedRowId={selectedRow?.id}
+            filters={clientFilters}
+            onFacetedValues={setFacetedValues}
+            pageSize={floor}
+            fitDataRows
+        />
+        <div className="absolute right-2 text-xs mt-1">단위 : kWh</div>
+      </div>
   );
 }

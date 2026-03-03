@@ -6,20 +6,22 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useSopPage } from "../sopPageContext";
 import { SopType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+  const router = useRouter();
   const { data, error, isLoading } = useSWR<SopType[]>(
-    `/api/process/sop`,
-    fetcher.get,
+      `/api/process/sop`,
+      fetcher.get,
   );
   const { selectedRow, setSelectedRow, clientFilters, setFacetedValues } =
-    useSopPage();
+      useSopPage();
   const columns = [
     {
       accessorKey: "id",
       header: "SOP_PK",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">{row.original.id || "-"}</span>
+          <span className="flex justify-center">{row.original.id || "-"}</span>
       ),
       meta: { hidden: true },
     },
@@ -27,7 +29,7 @@ export default function Table() {
       accessorKey: "workName",
       header: "SOP 명",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.workName || "-"}
         </span>
       ),
@@ -36,7 +38,7 @@ export default function Table() {
       accessorKey: "workContent",
       header: "SOP 내용",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.workContent || "-"}
         </span>
       ),
@@ -52,14 +54,14 @@ export default function Table() {
         }
 
         const handleDownload = async (
-          fileId: number,
-          fileName: string,
-          e: React.MouseEvent,
+            fileId: number,
+            fileName: string,
+            e: React.MouseEvent,
         ) => {
           e.stopPropagation();
           try {
             const response = await fetch(
-              `/api/process/sop-file/download/${fileId}`,
+                `/api/process/sop-file/download/${fileId}`,
             );
             if (!response.ok) throw new Error("다운로드 실패");
             const blob = await response.blob();
@@ -77,18 +79,18 @@ export default function Table() {
         };
 
         return (
-          <div className="flex justify-start gap-1 flex-wrap">
-            {fileNames.map((name: string, idx: number) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={(e) => handleDownload(fileIds[idx], name, e)}
-                className="text-sm text-blue-600 hover:text-blue-800 hover:underline cursor-pointer"
-              >
-                {name}
-              </button>
-            ))}
-          </div>
+            <div className="flex justify-start gap-1 flex-wrap">
+              {fileNames.map((name: string, idx: number) => (
+                  <button
+                      key={idx}
+                      type="button"
+                      onClick={(e) => handleDownload(fileIds[idx], name, e)}
+                      className="text-sm text-blue-600 hover:text-blue-800 hover:underline cursor-pointer"
+                  >
+                    {name}
+                  </button>
+              ))}
+            </div>
         );
       },
     },
@@ -102,7 +104,7 @@ export default function Table() {
         }
 
         return (
-          <span className="flex justify-center text-sm">
+            <span className="flex justify-center text-sm">
             {fileIds.join(", ")}
           </span>
         );
@@ -113,7 +115,7 @@ export default function Table() {
       accessorKey: "revisionDate",
       header: "개정일",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.revisionDate || "-"}
         </span>
       ),
@@ -122,7 +124,7 @@ export default function Table() {
       accessorKey: "status",
       header: "상태",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.status || "-"}
         </span>
       ),
@@ -131,7 +133,7 @@ export default function Table() {
       accessorKey: "remark",
       header: "비고",
       cell: ({ row }: any) => (
-        <span className="flex justify-center">
+          <span className="flex justify-center">
           {row.original.remark || "-"}{" "}
         </span>
       ),
@@ -142,18 +144,25 @@ export default function Table() {
     setSelectedRow(row);
   };
 
+  const handleRowDoubleClick = (row: SopType) => {
+    if (row.id) {
+      router.push(`/process/sop/edit/${row.id}`);
+    }
+  };
+
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        columns={columns}
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        filters={clientFilters}
-        onFacetedValues={setFacetedValues}
-        fitDataRows
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            columns={columns}
+            data={data || []}
+            onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
+            selectedRowId={selectedRow?.id}
+            filters={clientFilters}
+            onFacetedValues={setFacetedValues}
+            fitDataRows
+        />
+      </div>
   );
 }

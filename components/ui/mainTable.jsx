@@ -49,10 +49,12 @@ import { getEmptyRowColumnCount } from "./table/tableUtils";
  * @param {MainTableProps} props
  */
 export default function MainTable({
+
     fitDataRows = false,
   data = [],
   columns = [],
   onRowClick,
+    onRowDoubleClick,
   pageSize = 30,
   selectedRowId = null,
   isAdd = false,
@@ -412,6 +414,7 @@ export default function MainTable({
             isAdd={isAdd}
             selectedRowId={selectedRowId}
             onRowClick={onRowClick}
+            onRowDoubleClick={onRowDoubleClick}
             emptyRowColumnCount={emptyRowColumnCount}
             pageSize={fitDataRows ? (data.length || 0) : pageSize}
             showSummary={showSummary}

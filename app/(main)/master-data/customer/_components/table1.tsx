@@ -7,14 +7,16 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useCustomerPage } from "../customerPageContext";
 import { useHeight } from "@/hooks/useHeight";
+import { useRouter } from "next/navigation";
 
 export default function Table1() {
+  const router = useRouter();
   const { floor } = useHeight(210);
   const { selectedRow, setSelectedRow, clientFilters, setFacetedValues } =
-    useCustomerPage();
+      useCustomerPage();
   const { data, isLoading } = useSWR<CustomerType[]>(
-    "/api/master-data/customer",
-    fetcher.get,
+      "/api/master-data/customer",
+      fetcher.get,
   );
 
   const columns = [
@@ -23,7 +25,7 @@ export default function Table1() {
       header: "업체명",
       meta: { width: "200px" },
       cell: ({ row }: any) => (
-        <span className="flex justify-start">{row.original.customer_name}</span>
+          <span className="flex justify-start">{row.original.customer_name}</span>
       ),
     },
     {
@@ -72,20 +74,27 @@ export default function Table1() {
     setSelectedRow(row);
   };
 
+  const handleRowDoubleClick = (row: CustomerType) => {
+    if (row.id) {
+      router.push(`/master-data/customer/edit/${row.id}`);
+    }
+  };
+
   return (
-    <div className="relative flex-1">
-      {isLoading && <Spinner />}
-      <MainTable
-        data={data || []}
-        onRowClick={handleRowClick}
-        selectedRowId={selectedRow?.id}
-        columns={columns}
-        className="flex-1"
-        filters={clientFilters}
-        onFacetedValues={setFacetedValues}
-        pageSize={floor}
-        fitDataRows
-      />
-    </div>
+      <div className="relative flex-1">
+        {isLoading && <Spinner />}
+        <MainTable
+            data={data || []}
+            onRowClick={handleRowClick}
+            onRowDoubleClick={handleRowDoubleClick}
+            selectedRowId={selectedRow?.id}
+            columns={columns}
+            className="flex-1"
+            filters={clientFilters}
+            onFacetedValues={setFacetedValues}
+            pageSize={floor}
+            fitDataRows
+        />
+      </div>
   );
 }

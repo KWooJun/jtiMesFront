@@ -6,8 +6,10 @@ import { fetcher } from "@/libs/fetcher";
 import Spinner from "@/components/ui/spinners";
 import { useWorkReportPage } from "../workReportPageContext";
 import { WorkReportType } from "../types";
+import { useRouter } from "next/navigation";
 
 export default function Table() {
+    const router = useRouter();
     const { data, error, isLoading } = useSWR<WorkReportType[]>(
         `/api/process/work-report`,
         fetcher.get,
@@ -99,6 +101,12 @@ export default function Table() {
         setSelectedRow(row);
     };
 
+    const handleRowDoubleClick = (row: WorkReportType) => {
+        if (row.id) {
+            router.push(`/process/work-report/edit/${row.id}`);
+        }
+    };
+
     return (
         <div className="relative flex-1">
             {isLoading && <Spinner />}
@@ -107,6 +115,7 @@ export default function Table() {
                 data={data || []}
                 pageSize={25}
                 onRowClick={handleRowClick}
+                onRowDoubleClick={handleRowDoubleClick}
                 selectedRowId={selectedRow?.id}
                 filters={clientFilters}
                 onFacetedValues={setFacetedValues}
