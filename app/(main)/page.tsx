@@ -4,8 +4,17 @@ import { useState } from "react";
 import CalendarTable from "./_components/calendarTable";
 import ReceivingTable from "./_components/receivingTable";
 
+interface DashboardType {
+    id: number;
+    productName: string;
+    projectId: string;
+    storeDate: string;
+    expectedDeliveryDate: string | null;
+}
+
 export default function Page() {
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
+    const [dashboardData, setDashboardData] = useState<DashboardType[]>(); // ⭐ 추가
 
     return (
         <div
@@ -30,6 +39,7 @@ export default function Page() {
                 <CalendarTable
                     onDateSelect={setSelectedDate}
                     selectedDate={selectedDate}
+                    onDataLoaded={setDashboardData} // ⭐ 추가
                 />
             </div>
 
@@ -41,6 +51,7 @@ export default function Page() {
             }}>
                 <ReceivingTable
                     selectedDate={selectedDate}
+                    dashboardData={dashboardData} // ⭐ 추가
                     onClose={() => setSelectedDate(null)}
                 />
             </div>

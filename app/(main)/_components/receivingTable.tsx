@@ -23,21 +23,47 @@ interface ReceivingType {
     remark: string;
 }
 
+interface DashboardType {
+    id: number;
+    productName: string;
+    projectId: string;
+    storeDate: string;
+    expectedDeliveryDate: string | null;
+}
+
 interface ReceivingTableProps {
     selectedDate: string | null;
+    dashboardData: DashboardType[] | undefined;
     onClose: () => void;
 }
 
-export default function ReceivingTable({ selectedDate, onClose }: ReceivingTableProps) {
-    const { data: allReceivingData } = useSWR<ReceivingType[]>(
-        `/api/receiving/register`,
+export default function ReceivingTable({ selectedDate, dashboardData, onClose }: ReceivingTableProps) {
+    // ⭐ 선택된 날짜의 입고 + 출고 프로젝트 ID들 모두 추출
+    const projectIds = useMemo(() => {
+        if (!selectedDate || !dashboardData) return null;
+
+        const projectIdSet = new Set<string>();
+
+        dashboardData.forEach(item => {
+            // ⭐ 입고일이 선택된 날짜와 같으면 추가
+            if (item.storeDate === selectedDate) {
+                projectIdSet.add(item.projectId);
+            }
+            // ⭐ 출고예정일이 선택된 날짜와 같으면 추가
+            if (item.expectedDeliveryDate === selectedDate) {
+                projectIdSet.add(item.projectId);
+            }
+        });
+
+        const ids = Array.from(projectIdSet);
+        return ids.length > 0 ? ids.join(',') : null;
+    }, [selectedDate, dashboardData]);
+
+    // ⭐ projectIds로 백엔드 조회
+    const { data: filteredReceivingData } = useSWR<ReceivingType[]>(
+        projectIds ? `/api/receiving/register?projectIds=${projectIds}` : null,
         fetcher.get
     );
-
-    const filteredReceivingData = useMemo(() => {
-        if (!selectedDate || !allReceivingData) return [];
-        return allReceivingData.filter(item => item.storeDate === selectedDate);
-    }, [selectedDate, allReceivingData]);
 
     const columns = [
         {
@@ -48,27 +74,42 @@ export default function ReceivingTable({ selectedDate, onClose }: ReceivingTable
         {
             accessorKey: "productName",
             header: "제품명",
-            meta: { width: "150px" },
+            meta: { width: "100px" },
         },
         {
             accessorKey: "customerName",
             header: "업체명",
-            meta: { width: "120px" },
+            meta: { width: "70px" },
         },
         {
             accessorKey: "departmentName",
             header: "부서명",
-            meta: { width: "100px" },
+            meta: { width: "70px" },
         },
         {
             accessorKey: "ratedCapacity",
             header: "정격용량",
-            meta: { width: "100px" },
+            meta: { width: "75px" },
+        },
+        {
+            accessorKey: "userName",
+            header: "담당자",
+            meta: { width: "70px" },
         },
         {
             accessorKey: "storeDivision",
             header: "입고구분",
-            meta: { width: "80px" },
+            meta: { width: "75px" },
+        },
+        {
+            accessorKey: "storeDate",
+            header: "입고일",
+            meta: { width: "90px" },
+        },
+        {
+            accessorKey: "stockingReason",
+            header: "입고사유",
+            meta: { width: "120px" },
         },
     ];
 
@@ -78,10 +119,10 @@ export default function ReceivingTable({ selectedDate, onClose }: ReceivingTable
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                padding: "16px 20px",  // ⭐ 동일하게 유지
+                padding: "16px 20px",
                 borderBottom: "1px solid #e5e7eb",
                 flexShrink: 0,
-                minHeight: "63px",  // ⭐ 캘린더와 동일한 높이 고정
+                minHeight: "63px",
             }}>
                 <h2 style={{ fontSize: 16, fontWeight: 600, margin: 0 }}>
                     {selectedDate ? `${selectedDate} 입고 정보` : "입고 정보"}
@@ -105,10 +146,10 @@ export default function ReceivingTable({ selectedDate, onClose }: ReceivingTable
                         fontSize: 13,
                         color: "#6b7280"
                     }}>
-                        총 <strong style={{ color: "#111827" }}>{filteredReceivingData.length}</strong>건
+                        총 <strong style={{ color: "#111827" }}>{filteredReceivingData?.length || 0}</strong>건
                     </div>
                     <MainTable
-                        data={filteredReceivingData}
+                        data={filteredReceivingData || []}
                         columns={columns}
                         pageSize={20}
                     />
@@ -125,7 +166,7 @@ export default function ReceivingTable({ selectedDate, onClose }: ReceivingTable
                     textAlign: "center",
                     lineHeight: 1.6,
                 }}>
-                    입고가 있는 날짜를 클릭하면<br />상세 정보를 확인할 수 있습니다
+                    입고/출고가 있는 날짜를 클릭하면<br />상세 정보를 확인할 수 있습니다
                 </div>
             )}
         </div>

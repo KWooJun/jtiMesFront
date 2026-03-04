@@ -3,10 +3,10 @@ import { NextRequest } from "next/server";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
-  const date = searchParams.get("date");
+  const projectIds = searchParams.get("projectIds"); // ⭐ projectIds 파라미터 받기
 
-  // endpoint에 쿼리 파라미터를 직접 포함
-  const endpoint = date ? `/storeInfo?date=${date}` : "/storeInfo";
+  // ⭐ projectIds가 있으면 쿼리 파라미터 추가
+  const endpoint = projectIds ? `/storeInfo?projectIds=${projectIds}` : "/storeInfo";
 
   return proxy(request, {
     endpoint,

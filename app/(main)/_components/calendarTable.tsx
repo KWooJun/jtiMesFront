@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import useSWR from "swr";
 import { fetcher } from "@/libs/fetcher";
 
@@ -15,6 +15,7 @@ interface DashboardType {
 interface CalendarTableProps {
     onDateSelect: (date: string) => void;
     selectedDate: string | null;
+    onDataLoaded?: (data: DashboardType[]) => void;
 }
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
@@ -43,9 +44,16 @@ function formatDateKey(year: number, month: number, day: number) {
     return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTableProps) {
+export default function CalendarTable({ onDateSelect, selectedDate, onDataLoaded }: CalendarTableProps) {
     const { data } = useSWR<DashboardType[]>(`/api/dashboard`, fetcher.get);
     const [currentDate, setCurrentDate] = useState(new Date());
+
+    // 데이터가 로드되면 부모에게 전달
+    useEffect(() => {
+        if (data && onDataLoaded) {
+            onDataLoaded(data);
+        }
+    }, [data, onDataLoaded]);
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
@@ -87,10 +95,10 @@ export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTa
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
-                    padding: "16px 20px",  // ⭐ 12px → 16px로 변경
+                    padding: "16px 20px",
                     borderBottom: "1px solid #e5e7eb",
                     flexShrink: 0,
-                    minHeight: "61px",  // ⭐ 높이 고정
+                    minHeight: "61px",
                 }}
             >
                 <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -110,7 +118,7 @@ export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTa
                     </span>
                     <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         <span style={{ width: 10, height: 10, borderRadius: 2, background: "#3b82f6", display: "inline-block" }} />
-                        출고일
+                        출고
                     </span>
                 </div>
             </div>
@@ -161,11 +169,14 @@ export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTa
                             const isSun = ci === 0;
                             const isSat = ci === 6;
                             const hasStore = stores.length > 0;
+                            const hasDelivery = deliveries.length > 0; // ⭐ 추가
+                            const hasData = hasStore || hasDelivery; // ⭐ 입고 또는 출고가 있으면 클릭 가능
+
 
                             return (
                                 <div
                                     key={ci}
-                                    onClick={() => hasStore && dateKey && onDateSelect(dateKey)}
+                                    onClick={() => hasData && dateKey && onDateSelect(dateKey)}
                                     style={{
                                         borderRight: ci < 6 ? "1px solid #f0f0f0" : "none",
                                         borderBottom: ri < rows.length - 1 ? "1px solid #f0f0f0" : "none",
@@ -175,16 +186,16 @@ export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTa
                                         display: "flex",
                                         flexDirection: "column",
                                         background: isSelected ? "#fef3c7" : isToday ? "#eff6ff" : "transparent",
-                                        cursor: hasStore ? "pointer" : "default",
+                                        cursor: hasData ? "pointer" : "default",
                                         transition: "background 0.2s",
                                     }}
                                     onMouseEnter={(e) => {
-                                        if (hasStore && !isSelected) {
+                                        if (hasData && !isSelected) { // ⭐ 변경
                                             e.currentTarget.style.background = "#f9fafb";
                                         }
                                     }}
                                     onMouseLeave={(e) => {
-                                        if (hasStore && !isSelected) {
+                                        if (hasData && !isSelected) { // ⭐ 변경
                                             e.currentTarget.style.background = isToday ? "#eff6ff" : "transparent";
                                         }
                                     }}
@@ -240,6 +251,10 @@ export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTa
                                         {deliveries.map((item, idx) => (
                                             <div
                                                 key={`d-${idx}`}
+                                                onClick={(e) => {
+                                                    e.stopPropagation(); // ⭐ 날짜 클릭 이벤트 방지
+                                                    onDateSelect(dateKey!); // ⭐ 출고 날짜 클릭
+                                                }}
                                                 style={{
                                                     fontSize: 10,
                                                     padding: "1px 4px",
@@ -251,8 +266,16 @@ export default function CalendarTable({ onDateSelect, selectedDate }: CalendarTa
                                                     overflow: "hidden",
                                                     textOverflow: "ellipsis",
                                                     lineHeight: "15px",
+                                                    cursor: "pointer", // ⭐ 클릭 가능 표시
+                                                    transition: "background 0.2s",
                                                 }}
-                                                title={`납품예정 | ${item.projectId} | ${item.productName}`}
+                                                title={`출고 | ${item.projectId} | ${item.productName}`}
+                                                onMouseEnter={(e) => {
+                                                    e.currentTarget.style.background = "rgba(59,130,246,0.2)";
+                                                }}
+                                                onMouseLeave={(e) => {
+                                                    e.currentTarget.style.background = "rgba(59,130,246,0.1)";
+                                                }}
                                             >
                                                 <span style={{ fontWeight: 600 }}>출</span> {item.projectId}
                                             </div>
